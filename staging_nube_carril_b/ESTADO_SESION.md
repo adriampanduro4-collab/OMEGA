@@ -1,0 +1,71 @@
+# ESTADO DE SESIÓN · Carril B (nube)
+
+> **Para reanudar:** lee este archivo y `git log -n 5`, y sigue en el primer `[ ]` o `[~]`.
+> Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completado · `[!]` bloqueado (falta código fuente)
+
+## 0. Lo primero que hay que saber: el repo clonado NO trae el código
+
+El repositorio de GitHub de esta sesión contiene **un solo archivo** (`README.md`, commit `e29b034`).
+No existen en él `omega/`, `tests/`, `Docs/`, `scripts/`, `biblioteca.db`, `taxonomia.db`, `RELEVO.md` ni
+`pyproject.toml`, y no hay más ramas que `main` y la de sesión. El código fuente vive solo en la máquina local.
+
+**Qué se audita entonces:** el último release publicado en este mismo repo, **v1.0.46 (2026-12-20)**.
+
+| Dato | Valor |
+|---|---|
+| Archivo | `OMEGA-1.0.46.zip` |
+| SHA-256 (manifiesto y GitHub coinciden) | `4c19eae1898e20d7ec3d385fc02353b066939c1b902f8142ea23aaf7e936b8cc` |
+| Frontend `omega/web/` | texto plano: líneas exactas |
+| Python `omega/*.py` | compilado (Python 3.14): se ejecuta el código real y las líneas salen de la tabla de líneas original |
+| Dónde se extrajo | scratchpad de la sesión, **fuera del repo** |
+
+Toda cita `archivo:línea` de estos informes se refiere a la **v1.0.46**, no a la copia local, que va por delante.
+
+### Módulos que la misión nombra y que NO están en la v1.0.46
+
+`omega/fisiologia/` completo (`gasometria`, `renal`, `balance`, `hemograma`, `antropometria`, `escalas`, `deterioro`) ·
+`omega/ratio/` completo (`motor`, `formulas`, `cantidades`) · `omega/pae/dosis.py` · `coherencia.py` · `cierre.py` ·
+`turnos.py` · `alergias.py` · `omega/pae/puente_fisiologia.py` · `omega/web/analisis_caso.js`
+
+Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecutar.
+
+## 1. Plan
+
+### Paso 0
+- [x] Crear este archivo
+
+### BLOQUE 1 · Fuzzing y red-team clínico
+- [ ] 1.a `fuzz_submotores.py`: arnés + inventario de módulos presentes/ausentes
+- [!] 1.b `omega/fisiologia/*` — ausente. Se deja preparado el oráculo independiente
+- [ ] 1.c `omega/web/formatos_calculo.js` (presente): balance hídrico y resto de cálculos
+- [!] 1.d `omega/ratio/*` frente a `omega/pae/dosis.py` — ausentes
+- [ ] 1.e Canales de salida presentes: `alta.py`, `seguimiento.py` y afines
+- [!] 1.f `coherencia.py`, `cierre.py`, `turnos.py`, `alergias.py` — ausentes
+- [ ] 1.g Entregable `01_red_team_submotores.md` + commit
+
+### BLOQUE 2 · Seguridad
+- [ ] 2.a Prompt injection
+- [ ] 2.b XSS / DOM injection en `omega/web/*.js`
+- [ ] 2.c PII, path traversal, concurrencia SQLite, ReDoS/DoS medidos
+- [ ] 2.d Entregable `02_auditoria_seguridad_xss_prompt_injection.md` + commit
+
+### BLOQUE 3 · Laboratorio staging
+- [ ] 3.a `modulos/parser_clinico_unificado.py`
+- [ ] 3.b `modulos/bhe_unificado.py` + `modulos/bhe_unificado.mjs` + paridad ≥ 60 escenarios
+- [ ] 3.c `modulos/nunca_eventos_ismp.py`
+- [ ] 3.d `banco_80_adversarios_peru.json` + `test_staging_carril_b.py` (≥ 150 pruebas)
+- [ ] 3.e `pytest` 100 % en verde + commit
+
+### BLOQUE 4 · Blueprint
+- [!] 4.a Contrato METRISS línea por línea — `puente_fisiologia.py` y `analisis_caso.js` ausentes; se define sobre lo que sí existe
+- [ ] 4.b Mapa frontend OMEGA-WAVE (`archivo:línea` de la v1.0.46)
+- [ ] 4.c Entregable `04_blueprint_metriss_y_omega_wave.md` + commit
+
+### CIERRE
+- [ ] `00_RESUMEN_EJECUTIVO.md`, verificación de aislamiento y commit final
+
+## 2. Bitácora
+
+| Sub-bloque | Resultado | Siguiente paso exacto |
+|---|---|---|
+| Paso 0 | Plan creado; 9 grupos de módulos ausentes identificados | 1.a: arnés de fuzzing sobre la v1.0.46 |
