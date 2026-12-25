@@ -56,10 +56,10 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 - [x] 3.d `banco_80_adversarios_peru.json` (34+24+22) + `test_staging_carril_b.py` (**203** pruebas)
 - [x] 3.e `pytest` 100 % en verde + commit (203 passed; evidencia/03_pytest.txt)
 
-### BLOQUE 4 · Blueprint
-- [!] 4.a Contrato METRISS línea por línea — `puente_fisiologia.py` y `analisis_caso.js` ausentes; se define sobre lo que sí existe
-- [ ] 4.b Mapa frontend OMEGA-WAVE (`archivo:línea` de la v1.0.46)
-- [ ] 4.c Entregable `04_blueprint_metriss_y_omega_wave.md` + commit
+### BLOQUE 4 · Blueprint ✅
+- [x] 4.a Contrato METRISS Paso 1 (hidratación de `EntradaFisiologica`): firma, forma, 6 garantías, el «puente» a los 3 consumidores. Nombres anclados en `signos.py:35/40` y `signos_vitales.js:271`. Causa raíz: triple parser / doble tabla (H-03, H-08, H-09)
+- [x] 4.b Mapa frontend OMEGA-WAVE: 7 puntos de enganche E1–E7 con `archivo:línea` reales (`pae.js:88/152/242/254/277/308`, `radar_caso.js:43/85/102`, `signos_vitales.js:271`) + requisito de paridad de tabla JS↔Python
+- [x] 4.c Entregable `04_blueprint_metriss_y_omega_wave.md` + commit
 
 ### CIERRE
 - [ ] `00_RESUMEN_EJECUTIVO.md`, verificación de aislamiento y commit final
