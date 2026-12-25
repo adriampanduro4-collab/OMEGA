@@ -70,7 +70,7 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 
 ### OLEADA 2 · `oleada2/` (misma rama, mismas reglas duras)
 - [x] **Punto 1** — Parches verificados + regresión: `oleada2/parches/` (4 `.mjs` + 4 `.py` + `test_parches_oleada2.py`) y `oleada2/07_parches_verificados.md`. Cubre H-01..H-10 (incl. **H-10 nuevo**: agua endógena de adulto autollenada en pediátricos) y H2-01/H2-02/H2-03. **35 pruebas + 57 comprobaciones Node en verde; suite completa 238 passed.** Evidencia `oleada2/evidencia/07_parches_pytest.txt`
-- [ ] **Punto 2** — Auditoría rendimiento + SQLite (`?mode=ro`): `EXPLAIN QUERY PLAN` + `cProfile` → `oleada2/05_auditoria_rendimiento_sqlite.md`
+- [x] **Punto 2** — Auditoría rendimiento + SQLite (`?mode=ro`): `oleada2/perf_sqlite.py` + `oleada2/05_auditoria_rendimiento_sqlite.md`. Bases reales abiertas RO (release vacío → base **sintética en /tmp** con el esquema real, 24 000 fragmentos). EQP + cProfile: cuello de botella = columnas `UNINDEXED` de FTS5 (`consulta.py:132/89`, `ocr.py`) → escaneo O(nº fragmentos); caso 30 KB = **180 ms**. Índice recomendado (tabla-compañera `frag_meta`): detalle por documento **×604** (SCAN→SEARCH). `taxonomia.db` no existe en v1.0.46 (solo `biblioteca.db` y `omega.db`). Evidencia `oleada2/evidencia/05_perf_salida.txt`
 - [ ] **Punto 3** — Stress-test exportador `.docx` (30 casos extremos, `/tmp`, `python-docx`) → `oleada2/06_stress_docx.md`
 
 ## 2. Bitácora

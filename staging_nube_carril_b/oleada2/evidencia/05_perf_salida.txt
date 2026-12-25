@@ -1,0 +1,49 @@
+# Base real (solo lectura): /tmp/claude-0/s/498899523583/scratchpad/omega_v1046/_internal/datos/biblioteca.db
+# Base sintética (/tmp): 400 documentos × 60 = 24000 fragmentos FTS5
+
+## EXPLAIN QUERY PLAN (consultas reales)
+
+### Q_BUSQUEDA  (indice.py:374, búsqueda FTS + JOIN)
+    SCAN f VIRTUAL TABLE INDEX 32:M4
+    SEARCH d USING INTEGER PRIMARY KEY (rowid=?)
+
+### Q_DETALLE   (consulta.py:132, detalle por documento)
+    SCAN fragmentos VIRTUAL TABLE INDEX 0:
+    USE TEMP B-TREE FOR ORDER BY
+
+### Q_APARTADOS (consulta.py:89, agregado por documento)
+    SCAN fragmentos VIRTUAL TABLE INDEX 0:
+    USE TEMP B-TREE FOR GROUP BY
+
+### Q_LISTA     (indice.py:344, listado ordenado)
+    SCAN documentos
+    USE TEMP B-TREE FOR ORDER BY
+
+### Q_PENDIENTES(ocr.py:256, filtro tipo/estado)
+    SCAN documentos
+    USE TEMP B-TREE FOR ORDER BY
+
+## Caso clínico de prueba: 31000 caracteres (~30 KB)
+
+Tiempo total del flujo: 179.8 ms (27 términos)
+
+```
+         98 function calls in 0.180 seconds
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       48    0.177    0.004    0.177    0.004 {method 'execute' of 'sqlite3.Connection' objects}
+       48    0.002    0.000    0.002    0.000 {method 'fetchall' of 'sqlite3.Cursor' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+```
+
+## Efecto del índice recomendado (tabla-compañera `frag_meta` con índice por documento)
+
+### EXPLAIN QUERY PLAN del detalle por documento
+   ANTES (FTS fragmentos, documento UNINDEXED):
+     SCAN fragmentos VIRTUAL TABLE INDEX 0:
+     USE TEMP B-TREE FOR ORDER BY
+   DESPUÉS (frag_meta con índice):
+     SEARCH frag_meta USING INDEX ix_frag_meta_doc (documento=? AND pagina>?)
+
+   Tiempo medio por consulta de detalle:  ANTES 4.224 ms  →  DESPUÉS 0.007 ms  (×604 más rápido)
+
+OK
