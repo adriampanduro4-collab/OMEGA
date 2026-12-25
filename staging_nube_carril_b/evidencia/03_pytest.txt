@@ -1,0 +1,76 @@
+collected 203 items
+
+test_staging_carril_b.py ............................................... [ 23%]
+........................................................................ [ 58%]
+........................................................................ [ 94%]
+............                                                             [100%]
+
+============================= 203 passed in 0.24s ==============================
+== Resumen por grupo ==
+     64 test_staging_carril_b.py::test_bhe_paridad_py_node
+     34 test_staging_carril_b.py::test_parser_adversarios
+     24 test_staging_carril_b.py::test_nunca_eventos_adversarios
+     22 test_staging_carril_b.py::test_bhe_adversarios
+      1 test_staging_carril_b.py::test_parser_vacio
+      1 test_staging_carril_b.py::test_parser_unidad_ug
+      1 test_staging_carril_b.py::test_parser_unidad_cc
+      1 test_staging_carril_b.py::test_parser_unidad_U_es_insulina
+      1 test_staging_carril_b.py::test_parser_unidad_UI_no_es_U
+      1 test_staging_carril_b.py::test_parser_trailing_zero_fraccional
+      1 test_staging_carril_b.py::test_parser_trailing_zero
+      1 test_staging_carril_b.py::test_parser_temperatura
+      1 test_staging_carril_b.py::test_parser_punto_decimal
+      1 test_staging_carril_b.py::test_parser_palabra_media
+      1 test_staging_carril_b.py::test_parser_palabra_con_unidad
+      1 test_staging_carril_b.py::test_parser_no_numerico
+      1 test_staging_carril_b.py::test_parser_naked_decimal_punto
+      1 test_staging_carril_b.py::test_parser_naked_decimal
+      1 test_staging_carril_b.py::test_parser_multiples_puntos_son_miles
+      1 test_staging_carril_b.py::test_parser_multiples_comas_son_miles
+      1 test_staging_carril_b.py::test_parser_mixto_us
+      1 test_staging_carril_b.py::test_parser_mixto_europeo
+      1 test_staging_carril_b.py::test_parser_miles_ambiguo_punto
+      1 test_staging_carril_b.py::test_parser_miles_ambiguo_coma
+      1 test_staging_carril_b.py::test_parser_fraccion_simple
+      1 test_staging_carril_b.py::test_parser_fraccion_mixta
+      1 test_staging_carril_b.py::test_parser_fraccion_div_cero
+      1 test_staging_carril_b.py::test_parser_exacto_sin_float
+      1 test_staging_carril_b.py::test_parser_coma_decimal_peru
+      1 test_staging_carril_b.py::test_parser_cero_inicial_no_ambiguo
+      1 test_staging_carril_b.py::test_parser_500mg_pegado
+      1 test_staging_carril_b.py::test_ne_vincristina_intratecal_bloquea
+      1 test_staging_carril_b.py::test_ne_vincristina_ev_no_bloquea
+      1 test_staging_carril_b.py::test_ne_texto_vacio
+      1 test_staging_carril_b.py::test_ne_paracetamol_sin_eventos
+      1 test_staging_carril_b.py::test_ne_nacl_normal_no_bloquea
+      1 test_staging_carril_b.py::test_ne_nacl_hipertonico_bolo_bloquea
+      1 test_staging_carril_b.py::test_ne_magnesio_bolo_bloquea
+      1 test_staging_carril_b.py::test_ne_kcl_directo_bloquea
+      1 test_staging_carril_b.py::test_ne_kcl_diluido_no_bloquea
+      1 test_staging_carril_b.py::test_ne_insulina_unidades_no_bloquea
+      1 test_staging_carril_b.py::test_ne_insulina_U_bloquea
+      1 test_staging_carril_b.py::test_ne_dosis_ambigua_alto_riesgo_bloquea
+      1 test_staging_carril_b.py::test_ne_decimal_desnudo_alto_riesgo
+      1 test_staging_carril_b.py::test_ne_cero_colgante_alto_riesgo
+      1 test_staging_carril_b.py::test_ne_alto_riesgo_doble_chequeo
+      1 test_staging_carril_b.py::test_modulos_importables_sin_red
+      1 test_staging_carril_b.py::test_bhe_sobrecarga
+      1 test_staging_carril_b.py::test_bhe_serializar_sin_cero_negativo
+      1 test_staging_carril_b.py::test_bhe_serializar_formato_3_decimales
+      1 test_staging_carril_b.py::test_bhe_poliuria_adulto
+      1 test_staging_carril_b.py::test_bhe_peso_cero_alerta
+      1 test_staging_carril_b.py::test_bhe_paridad_byte_a_byte
+      1 test_staging_carril_b.py::test_bhe_insensibles_fiebre_mayor
+      1 test_staging_carril_b.py::test_bhe_h08_neonato_no_es_anuria
+      1 test_staging_carril_b.py::test_bhe_grupo_por_anios_neonato
+      1 test_staging_carril_b.py::test_bhe_grupo_por_anios_adulto
+      1 test_staging_carril_b.py::test_bhe_grupo_anciano_es_adulto
+      1 test_staging_carril_b.py::test_bhe_gasto_urinario_exacto
+      1 test_staging_carril_b.py::test_bhe_clasificar_limites_neonato
+      1 test_staging_carril_b.py::test_bhe_clasificar_limites_adulto
+      1 test_staging_carril_b.py::test_bhe_balance_signo
+      1 test_staging_carril_b.py::test_bhe_anuria_adulto
+      1 203 tests collected in 0.05s
+      1 
+== Paridad BHE byte a byte ==
+64 escenarios: Python == Node (16143 bytes idénticos)

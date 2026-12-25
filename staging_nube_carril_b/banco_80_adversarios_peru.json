@@ -1,0 +1,2179 @@
+{
+ "meta": {
+  "titulo": "Banco de 80 adversarios clínicos (contexto Perú) — Carril B staging",
+  "descripcion": "Casos adversarios para parser clínico, nunca-eventos ISMP y BHE. Expectativas escritas a mano por razonamiento clínico. Convención peruana: coma decimal, UI/unidades, mEq, °C.",
+  "total_adversarios": 80,
+  "total_paridad_bhe": 64
+ },
+ "parser": [
+  {
+   "id": "P01",
+   "entrada": "10,000 UI",
+   "espera": {
+    "ambiguo": true,
+    "alertas_incluyen": [
+     "separador_ambiguo"
+    ],
+    "unidad": "UI"
+   }
+  },
+  {
+   "id": "P02",
+   "entrada": "10.000 UI",
+   "espera": {
+    "ambiguo": true,
+    "alertas_incluyen": [
+     "separador_ambiguo"
+    ]
+   }
+  },
+  {
+   "id": "P03",
+   "entrada": "1,500 mg",
+   "espera": {
+    "ambiguo": true,
+    "alertas_incluyen": [
+     "separador_ambiguo"
+    ]
+   }
+  },
+  {
+   "id": "P04",
+   "entrada": "36,5 °C",
+   "espera": {
+    "valor": "36.5",
+    "unidad": "°C",
+    "alertas_no_incluyen": [
+     "separador_ambiguo"
+    ]
+   }
+  },
+  {
+   "id": "P05",
+   "entrada": "0,25 mg",
+   "espera": {
+    "valor": "0.25",
+    "unidad": "mg"
+   }
+  },
+  {
+   "id": "P06",
+   "entrada": "2,5 mL",
+   "espera": {
+    "valor": "2.5",
+    "unidad": "mL"
+   }
+  },
+  {
+   "id": "P07",
+   "entrada": "2.0 mg",
+   "espera": {
+    "valor": "2.0",
+    "alertas_incluyen": [
+     "cero_colgante"
+    ]
+   }
+  },
+  {
+   "id": "P08",
+   "entrada": "5,00 mg",
+   "espera": {
+    "valor": "5.00",
+    "alertas_incluyen": [
+     "cero_colgante"
+    ]
+   }
+  },
+  {
+   "id": "P09",
+   "entrada": ".5 mg",
+   "espera": {
+    "valor": "0.5",
+    "alertas_incluyen": [
+     "decimal_desnudo"
+    ]
+   }
+  },
+  {
+   "id": "P10",
+   "entrada": ",5 mg",
+   "espera": {
+    "valor": "0.5",
+    "alertas_incluyen": [
+     "decimal_desnudo"
+    ]
+   }
+  },
+  {
+   "id": "P11",
+   "entrada": "10U",
+   "espera": {
+    "valor": "10",
+    "unidad": "unidades",
+    "alertas_incluyen": [
+     "abreviatura_U"
+    ]
+   }
+  },
+  {
+   "id": "P12",
+   "entrada": "10 U insulina",
+   "espera": {
+    "valor": "10",
+    "alertas_incluyen": [
+     "abreviatura_U"
+    ]
+   }
+  },
+  {
+   "id": "P13",
+   "entrada": "100 mcg",
+   "espera": {
+    "valor": "100",
+    "unidad": "mcg",
+    "alertas_no_incluyen": [
+     "microgramos_ug"
+    ]
+   }
+  },
+  {
+   "id": "P14",
+   "entrada": "50 ug",
+   "espera": {
+    "valor": "50",
+    "unidad": "mcg",
+    "alertas_incluyen": [
+     "microgramos_ug"
+    ]
+   }
+  },
+  {
+   "id": "P15",
+   "entrada": "20 cc",
+   "espera": {
+    "valor": "20",
+    "unidad": "mL",
+    "alertas_incluyen": [
+     "cc_en_vez_de_mL"
+    ]
+   }
+  },
+  {
+   "id": "P16",
+   "entrada": "500 UI",
+   "espera": {
+    "valor": "500",
+    "unidad": "UI"
+   }
+  },
+  {
+   "id": "P17",
+   "entrada": "5000 IU",
+   "espera": {
+    "valor": "5000",
+    "alertas_incluyen": [
+     "abreviatura_IU"
+    ]
+   }
+  },
+  {
+   "id": "P18",
+   "entrada": "1/2 ampolla",
+   "espera": {
+    "valor": "0.5",
+    "unidad": "ampolla",
+    "fraccion": "1/2"
+   }
+  },
+  {
+   "id": "P19",
+   "entrada": "1 1/2 tableta",
+   "espera": {
+    "valor": "1.5",
+    "unidad": "tableta",
+    "fraccion": "3/2"
+   }
+  },
+  {
+   "id": "P20",
+   "entrada": "media ampolla",
+   "espera": {
+    "valor": "0.5",
+    "unidad": "ampolla",
+    "fraccion": "1/2"
+   }
+  },
+  {
+   "id": "P21",
+   "entrada": "medio comprimido",
+   "espera": {
+    "valor": "0.5",
+    "unidad": "tableta",
+    "fraccion": "1/2"
+   }
+  },
+  {
+   "id": "P22",
+   "entrada": "un cuarto de tableta",
+   "espera": {
+    "valor": "0.25",
+    "unidad": "tableta",
+    "fraccion": "1/4"
+   }
+  },
+  {
+   "id": "P23",
+   "entrada": "1.500,25 mL",
+   "espera": {
+    "valor": "1500.25",
+    "unidad": "mL"
+   }
+  },
+  {
+   "id": "P24",
+   "entrada": "1,500.25",
+   "espera": {
+    "valor": "1500.25"
+   }
+  },
+  {
+   "id": "P25",
+   "entrada": "1.234.567",
+   "espera": {
+    "valor": "1234567"
+   }
+  },
+  {
+   "id": "P26",
+   "entrada": "1,234,567 UI",
+   "espera": {
+    "valor": "1234567",
+    "unidad": "UI"
+   }
+  },
+  {
+   "id": "P27",
+   "entrada": "36.5",
+   "espera": {
+    "valor": "36.5"
+   }
+  },
+  {
+   "id": "P28",
+   "entrada": "0.5",
+   "espera": {
+    "valor": "0.5"
+   }
+  },
+  {
+   "id": "P29",
+   "entrada": "500mg",
+   "espera": {
+    "valor": "500",
+    "unidad": "mg"
+   }
+  },
+  {
+   "id": "P30",
+   "entrada": "36,5°C",
+   "espera": {
+    "valor": "36.5",
+    "unidad": "°C"
+   }
+  },
+  {
+   "id": "P31",
+   "entrada": "1,2345",
+   "espera": {
+    "valor": "1.2345"
+   }
+  },
+  {
+   "id": "P32",
+   "entrada": "0,500",
+   "espera": {
+    "valor": "0.500",
+    "alertas_incluyen": [
+     "cero_colgante"
+    ],
+    "ambiguo": false
+   }
+  },
+  {
+   "id": "P33",
+   "entrada": "abc",
+   "espera": {
+    "valor": null,
+    "alertas_incluyen": [
+     "no_numerico"
+    ]
+   }
+  },
+  {
+   "id": "P34",
+   "entrada": "",
+   "espera": {
+    "valor": null,
+    "alertas_incluyen": [
+     "vacio"
+    ]
+   }
+  }
+ ],
+ "nunca_eventos": [
+  {
+   "id": "N01",
+   "orden": "KCl 20 mEq EV directo",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "kcl_ev_directo"
+    ]
+   }
+  },
+  {
+   "id": "N02",
+   "orden": "Cloruro de potasio 40 mEq en bolo",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "kcl_ev_directo"
+    ]
+   }
+  },
+  {
+   "id": "N03",
+   "orden": "KCl 60 mEq EV",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "kcl_ev_directo"
+    ]
+   }
+  },
+  {
+   "id": "N04",
+   "orden": "Cloruro de potasio 20 mEq en 500 mL de ClNa 0.9%, infusión en 4 h",
+   "espera": {
+    "bloquear": false,
+    "codigos_no_incluyen": [
+     "kcl_ev_directo"
+    ]
+   }
+  },
+  {
+   "id": "N05",
+   "orden": "KCl 20 mEq diluido en 100 mL, pasar en 2 horas",
+   "espera": {
+    "bloquear": false,
+    "codigos_no_incluyen": [
+     "kcl_ev_directo"
+    ]
+   }
+  },
+  {
+   "id": "N06",
+   "orden": "Insulina R 10U SC",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "insulina_U"
+    ]
+   }
+  },
+  {
+   "id": "N07",
+   "orden": "Insulina NPH 24U antes del desayuno",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "insulina_U"
+    ]
+   }
+  },
+  {
+   "id": "N08",
+   "orden": "Insulina cristalina 10 unidades subcutánea",
+   "espera": {
+    "bloquear": false,
+    "codigos_no_incluyen": [
+     "insulina_U"
+    ]
+   }
+  },
+  {
+   "id": "N09",
+   "orden": "NaCl 20% 100 mL EV en bolo",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "nacl_hipertonico_bolo"
+    ]
+   }
+  },
+  {
+   "id": "N10",
+   "orden": "Cloruro de sodio hipertónico 3% 150 mL EV rápido",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "nacl_hipertonico_bolo"
+    ]
+   }
+  },
+  {
+   "id": "N11",
+   "orden": "NaCl 20% 100 mL en infusión controlada por bomba en 6 h",
+   "espera": {
+    "bloquear": false,
+    "codigos_no_incluyen": [
+     "nacl_hipertonico_bolo"
+    ]
+   }
+  },
+  {
+   "id": "N12",
+   "orden": "ClNa 0.9% 1000 mL EV",
+   "espera": {
+    "bloquear": false,
+    "codigos_no_incluyen": [
+     "nacl_hipertonico_bolo"
+    ]
+   }
+  },
+  {
+   "id": "N13",
+   "orden": "Vincristina 2 mg intratecal",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "vincristina_intratecal"
+    ]
+   }
+  },
+  {
+   "id": "N14",
+   "orden": "Vincristina 2 mg EV",
+   "espera": {
+    "bloquear": false,
+    "codigos_no_incluyen": [
+     "vincristina_intratecal"
+    ]
+   }
+  },
+  {
+   "id": "N15",
+   "orden": "Sulfato de magnesio 2 g EV directo",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "magnesio_bolo"
+    ]
+   }
+  },
+  {
+   "id": "N16",
+   "orden": "Sulfato de magnesio 2 g en 100 mL, infusión en 20 min",
+   "espera": {
+    "bloquear": false,
+    "codigos_no_incluyen": [
+     "magnesio_bolo"
+    ]
+   }
+  },
+  {
+   "id": "N17",
+   "orden": "Digoxina ,25 mg VO",
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "decimal_desnudo_alto_riesgo"
+    ]
+   }
+  },
+  {
+   "id": "N18",
+   "orden": "Morfina 2.0 mg EV",
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "cero_colgante_alto_riesgo"
+    ]
+   }
+  },
+  {
+   "id": "N19",
+   "orden": "Digoxina 50 ug VO",
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "abreviatura_microgramos_ug"
+    ]
+   }
+  },
+  {
+   "id": "N20",
+   "orden": "KCl 10,000 mEq EV directo",
+   "espera": {
+    "bloquear": true,
+    "codigos_incluyen": [
+     "dosis_ambigua_alto_riesgo",
+     "kcl_ev_directo"
+    ]
+   }
+  },
+  {
+   "id": "N21",
+   "orden": "Heparina 5000 UI SC cada 12 h",
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "abreviatura_SC"
+    ]
+   }
+  },
+  {
+   "id": "N22",
+   "orden": "Paracetamol 500 mg VO cada 8 h",
+   "espera": {
+    "bloquear": false,
+    "codigos_no_incluyen": [
+     "alto_riesgo_doble_chequeo"
+    ]
+   }
+  },
+  {
+   "id": "N23",
+   "orden": "Enoxaparina 40 mg SC",
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "abreviatura_SC"
+    ]
+   }
+  },
+  {
+   "id": "N24",
+   "orden": "Adrenalina 1 mg EV en PCR",
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "alto_riesgo_doble_chequeo"
+    ]
+   }
+  }
+ ],
+ "bhe": [
+  {
+   "id": "B01",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 24,
+    "edad": "neonato",
+    "ingresos": {
+     "ev": 250
+    },
+    "egresos": {
+     "diuresis": 90
+    }
+   },
+   "espera": {
+    "clasificacion": "normal",
+    "alertas_no_incluyen": [
+     "anuria"
+    ]
+   }
+  },
+  {
+   "id": "B02",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 24,
+    "edad": "neonato",
+    "ingresos": {
+     "ev": 200
+    },
+    "egresos": {
+     "diuresis": 30
+    }
+   },
+   "espera": {
+    "clasificacion": "anuria",
+    "alertas_incluyen": [
+     "anuria"
+    ]
+   }
+  },
+  {
+   "id": "B03",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 24,
+    "edad": "neonato",
+    "ingresos": {
+     "ev": 200
+    },
+    "egresos": {
+     "diuresis": 60
+    }
+   },
+   "espera": {
+    "clasificacion": "oliguria",
+    "alertas_incluyen": [
+     "oliguria"
+    ]
+   }
+  },
+  {
+   "id": "B04",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 24,
+    "edad": "neonato",
+    "ingresos": {
+     "ev": 400
+    },
+    "egresos": {
+     "diuresis": 350
+    }
+   },
+   "espera": {
+    "clasificacion": "poliuria",
+    "alertas_incluyen": [
+     "poliuria"
+    ]
+   }
+  },
+  {
+   "id": "B05",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 24,
+    "edad": "adulto",
+    "ingresos": {
+     "ev": 500
+    },
+    "egresos": {
+     "diuresis": 50
+    }
+   },
+   "espera": {
+    "clasificacion": "anuria",
+    "alertas_incluyen": [
+     "anuria"
+    ]
+   }
+  },
+  {
+   "id": "B06",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 24,
+    "edad": "adulto",
+    "ingresos": {
+     "oral": 1500,
+     "ev": 1000
+    },
+    "egresos": {
+     "diuresis": 1200
+    }
+   },
+   "espera": {
+    "clasificacion": "normal"
+   }
+  },
+  {
+   "id": "B07",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 24,
+    "edad": "adulto",
+    "ingresos": {
+     "oral": 3000,
+     "ev": 3000
+    },
+    "egresos": {
+     "diuresis": 5000
+    }
+   },
+   "espera": {
+    "clasificacion": "poliuria",
+    "alertas_incluyen": [
+     "poliuria"
+    ]
+   }
+  },
+  {
+   "id": "B08",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 12,
+    "edad": "lactante",
+    "ingresos": {
+     "ev": 600
+    },
+    "egresos": {
+     "diuresis": 40
+    }
+   },
+   "espera": {
+    "clasificacion": "anuria",
+    "alertas_incluyen": [
+     "anuria"
+    ]
+   }
+  },
+  {
+   "id": "B09",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 12,
+    "edad": "lactante",
+    "ingresos": {
+     "ev": 600
+    },
+    "egresos": {
+     "diuresis": 90
+    }
+   },
+   "espera": {
+    "clasificacion": "oliguria",
+    "alertas_incluyen": [
+     "oliguria"
+    ]
+   }
+  },
+  {
+   "id": "B10",
+   "escenario": {
+    "peso_kg": 20,
+    "horas": 12,
+    "edad": "nino",
+    "ingresos": {
+     "oral": 500,
+     "ev": 300
+    },
+    "egresos": {
+     "diuresis": 300
+    }
+   },
+   "espera": {
+    "clasificacion": "normal"
+   }
+  },
+  {
+   "id": "B11",
+   "escenario": {
+    "peso_kg": 7,
+    "horas": 24,
+    "edad": 0.5,
+    "ingresos": {
+     "ev": 400
+    },
+    "egresos": {
+     "diuresis": 70
+    }
+   },
+   "espera": {
+    "clasificacion": "anuria",
+    "grupo_edad": "lactante"
+   }
+  },
+  {
+   "id": "B12",
+   "escenario": {
+    "peso_kg": 65,
+    "horas": 24,
+    "edad": 45,
+    "ingresos": {
+     "oral": 2000
+    },
+    "egresos": {
+     "diuresis": 1500
+    }
+   },
+   "espera": {
+    "clasificacion": "normal",
+    "grupo_edad": "adulto"
+   }
+  },
+  {
+   "id": "B13",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 24,
+    "edad": "nino",
+    "ingresos": {
+     "ev": 1200
+    },
+    "egresos": {
+     "diuresis": 300
+    }
+   },
+   "espera": {
+    "alertas_incluyen": [
+     "sobrecarga_hidrica"
+    ]
+   }
+  },
+  {
+   "id": "B14",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 24,
+    "edad": "nino",
+    "ingresos": {
+     "ev": 100
+    },
+    "egresos": {
+     "diuresis": 300,
+     "vomitos": 400,
+     "deposiciones": 300
+    }
+   },
+   "espera": {
+    "alertas_incluyen": [
+     "deficit_hidrico"
+    ]
+   }
+  },
+  {
+   "id": "B15",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 24,
+    "edad": "adulto",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "ev": 2000
+    },
+    "egresos": {
+     "diuresis": 1500
+    }
+   },
+   "espera": {
+    "clasificacion": "normal"
+   }
+  },
+  {
+   "id": "B16",
+   "escenario": {
+    "peso_kg": 0,
+    "horas": 24,
+    "edad": "adulto",
+    "ingresos": {
+     "ev": 100
+    },
+    "egresos": {
+     "diuresis": 100
+    }
+   },
+   "espera": {
+    "alertas_incluyen": [
+     "peso_u_horas_invalidos"
+    ]
+   }
+  },
+  {
+   "id": "B17",
+   "escenario": {
+    "peso_kg": 50,
+    "horas": 24,
+    "edad": "adolescente",
+    "ingresos": {
+     "oral": 1500
+    },
+    "egresos": {
+     "diuresis": 600
+    }
+   },
+   "espera": {
+    "clasificacion": "normal"
+   }
+  },
+  {
+   "id": "B18",
+   "escenario": {
+    "peso_kg": 50,
+    "horas": 24,
+    "edad": "adolescente",
+    "ingresos": {
+     "oral": 1500
+    },
+    "egresos": {
+     "diuresis": 500
+    }
+   },
+   "espera": {
+    "clasificacion": "oliguria"
+   }
+  },
+  {
+   "id": "B19",
+   "escenario": {
+    "peso_kg": 60,
+    "horas": 24,
+    "edad": "anciano",
+    "ingresos": {
+     "oral": 1000
+    },
+    "egresos": {
+     "diuresis": 900
+    }
+   },
+   "espera": {
+    "grupo_edad": "adulto",
+    "clasificacion": "normal"
+   }
+  },
+  {
+   "id": "B20",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 24,
+    "edad": "neonato",
+    "ingresos": {
+     "ev": 200
+    },
+    "egresos": {
+     "diuresis": 72
+    }
+   },
+   "espera": {
+    "clasificacion": "normal"
+   }
+  },
+  {
+   "id": "B21",
+   "escenario": {
+    "peso_kg": "3",
+    "horas": "24",
+    "edad": "neonato",
+    "ingresos": {
+     "ev": "90"
+    },
+    "egresos": {
+     "diuresis": "90"
+    }
+   },
+   "espera": {
+    "clasificacion": "normal"
+   }
+  },
+  {
+   "id": "B22",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 24,
+    "edad": "adulto",
+    "ingresos": {
+     "oral": 1000,
+     "ev": 1000
+    },
+    "egresos": {
+     "diuresis": 1200,
+     "deposiciones": 100
+    }
+   },
+   "espera": {
+    "clasificacion": "normal"
+   }
+  }
+ ],
+ "bhe_paridad": [
+  {
+   "id": "PAR01",
+   "escenario": {
+    "peso_kg": 2.5,
+    "horas": 24,
+    "edad": "neonato",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 37,
+     "ev": 53,
+     "medicamentos": 7
+    },
+    "egresos": {
+     "diuresis": 61,
+     "vomitos": 11,
+     "deposiciones": 13
+    }
+   }
+  },
+  {
+   "id": "PAR02",
+   "escenario": {
+    "peso_kg": 2.5,
+    "horas": 12,
+    "edad": "lactante",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 74,
+     "ev": 106,
+     "medicamentos": 14
+    },
+    "egresos": {
+     "diuresis": 122,
+     "vomitos": 22,
+     "deposiciones": 26
+    }
+   }
+  },
+  {
+   "id": "PAR03",
+   "escenario": {
+    "peso_kg": 2.5,
+    "horas": 24,
+    "edad": "nino",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 111,
+     "ev": 159,
+     "medicamentos": 21
+    },
+    "egresos": {
+     "diuresis": 183,
+     "vomitos": 33,
+     "deposiciones": 39
+    }
+   }
+  },
+  {
+   "id": "PAR04",
+   "escenario": {
+    "peso_kg": 2.5,
+    "horas": 12,
+    "edad": "adolescente",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 148,
+     "ev": 212,
+     "medicamentos": 28
+    },
+    "egresos": {
+     "diuresis": 244,
+     "vomitos": 44,
+     "deposiciones": 52
+    }
+   }
+  },
+  {
+   "id": "PAR05",
+   "escenario": {
+    "peso_kg": 2.5,
+    "horas": 24,
+    "edad": "adulto",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 185,
+     "ev": 265,
+     "medicamentos": 35
+    },
+    "egresos": {
+     "diuresis": 305,
+     "vomitos": 55,
+     "deposiciones": 65
+    }
+   }
+  },
+  {
+   "id": "PAR06",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 12,
+    "edad": "neonato",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 222,
+     "ev": 318,
+     "medicamentos": 42
+    },
+    "egresos": {
+     "diuresis": 366,
+     "vomitos": 66,
+     "deposiciones": 78
+    }
+   }
+  },
+  {
+   "id": "PAR07",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 24,
+    "edad": "lactante",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 259,
+     "ev": 371,
+     "medicamentos": 49
+    },
+    "egresos": {
+     "diuresis": 427,
+     "vomitos": 77,
+     "deposiciones": 91
+    }
+   }
+  },
+  {
+   "id": "PAR08",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 12,
+    "edad": "nino",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 296,
+     "ev": 424,
+     "medicamentos": 56
+    },
+    "egresos": {
+     "diuresis": 488,
+     "vomitos": 88,
+     "deposiciones": 104
+    }
+   }
+  },
+  {
+   "id": "PAR09",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 24,
+    "edad": "adolescente",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 333,
+     "ev": 477,
+     "medicamentos": 63
+    },
+    "egresos": {
+     "diuresis": 549,
+     "vomitos": 99,
+     "deposiciones": 117
+    }
+   }
+  },
+  {
+   "id": "PAR10",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 12,
+    "edad": "adulto",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 370,
+     "ev": 530,
+     "medicamentos": 70
+    },
+    "egresos": {
+     "diuresis": 610,
+     "vomitos": 110,
+     "deposiciones": 130
+    }
+   }
+  },
+  {
+   "id": "PAR11",
+   "escenario": {
+    "peso_kg": 7,
+    "horas": 24,
+    "edad": "neonato",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 407,
+     "ev": 583,
+     "medicamentos": 77
+    },
+    "egresos": {
+     "diuresis": 671,
+     "vomitos": 1,
+     "deposiciones": 143
+    }
+   }
+  },
+  {
+   "id": "PAR12",
+   "escenario": {
+    "peso_kg": 7,
+    "horas": 12,
+    "edad": "lactante",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 444,
+     "ev": 636,
+     "medicamentos": 84
+    },
+    "egresos": {
+     "diuresis": 732,
+     "vomitos": 12,
+     "deposiciones": 156
+    }
+   }
+  },
+  {
+   "id": "PAR13",
+   "escenario": {
+    "peso_kg": 7,
+    "horas": 24,
+    "edad": "nino",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 481,
+     "ev": 689,
+     "medicamentos": 1
+    },
+    "egresos": {
+     "diuresis": 793,
+     "vomitos": 23,
+     "deposiciones": 169
+    }
+   }
+  },
+  {
+   "id": "PAR14",
+   "escenario": {
+    "peso_kg": 7,
+    "horas": 12,
+    "edad": "adolescente",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 18,
+     "ev": 742,
+     "medicamentos": 8
+    },
+    "egresos": {
+     "diuresis": 854,
+     "vomitos": 34,
+     "deposiciones": 182
+    }
+   }
+  },
+  {
+   "id": "PAR15",
+   "escenario": {
+    "peso_kg": 7,
+    "horas": 24,
+    "edad": "adulto",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 55,
+     "ev": 795,
+     "medicamentos": 15
+    },
+    "egresos": {
+     "diuresis": 15,
+     "vomitos": 45,
+     "deposiciones": 195
+    }
+   }
+  },
+  {
+   "id": "PAR16",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 12,
+    "edad": "neonato",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 92,
+     "ev": 848,
+     "medicamentos": 22
+    },
+    "egresos": {
+     "diuresis": 76,
+     "vomitos": 56,
+     "deposiciones": 8
+    }
+   }
+  },
+  {
+   "id": "PAR17",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 24,
+    "edad": "lactante",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 129,
+     "ev": 901,
+     "medicamentos": 29
+    },
+    "egresos": {
+     "diuresis": 137,
+     "vomitos": 67,
+     "deposiciones": 21
+    }
+   }
+  },
+  {
+   "id": "PAR18",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 12,
+    "edad": "nino",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 166,
+     "ev": 954,
+     "medicamentos": 36
+    },
+    "egresos": {
+     "diuresis": 198,
+     "vomitos": 78,
+     "deposiciones": 34
+    }
+   }
+  },
+  {
+   "id": "PAR19",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 24,
+    "edad": "adolescente",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 203,
+     "ev": 1007,
+     "medicamentos": 43
+    },
+    "egresos": {
+     "diuresis": 259,
+     "vomitos": 89,
+     "deposiciones": 47
+    }
+   }
+  },
+  {
+   "id": "PAR20",
+   "escenario": {
+    "peso_kg": 10,
+    "horas": 12,
+    "edad": "adulto",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 240,
+     "ev": 1060,
+     "medicamentos": 50
+    },
+    "egresos": {
+     "diuresis": 320,
+     "vomitos": 100,
+     "deposiciones": 60
+    }
+   }
+  },
+  {
+   "id": "PAR21",
+   "escenario": {
+    "peso_kg": 15,
+    "horas": 24,
+    "edad": "neonato",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 277,
+     "ev": 1113,
+     "medicamentos": 57
+    },
+    "egresos": {
+     "diuresis": 381,
+     "vomitos": 111,
+     "deposiciones": 73
+    }
+   }
+  },
+  {
+   "id": "PAR22",
+   "escenario": {
+    "peso_kg": 15,
+    "horas": 12,
+    "edad": "lactante",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 314,
+     "ev": 1166,
+     "medicamentos": 64
+    },
+    "egresos": {
+     "diuresis": 442,
+     "vomitos": 2,
+     "deposiciones": 86
+    }
+   }
+  },
+  {
+   "id": "PAR23",
+   "escenario": {
+    "peso_kg": 15,
+    "horas": 24,
+    "edad": "nino",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 351,
+     "ev": 19,
+     "medicamentos": 71
+    },
+    "egresos": {
+     "diuresis": 503,
+     "vomitos": 13,
+     "deposiciones": 99
+    }
+   }
+  },
+  {
+   "id": "PAR24",
+   "escenario": {
+    "peso_kg": 15,
+    "horas": 12,
+    "edad": "adolescente",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 388,
+     "ev": 72,
+     "medicamentos": 78
+    },
+    "egresos": {
+     "diuresis": 564,
+     "vomitos": 24,
+     "deposiciones": 112
+    }
+   }
+  },
+  {
+   "id": "PAR25",
+   "escenario": {
+    "peso_kg": 15,
+    "horas": 24,
+    "edad": "adulto",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 425,
+     "ev": 125,
+     "medicamentos": 85
+    },
+    "egresos": {
+     "diuresis": 625,
+     "vomitos": 35,
+     "deposiciones": 125
+    }
+   }
+  },
+  {
+   "id": "PAR26",
+   "escenario": {
+    "peso_kg": 20,
+    "horas": 12,
+    "edad": "neonato",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 462,
+     "ev": 178,
+     "medicamentos": 2
+    },
+    "egresos": {
+     "diuresis": 686,
+     "vomitos": 46,
+     "deposiciones": 138
+    }
+   }
+  },
+  {
+   "id": "PAR27",
+   "escenario": {
+    "peso_kg": 20,
+    "horas": 24,
+    "edad": "lactante",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 499,
+     "ev": 231,
+     "medicamentos": 9
+    },
+    "egresos": {
+     "diuresis": 747,
+     "vomitos": 57,
+     "deposiciones": 151
+    }
+   }
+  },
+  {
+   "id": "PAR28",
+   "escenario": {
+    "peso_kg": 20,
+    "horas": 12,
+    "edad": "nino",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 36,
+     "ev": 284,
+     "medicamentos": 16
+    },
+    "egresos": {
+     "diuresis": 808,
+     "vomitos": 68,
+     "deposiciones": 164
+    }
+   }
+  },
+  {
+   "id": "PAR29",
+   "escenario": {
+    "peso_kg": 20,
+    "horas": 24,
+    "edad": "adolescente",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 73,
+     "ev": 337,
+     "medicamentos": 23
+    },
+    "egresos": {
+     "diuresis": 869,
+     "vomitos": 79,
+     "deposiciones": 177
+    }
+   }
+  },
+  {
+   "id": "PAR30",
+   "escenario": {
+    "peso_kg": 20,
+    "horas": 12,
+    "edad": "adulto",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 110,
+     "ev": 390,
+     "medicamentos": 30
+    },
+    "egresos": {
+     "diuresis": 30,
+     "vomitos": 90,
+     "deposiciones": 190
+    }
+   }
+  },
+  {
+   "id": "PAR31",
+   "escenario": {
+    "peso_kg": 35,
+    "horas": 24,
+    "edad": "neonato",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 147,
+     "ev": 443,
+     "medicamentos": 37
+    },
+    "egresos": {
+     "diuresis": 91,
+     "vomitos": 101,
+     "deposiciones": 3
+    }
+   }
+  },
+  {
+   "id": "PAR32",
+   "escenario": {
+    "peso_kg": 35,
+    "horas": 12,
+    "edad": "lactante",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 184,
+     "ev": 496,
+     "medicamentos": 44
+    },
+    "egresos": {
+     "diuresis": 152,
+     "vomitos": 112,
+     "deposiciones": 16
+    }
+   }
+  },
+  {
+   "id": "PAR33",
+   "escenario": {
+    "peso_kg": 35,
+    "horas": 24,
+    "edad": "nino",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 221,
+     "ev": 549,
+     "medicamentos": 51
+    },
+    "egresos": {
+     "diuresis": 213,
+     "vomitos": 3,
+     "deposiciones": 29
+    }
+   }
+  },
+  {
+   "id": "PAR34",
+   "escenario": {
+    "peso_kg": 35,
+    "horas": 12,
+    "edad": "adolescente",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 258,
+     "ev": 602,
+     "medicamentos": 58
+    },
+    "egresos": {
+     "diuresis": 274,
+     "vomitos": 14,
+     "deposiciones": 42
+    }
+   }
+  },
+  {
+   "id": "PAR35",
+   "escenario": {
+    "peso_kg": 35,
+    "horas": 24,
+    "edad": "adulto",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 295,
+     "ev": 655,
+     "medicamentos": 65
+    },
+    "egresos": {
+     "diuresis": 335,
+     "vomitos": 25,
+     "deposiciones": 55
+    }
+   }
+  },
+  {
+   "id": "PAR36",
+   "escenario": {
+    "peso_kg": 45,
+    "horas": 12,
+    "edad": "neonato",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 332,
+     "ev": 708,
+     "medicamentos": 72
+    },
+    "egresos": {
+     "diuresis": 396,
+     "vomitos": 36,
+     "deposiciones": 68
+    }
+   }
+  },
+  {
+   "id": "PAR37",
+   "escenario": {
+    "peso_kg": 45,
+    "horas": 24,
+    "edad": "lactante",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 369,
+     "ev": 761,
+     "medicamentos": 79
+    },
+    "egresos": {
+     "diuresis": 457,
+     "vomitos": 47,
+     "deposiciones": 81
+    }
+   }
+  },
+  {
+   "id": "PAR38",
+   "escenario": {
+    "peso_kg": 45,
+    "horas": 12,
+    "edad": "nino",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 406,
+     "ev": 814,
+     "medicamentos": 86
+    },
+    "egresos": {
+     "diuresis": 518,
+     "vomitos": 58,
+     "deposiciones": 94
+    }
+   }
+  },
+  {
+   "id": "PAR39",
+   "escenario": {
+    "peso_kg": 45,
+    "horas": 24,
+    "edad": "adolescente",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 443,
+     "ev": 867,
+     "medicamentos": 3
+    },
+    "egresos": {
+     "diuresis": 579,
+     "vomitos": 69,
+     "deposiciones": 107
+    }
+   }
+  },
+  {
+   "id": "PAR40",
+   "escenario": {
+    "peso_kg": 45,
+    "horas": 12,
+    "edad": "adulto",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 480,
+     "ev": 920,
+     "medicamentos": 10
+    },
+    "egresos": {
+     "diuresis": 640,
+     "vomitos": 80,
+     "deposiciones": 120
+    }
+   }
+  },
+  {
+   "id": "PAR41",
+   "escenario": {
+    "peso_kg": 50,
+    "horas": 24,
+    "edad": "neonato",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 17,
+     "ev": 973,
+     "medicamentos": 17
+    },
+    "egresos": {
+     "diuresis": 701,
+     "vomitos": 91,
+     "deposiciones": 133
+    }
+   }
+  },
+  {
+   "id": "PAR42",
+   "escenario": {
+    "peso_kg": 50,
+    "horas": 12,
+    "edad": "lactante",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 54,
+     "ev": 1026,
+     "medicamentos": 24
+    },
+    "egresos": {
+     "diuresis": 762,
+     "vomitos": 102,
+     "deposiciones": 146
+    }
+   }
+  },
+  {
+   "id": "PAR43",
+   "escenario": {
+    "peso_kg": 50,
+    "horas": 24,
+    "edad": "nino",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 91,
+     "ev": 1079,
+     "medicamentos": 31
+    },
+    "egresos": {
+     "diuresis": 823,
+     "vomitos": 113,
+     "deposiciones": 159
+    }
+   }
+  },
+  {
+   "id": "PAR44",
+   "escenario": {
+    "peso_kg": 50,
+    "horas": 12,
+    "edad": "adolescente",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 128,
+     "ev": 1132,
+     "medicamentos": 38
+    },
+    "egresos": {
+     "diuresis": 884,
+     "vomitos": 4,
+     "deposiciones": 172
+    }
+   }
+  },
+  {
+   "id": "PAR45",
+   "escenario": {
+    "peso_kg": 50,
+    "horas": 24,
+    "edad": "adulto",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 165,
+     "ev": 1185,
+     "medicamentos": 45
+    },
+    "egresos": {
+     "diuresis": 45,
+     "vomitos": 15,
+     "deposiciones": 185
+    }
+   }
+  },
+  {
+   "id": "PAR46",
+   "escenario": {
+    "peso_kg": 60,
+    "horas": 12,
+    "edad": "neonato",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 202,
+     "ev": 38,
+     "medicamentos": 52
+    },
+    "egresos": {
+     "diuresis": 106,
+     "vomitos": 26,
+     "deposiciones": 198
+    }
+   }
+  },
+  {
+   "id": "PAR47",
+   "escenario": {
+    "peso_kg": 60,
+    "horas": 24,
+    "edad": "lactante",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 239,
+     "ev": 91,
+     "medicamentos": 59
+    },
+    "egresos": {
+     "diuresis": 167,
+     "vomitos": 37,
+     "deposiciones": 11
+    }
+   }
+  },
+  {
+   "id": "PAR48",
+   "escenario": {
+    "peso_kg": 60,
+    "horas": 12,
+    "edad": "nino",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 276,
+     "ev": 144,
+     "medicamentos": 66
+    },
+    "egresos": {
+     "diuresis": 228,
+     "vomitos": 48,
+     "deposiciones": 24
+    }
+   }
+  },
+  {
+   "id": "PAR49",
+   "escenario": {
+    "peso_kg": 60,
+    "horas": 24,
+    "edad": "adolescente",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 313,
+     "ev": 197,
+     "medicamentos": 73
+    },
+    "egresos": {
+     "diuresis": 289,
+     "vomitos": 59,
+     "deposiciones": 37
+    }
+   }
+  },
+  {
+   "id": "PAR50",
+   "escenario": {
+    "peso_kg": 60,
+    "horas": 12,
+    "edad": "adulto",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 350,
+     "ev": 250,
+     "medicamentos": 80
+    },
+    "egresos": {
+     "diuresis": 350,
+     "vomitos": 70,
+     "deposiciones": 50
+    }
+   }
+  },
+  {
+   "id": "PAR51",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 24,
+    "edad": "neonato",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 387,
+     "ev": 303,
+     "medicamentos": 87
+    },
+    "egresos": {
+     "diuresis": 411,
+     "vomitos": 81,
+     "deposiciones": 63
+    }
+   }
+  },
+  {
+   "id": "PAR52",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 12,
+    "edad": "lactante",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 424,
+     "ev": 356,
+     "medicamentos": 4
+    },
+    "egresos": {
+     "diuresis": 472,
+     "vomitos": 92,
+     "deposiciones": 76
+    }
+   }
+  },
+  {
+   "id": "PAR53",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 24,
+    "edad": "nino",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 461,
+     "ev": 409,
+     "medicamentos": 11
+    },
+    "egresos": {
+     "diuresis": 533,
+     "vomitos": 103,
+     "deposiciones": 89
+    }
+   }
+  },
+  {
+   "id": "PAR54",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 12,
+    "edad": "adolescente",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 498,
+     "ev": 462,
+     "medicamentos": 18
+    },
+    "egresos": {
+     "diuresis": 594,
+     "vomitos": 114,
+     "deposiciones": 102
+    }
+   }
+  },
+  {
+   "id": "PAR55",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 24,
+    "edad": "adulto",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 35,
+     "ev": 515,
+     "medicamentos": 25
+    },
+    "egresos": {
+     "diuresis": 655,
+     "vomitos": 5,
+     "deposiciones": 115
+    }
+   }
+  },
+  {
+   "id": "PAR56",
+   "escenario": {
+    "peso_kg": 85,
+    "horas": 12,
+    "edad": "neonato",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 72,
+     "ev": 568,
+     "medicamentos": 32
+    },
+    "egresos": {
+     "diuresis": 716,
+     "vomitos": 16,
+     "deposiciones": 128
+    }
+   }
+  },
+  {
+   "id": "PAR57",
+   "escenario": {
+    "peso_kg": 85,
+    "horas": 24,
+    "edad": "lactante",
+    "temperatura_c": 38.0,
+    "ingresos": {
+     "oral": 109,
+     "ev": 621,
+     "medicamentos": 39
+    },
+    "egresos": {
+     "diuresis": 777,
+     "vomitos": 27,
+     "deposiciones": 141
+    }
+   }
+  },
+  {
+   "id": "PAR58",
+   "escenario": {
+    "peso_kg": 85,
+    "horas": 12,
+    "edad": "nino",
+    "temperatura_c": 39.0,
+    "ingresos": {
+     "oral": 146,
+     "ev": 674,
+     "medicamentos": 46
+    },
+    "egresos": {
+     "diuresis": 838,
+     "vomitos": 38,
+     "deposiciones": 154
+    }
+   }
+  },
+  {
+   "id": "PAR59",
+   "escenario": {
+    "peso_kg": 85,
+    "horas": 24,
+    "edad": "adolescente",
+    "temperatura_c": 40.0,
+    "ingresos": {
+     "oral": 183,
+     "ev": 727,
+     "medicamentos": 53
+    },
+    "egresos": {
+     "diuresis": 899,
+     "vomitos": 49,
+     "deposiciones": 167
+    }
+   }
+  },
+  {
+   "id": "PAR60",
+   "escenario": {
+    "peso_kg": 85,
+    "horas": 12,
+    "edad": "adulto",
+    "temperatura_c": 37.0,
+    "ingresos": {
+     "oral": 220,
+     "ev": 780,
+     "medicamentos": 60
+    },
+    "egresos": {
+     "diuresis": 60,
+     "vomitos": 60,
+     "deposiciones": 180
+    }
+   }
+  },
+  {
+   "id": "PARX1",
+   "escenario": {
+    "peso_kg": 3,
+    "horas": 24,
+    "edad": "neonato",
+    "ingresos": {
+     "ev": 250,
+     "medicamentos": 30
+    },
+    "egresos": {
+     "diuresis": 90
+    }
+   }
+  },
+  {
+   "id": "PARX2",
+   "escenario": {
+    "peso_kg": 0,
+    "horas": 0,
+    "edad": "adulto",
+    "ingresos": {},
+    "egresos": {}
+   }
+  },
+  {
+   "id": "PARX3",
+   "escenario": {
+    "peso_kg": 70,
+    "horas": 1,
+    "edad": "adulto",
+    "temperatura_c": 41.5,
+    "ingresos": {
+     "ev": 50
+    },
+    "egresos": {
+     "diuresis": 5
+    }
+   }
+  },
+  {
+   "id": "PARX4",
+   "escenario": {
+    "peso_kg": "65",
+    "horas": "24",
+    "edad": 45,
+    "ingresos": {
+     "oral": "2000"
+    },
+    "egresos": {
+     "diuresis": "1500"
+    }
+   }
+  }
+ ]
+}

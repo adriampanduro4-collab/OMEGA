@@ -49,12 +49,12 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 - [x] 2.c PII (compuerta `conPrivacidad` previa a IA — postura fuerte), path traversal (`_dentro` — blindado), concurrencia SQLite (WAL+timeout — ok), ReDoS/DoS medido (O(n²) reproducido)
 - [x] 2.d Entregable `02_auditoria_seguridad_xss_prompt_injection.md` + commit
 
-### BLOQUE 3 · Laboratorio staging
-- [ ] 3.a `modulos/parser_clinico_unificado.py`
-- [ ] 3.b `modulos/bhe_unificado.py` + `modulos/bhe_unificado.mjs` + paridad ≥ 60 escenarios
-- [ ] 3.c `modulos/nunca_eventos_ismp.py`
-- [ ] 3.d `banco_80_adversarios_peru.json` + `test_staging_carril_b.py` (≥ 150 pruebas)
-- [ ] 3.e `pytest` 100 % en verde + commit
+### BLOQUE 3 · Laboratorio staging ✅
+- [x] 3.a `modulos/parser_clinico_unificado.py` (Decimal/Fraction, trampas ISMP, ambigüedad)
+- [x] 3.b `modulos/bhe_unificado.py` + `.mjs` + paridad **64** escenarios (byte a byte, 16 143 B)
+- [x] 3.c `modulos/nunca_eventos_ismp.py` (KCl EV directo, NaCl 20 %, insulina «U», vincristina IT, Mg bolo)
+- [x] 3.d `banco_80_adversarios_peru.json` (34+24+22) + `test_staging_carril_b.py` (**203** pruebas)
+- [x] 3.e `pytest` 100 % en verde + commit (203 passed; evidencia/03_pytest.txt)
 
 ### BLOQUE 4 · Blueprint
 - [!] 4.a Contrato METRISS línea por línea — `puente_fisiologia.py` y `analisis_caso.js` ausentes; se define sobre lo que sí existe
@@ -71,3 +71,4 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 | Paso 0 | Plan creado; 9 grupos de módulos ausentes identificados | 1.a: arnés de fuzzing sobre la v1.0.46 |
 | Bloque 1 | `fuzz_submotores.py` + `01_red_team_submotores.md`: **25 casos reproducidos → 9 defectos raíz** (CRÍTICO 5, ALTO 13, MEDIO 4, BAJO 3). Evidencia en `evidencia/01_fuzz_salida.txt`. Destacan: H-01 preeclampsia invisible por vocabulario obstétrico (primigesta/multípara/parturienta), H-02 crisis HTA pediátrica sin alarma, H-04 falso "resuelto" por negación, H-05 inversión de restricción hídrica en el alta. | Bloque 2: auditoría de seguridad (prompt injection, XSS, PII, DoS) |
 | Bloque 2 | `02_auditoria_seguridad_*.md`: **postura sólida**. Sin XSS reproducible (PoC real 35/35 payloads neutralizados, `evidencia/02_xss_poc.txt`), sin path traversal (`_dentro` resolve+parents), PII bien defendida (`conPrivacidad` previa a IA + `grabacion` off en prod + depurador `privacidad`). Hallazgos: **H2-01 MEDIO** ReDoS O(n²) reproducido (`evidencia/02_redos_curva.txt`, `02_redos_lista.txt`) + `caso` sin tope; **H2-02 MEDIO** prompt-injection de diseño (fuentes sin endurecer); **H2-03 BAJO** `app.js:260` detail crudo; H2-04/05 informativos. | Bloque 3: laboratorio staging ejecutable (parser, BHE paridad, nunca-eventos, banco 80, ≥150 pruebas) |
+| Bloque 3 | `modulos/` + `banco_80_adversarios_peru.json` + `test_staging_carril_b.py` + `03_laboratorio_staging.md`: **203 pruebas en verde**. Parser (Decimal/Fraction, ISMP, ambigüedad), BHE Py↔Node **paridad byte a byte en 64 escenarios** (16 143 B), nunca-eventos ISMP que bloquean, banco de 80 adversarios peruanos. Corrige H-08 (diuresis por peso: RN 3 kg/90 mL/24 h = 1,25 mL/kg/h = normal) y H-09 (ambigüedad de miles). Evidencia `evidencia/03_pytest.txt`. | Bloque 4: blueprint METRISS Paso 1 + mapa OMEGA-WAVE |
