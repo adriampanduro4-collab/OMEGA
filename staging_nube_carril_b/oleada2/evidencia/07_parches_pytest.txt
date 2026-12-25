@@ -1,0 +1,11 @@
+== Oleada 2 · parches verificados — evidencia ==
+-- Node (autocomprobación de cada .mjs):
+{"ok":true,"archivo":"frontend_signos.mjs","comprobaciones":21}
+{"ok":true,"archivo":"frontend_formatos.mjs","comprobaciones":12}
+{"ok":true,"archivo":"frontend_unidades.mjs","comprobaciones":11}
+{"ok":true,"archivo":"frontend_seguridad.mjs","comprobaciones":13}
+-- pytest (parches Oleada 2):
+...................................                                      [100%]
+35 passed in 3.16s
+-- pytest (suite completa staging = Bloque 3 + Oleada 2):
+238 passed in 3.35s
