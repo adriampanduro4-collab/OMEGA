@@ -1,0 +1,668 @@
+{
+ "version": "2026-12-19",
+ "revisado_por_docente": false,
+ "revisor": "",
+ "fuentes": {
+  "news2": "NEWS2, Royal College of Physicians (2017)",
+  "aha": "AHA/ACC (2025): presión arterial en adultos",
+  "pam": "Surviving Sepsis Campaign (2021): PAM de 65 mmHg o más",
+  "ada": "ADA, Standards of Care (2025)",
+  "ada_crisis": "ADA/EASD, consenso de crisis hiperglucémicas (2024)",
+  "minsa": "MINSA, guía de neumonía en niños (2019), p. 14",
+  "nice": "NICE NG232 (2023)",
+  "gcsp": "Glasgow con pupilas (GCS-P): Brennan, Murray y Teasdale (2018)",
+  "kdigo": "KDIGO, guía de lesión renal aguda (2012)",
+  "omega_balance": "valor de referencia de OMEGA: cada servicio puede usar otro",
+  "pals": "PALS, American Heart Association",
+  "calor": "Más de 40 °C: límite del golpe de calor",
+  "omega": "valores de referencia de OMEGA por grupo de edad",
+  "hta_gestacion": "INMP (2023), MINSA y OPS (2024): PA ≥ 160/110 mmHg = hipertensión grave en el embarazo o puerperio [pendiente validación docente]"
+ },
+ "altura_msnm": 2500,
+ "edad_news2_meses": 192,
+ "posible": {
+  "temp": [
+   25,
+   44
+  ],
+  "fc": [
+   20,
+   260
+  ],
+  "fr": [
+   1,
+   99
+  ],
+  "sato2": [
+   40,
+   100
+  ],
+  "pvc": [
+   -10,
+   40
+  ],
+  "glucemia": [
+   10,
+   999
+  ],
+  "pas": [
+   40,
+   300
+  ],
+  "pad": [
+   10,
+   200
+  ],
+  "glasgow": [
+   3,
+   15
+  ]
+ },
+ "normal": {
+  "temp": "36 – 37,4 °C",
+  "fc": "60 – 100 lpm",
+  "fr": "12 – 20 rpm",
+  "pa": "101/60 – 139/89 mmHg",
+  "pam": "≥ 65 mmHg",
+  "pvc": "5 – 12 cmH₂O",
+  "sato2": "≥ 95 %",
+  "sato2_altura": "más de 85 %",
+  "glucemia": "70 – 180 mg/dL"
+ },
+ "adulto": {
+  "fr": [
+   [
+    8,
+    3,
+    "critico",
+    "bradipnea",
+    "news2"
+   ],
+   [
+    11,
+    1,
+    "alterado",
+    "bradipnea",
+    "news2"
+   ],
+   [
+    20,
+    0,
+    "normal",
+    "",
+    "news2"
+   ],
+   [
+    24,
+    2,
+    "alterado",
+    "taquipnea",
+    "news2"
+   ],
+   [
+    null,
+    3,
+    "critico",
+    "taquipnea",
+    "news2"
+   ]
+  ],
+  "fc": [
+   [
+    40,
+    3,
+    "critico",
+    "bradicardia",
+    "news2"
+   ],
+   [
+    50,
+    1,
+    "alterado",
+    "bradicardia",
+    "news2"
+   ],
+   [
+    59,
+    0,
+    "alterado",
+    "bradicardia",
+    "news2"
+   ],
+   [
+    90,
+    0,
+    "normal",
+    "",
+    "news2"
+   ],
+   [
+    100,
+    1,
+    "normal",
+    "",
+    "news2"
+   ],
+   [
+    110,
+    1,
+    "alterado",
+    "taquicardia",
+    "news2"
+   ],
+   [
+    130,
+    2,
+    "alterado",
+    "taquicardia",
+    "news2"
+   ],
+   [
+    null,
+    3,
+    "critico",
+    "taquicardia",
+    "news2"
+   ]
+  ],
+  "temp": [
+   [
+    35,
+    3,
+    "critico",
+    "hipotermia",
+    "news2"
+   ],
+   [
+    35.99,
+    1,
+    "alterado",
+    "temperatura baja",
+    "news2"
+   ],
+   [
+    36,
+    1,
+    "normal",
+    "",
+    "news2"
+   ],
+   [
+    37.49,
+    0,
+    "normal",
+    "",
+    "news2"
+   ],
+   [
+    37.99,
+    0,
+    "alterado",
+    "febrícula",
+    "news2"
+   ],
+   [
+    38,
+    0,
+    "alterado",
+    "fiebre",
+    "news2"
+   ],
+   [
+    39,
+    1,
+    "alterado",
+    "fiebre",
+    "news2"
+   ],
+   [
+    39.99,
+    2,
+    "alterado",
+    "fiebre alta",
+    "news2"
+   ],
+   [
+    null,
+    2,
+    "critico",
+    "fiebre muy alta",
+    "calor"
+   ]
+  ],
+  "sato2": [
+   [
+    91,
+    3,
+    "critico",
+    "hipoxemia",
+    "news2"
+   ],
+   [
+    93,
+    2,
+    "alterado",
+    "saturación baja",
+    "news2"
+   ],
+   [
+    94,
+    1,
+    "alterado",
+    "saturación baja",
+    "news2"
+   ],
+   [
+    95,
+    1,
+    "normal",
+    "",
+    "news2"
+   ],
+   [
+    null,
+    0,
+    "normal",
+    "",
+    "news2"
+   ]
+  ],
+  "sato2_altura": [
+   [
+    85,
+    3,
+    "critico",
+    "hipoxemia",
+    "minsa"
+   ],
+   [
+    null,
+    0,
+    "normal",
+    "",
+    "minsa"
+   ]
+  ],
+  "pas": [
+   [
+    90,
+    3,
+    "critico",
+    "hipotensión",
+    "news2"
+   ],
+   [
+    100,
+    2,
+    "alterado",
+    "PA baja",
+    "news2"
+   ],
+   [
+    110,
+    1,
+    "normal",
+    "",
+    "news2"
+   ],
+   [
+    139,
+    0,
+    "normal",
+    "",
+    "news2"
+   ],
+   [
+    179,
+    0,
+    "alterado",
+    "PA elevada",
+    "aha"
+   ],
+   [
+    219,
+    0,
+    "critico",
+    "PA muy alta",
+    "aha"
+   ],
+   [
+    null,
+    3,
+    "critico",
+    "PA muy alta",
+    "news2"
+   ]
+  ],
+  "pad": [
+   [
+    89,
+    0,
+    "normal",
+    "",
+    "aha"
+   ],
+   [
+    119,
+    0,
+    "alterado",
+    "PA elevada",
+    "aha"
+   ],
+   [
+    null,
+    0,
+    "critico",
+    "PA muy alta",
+    "aha"
+   ]
+  ],
+  "glucemia": [
+   [
+    53,
+    0,
+    "critico",
+    "hipoglucemia",
+    "ada"
+   ],
+   [
+    69,
+    0,
+    "alterado",
+    "hipoglucemia",
+    "ada"
+   ],
+   [
+    180,
+    0,
+    "normal",
+    "",
+    "ada"
+   ],
+   [
+    599,
+    0,
+    "alterado",
+    "hiperglucemia",
+    "ada"
+   ],
+   [
+    null,
+    0,
+    "critico",
+    "hiperglucemia",
+    "ada_crisis"
+   ]
+  ],
+  "pvc": [
+   [
+    4.99,
+    0,
+    "alterado",
+    "PVC baja",
+    "omega"
+   ],
+   [
+    12,
+    0,
+    "normal",
+    "",
+    "omega"
+   ],
+   [
+    null,
+    0,
+    "alterado",
+    "PVC alta",
+    "omega"
+   ]
+  ],
+  "glasgow": [
+   [
+    8,
+    3,
+    "critico",
+    "grave",
+    "nice"
+   ],
+   [
+    12,
+    3,
+    "critico",
+    "moderado",
+    "nice"
+   ],
+   [
+    14,
+    3,
+    "alterado",
+    "leve",
+    "nice"
+   ],
+   [
+    null,
+    0,
+    "normal",
+    "sin alteración",
+    "nice"
+   ]
+  ]
+ },
+ "pam_minima": 65,
+ "news2_total": {
+  "urgente": 5,
+  "emergencia": 7,
+  "conciencia": 3,
+  "oxigeno": 2
+ },
+ "diuresis": {
+  "minima": 0.5,
+  "minima_lactante": 1,
+  "lactante_hasta_meses": 12,
+  "abundante": 3,
+  "anuria_24h": 100,
+  "minima_sin_peso": 30
+ },
+ "balance": {
+  "alterado": 500,
+  "critico": 1000
+ },
+ "vomito_abundante": 200,
+ "glasgow_descenso": {
+  "total": 2,
+  "un_punto": 1,
+  "motor": 2,
+  "componente": 3
+ },
+ "eva": {
+  "moderado": 4,
+  "intenso": 7
+ },
+ "gestante": {
+  "pas": 160,
+  "pad": 110,
+  "patron": "\\b(?:gestante|gestaci\\w*|embaraz\\w*|puerper\\w*|pos[\\s-]?parto|post[\\s-]?parto|preeclampsia|eclampsia|primigesta|segundigesta|multigesta|primipara|segundipara|multipara|nulipara|parturient\\w*|cesarea\\w*|g\\d+\\s*p\\d+)\\b"
+ },
+ "ninos": [
+  {
+   "hasta": 1,
+   "nombre": "recién nacido",
+   "rotulo": "recién nacido (menos de 1 mes)",
+   "fc": [
+    100,
+    180
+   ],
+   "fr": [
+    30,
+    60
+   ],
+   "pas": [
+    60,
+    90
+   ]
+  },
+  {
+   "hasta": 12,
+   "nombre": "lactante",
+   "rotulo": "lactante de 1 a 12 meses",
+   "fc": [
+    100,
+    160
+   ],
+   "fr": [
+    30,
+    53
+   ],
+   "pas": [
+    70,
+    100
+   ]
+  },
+  {
+   "hasta": 36,
+   "nombre": "niño de 1 a 3 años",
+   "rotulo": "niño de 1 a 3 años",
+   "fc": [
+    90,
+    150
+   ],
+   "fr": [
+    22,
+    37
+   ],
+   "pas": [
+    80,
+    110
+   ]
+  },
+  {
+   "hasta": 72,
+   "nombre": "preescolar",
+   "rotulo": "preescolar de 3 a 6 años",
+   "fc": [
+    80,
+    140
+   ],
+   "fr": [
+    20,
+    28
+   ],
+   "pas": [
+    85,
+    115
+   ]
+  },
+  {
+   "hasta": 144,
+   "nombre": "escolar",
+   "rotulo": "escolar de 6 a 12 años",
+   "fc": [
+    70,
+    120
+   ],
+   "fr": [
+    18,
+    25
+   ],
+   "pas": [
+    90,
+    120
+   ]
+  },
+  {
+   "hasta": 192,
+   "nombre": "adolescente",
+   "rotulo": "adolescente de 12 a 15 años",
+   "fc": [
+    60,
+    100
+   ],
+   "fr": [
+    12,
+    20
+   ],
+   "pas": [
+    100,
+    130
+   ]
+  }
+ ],
+ "ninos_pad": [
+  50,
+  80
+ ],
+ "ninos_margen": {
+  "fc": [
+   20,
+   20
+  ],
+  "fr": [
+   4,
+   6
+  ],
+  "pas": [
+   5,
+   0
+  ]
+ },
+ "ninos_sato2": {
+  "critico": 92,
+  "critico_altura": 85,
+  "normal_desde": 95
+ },
+ "ninos_temp": {
+  "critico_desde": 40,
+  "critico_hasta": 35,
+  "fiebre_critica_menor_de_3_meses": 38
+ },
+ "lectura": {
+  "pa": [
+   "\\b(?:p\\.?/?a\\.?|t\\.?a\\.?|pas|presion(?: arterial)?|tension(?: arterial)?)(?![a-z0-9])[^\\d\\n;.]{0,14}?(\\d{2,3})\\s*/\\s*(\\d{2,3})\\b",
+   "\\b(\\d{2,3})\\s*/\\s*(\\d{2,3})\\s*mm\\s*hg"
+  ],
+  "pas": [
+   "\\b(?:pas|p/?a|ta|presion(?: arterial)?(?: sistolica)?|sistolica)\\s*[:=]?\\s*(?:de\\s+)?(\\d{2,3})\\b(?!\\s*/)"
+  ],
+  "fr": [
+   "\\b(?:f\\.?\\s?r\\.?|frecuencia respiratoria|respiraciones)(?![a-z0-9])[^\\d\\n;.]{0,14}?(\\d{1,2})\\b(?![./]\\d)",
+   "\\b(\\d{1,2})\\s*(?:rpm|resp\\w*\\s*(?:/|por|x)\\s*min\\w*)"
+  ],
+  "fc": [
+   "\\b(?:f\\.?\\s?c\\.?|frecuencia cardiaca|pulso|pulsaciones)(?![a-z0-9])[^\\d\\n;.]{0,14}?(\\d{2,3})\\b(?![./]\\d)",
+   "\\b(\\d{2,3})\\s*(?:lpm|latidos|pulsaciones)"
+  ],
+  "sato2": [
+   "\\b(?:sp\\s?[o0]2|sat(?:uracion|urando|ura)?\\.?(?:\\s*(?:de\\s+)?(?:o2|oxigeno))?)(?![a-z0-9])[^\\d\\n;.]{0,14}?(\\d{2,3})\\b(?!\\s*(?:l\\b|litros|/|ml))"
+  ],
+  "temp": [
+   "(?<![a-z0-9/])t(?:emp(?:eratura)?)?\\.?\\s*°?\\s*(?:axilar|oral|rectal|de|en)?\\s*[:=]?\\s*(\\d{2}(?:\\.\\d{1,2})?)(?![\\d/])(?!\\s*(?:h\\b|hora|dia|%))",
+   "\\b(?:fiebre|febril|pico)[^\\d\\n;.]{0,14}?(\\d{2}(?:\\.\\d{1,2})?)(?![\\d/])(?!\\s*(?:h\\b|hora|dia|%))",
+   "\\b(\\d{2}(?:\\.\\d{1,2})?)\\s*°\\s*c\\b"
+  ],
+  "glasgow": [
+   "\\b(?:glasgow|gcs|ecg)(?![a-z])\\D{0,12}?(\\d{1,2})(?:\\s*/\\s*15)?\\b(?!\\s*deriv)"
+  ],
+  "glucemia": [
+   "\\b(?:glucemia|glicemia|glucosa|glucometria|hgt|hemoglucotest)(?![a-z0-9])(?!\\s+en orina)[^\\d\\n;.]{0,14}?(\\d{2,3})\\b(?![./]\\d)(?!\\s*(?:%|mmol|g\\b|ml|cc|amp|h\\b|hora|dia))"
+  ]
+ },
+ "oleada3": {
+  "derivado_de": "omega/web/signos_vitales.js (release v1.0.46), tabla entre marcas <tabla>",
+  "correcciones": {
+   "H-01": {
+    "campo": "gestante.patron",
+    "antes": "\\b(gestante|embarazad\\w*|puerper\\w*|preeclampsia|eclampsia)\\b",
+    "despues": "\\b(?:gestante|gestaci\\w*|embaraz\\w*|puerper\\w*|pos[\\s-]?parto|post[\\s-]?parto|preeclampsia|eclampsia|primigesta|segundigesta|multigesta|primipara|segundipara|multipara|nulipara|parturient\\w*|cesarea\\w*|g\\d+\\s*p\\d+)\\b"
+   },
+   "H-03": {
+    "campo": "fuentes.acog → fuentes.hta_gestacion",
+    "nota": "umbral 160/110 sin cambio; reatribuido INMP/MINSA/OPS; cita no verificada en este entorno → [pendiente validación docente]"
+   }
+  },
+  "umbrales_pendientes_validacion_docente": [
+   "gestante.pas=160",
+   "gestante.pad=110",
+   "todos los cortes de la tabla (revisado_por_docente=false en el origen)"
+  ]
+ }
+}

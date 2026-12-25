@@ -30,12 +30,16 @@ Evidencia: `oleada2/evidencia/07_parches_pytest.txt`. Sin `__pycache__` (ejecuci
 | **H-06** | MEDIO | `alta.py:57/69` `_acortar`/`_linea` | `backend_alta.py` `pauta_*` | «(máximo 2000 mg…)» borrado (2000≈año) y cláusula «si glucemia < 70 mg/dL» truncada → *fijo* conserva ambas (no borra paréntesis con dosis; divide en dos viñetas antes que truncar) |
 | **H-07** | MEDIO | `alta.py:30` `_SENCILLO` | `backend_alta.py` `pauta_*` | «Enseñar al paciente a aplicarse la insulina» → *buggy* «…a su familiar…» (reasigna el sujeto); *fijo* «…a la persona…» |
 | **H-08** | MEDIO | `formatos_calculo.js:197-204` `gastoUrinario` | `frontend_formatos.mjs` `gastoUrinario*` | RN 3 kg 90 mL/24 h (1,25 mL/kg/h) `ANURIA` → **normal**; la anuria real (0,21 mL/kg/h) se sigue detectando |
-| **H-10** | MEDIO *(nuevo)* | `formatos_calculo.js:238-251` `calcularTurno`/`automatico` | `frontend_formatos.mjs` `aguaEndogena*` | neonato 3 kg/24 h: agua endógena **300 mL** (plano de adulto, autollenado) → **~14 mL** (0,2 mL/kg/h); adulto 70 kg sin cambios |
+| **H-10** | MEDIO *(nuevo)* | `formatos_calculo.js:238-251` `calcularTurno`/`automatico` | `frontend_formatos.mjs` `aguaEndogena*` | neonato 3 kg/24 h: agua endógena **300 mL** (plano de adulto, autollenado) → **sin autollenado** (campo en blanco/editable + aviso); adulto 70 kg sin cambios · *corregido en Oleada 3 (ver abajo)* |
 
 **H-10 (nuevo en Oleada 2):** `calcularTurno` usa por defecto `modo="12.5"` → agua endógena plana de
 adulto (`12,5 × horas`), y `automatico()` la **autollena en todo turno** sin pasar `modo`, también en
-pediátricos. Un neonato recibe ~300 mL/día de «agua endógena», inflando los ingresos del balance. El
-parche elige el modo por edad: pediátrico escala por peso (`0,2 mL/kg/h`); adulto se conserva.
+pediátricos. Un neonato recibe ~300 mL/día de «agua endógena», inflando los ingresos del balance.
+
+> **Actualización Oleada 3 (H-10):** el parche pediátrico ya **no** usa `0,2 mL/kg/h` (ese ritmo carece
+> de fuente primaria verificada). En pediatría se **desactiva el autollenado** y el campo queda en
+> blanco/editable con aviso `[pendiente validación docente]`; en adultos se conserva el valor plano.
+> Ver `oleada3/signos_fuente_unica/02_fuente_unica_signos.md`.
 
 ## Prioridad 2 — seguridad (Bloque 2)
 

@@ -5,6 +5,9 @@
  * H-10  formatos_calculo.js:238-251 — `calcularTurno` por defecto `modo="12.5"` da agua endógena
  *       plana de adulto (12,5 mL/h) y `automatico()` la autollena en TODO turno, también en
  *       pediátricos: un neonato de 3 kg recibe ~300 mL/día de «agua endógena», inflando el balance.
+ *       CORRECCIÓN Oleada 3: en pediatría NO se inventa un ritmo (0,2 mL/kg/h carece de fuente primaria
+ *       verificada); se DESACTIVA el autollenado y el campo queda en blanco/editable con aviso
+ *       [pendiente validación docente]. En adultos se conserva el comportamiento previo.
  *
  * Ejecutar:  node frontend_formatos.mjs → {"ok":true,...} y exit 0, o lanza y exit 1.
  */
@@ -42,12 +45,18 @@ export function aguaEndogenaBuggy(peso, horas /*, meses */) {
   const endogena = modo === "12.5" ? 12.5 * horas : hayPeso ? kg * (modo === "0.2_kg" ? 0.2 : 0.5) * horas : null;
   return endogena === null ? null : Math.round(endogena);
 }
-// CORREGIDO: el modo lo decide la edad — pediátrico escala por peso (0,2 mL/kg/h); adulto sin cambios.
+// CORREGIDO (Oleada 3): NO se hardcodea un ritmo pediátrico (0,2 mL/kg/h no tiene fuente primaria
+// verificada). En pediatría se DESACTIVA el autollenado adulto (12,5 mL/h) y el campo queda en blanco,
+// editable, con aviso [pendiente validación docente]. En adultos se conserva el comportamiento previo.
 export function aguaEndogenaFijo(peso, horas, meses) {
-  const modo = esNino(meses) ? "0.2_kg" : "12.5";
-  const kg = num(peso), hayPeso = kg !== null && kg > 0;
-  const endogena = modo === "12.5" ? 12.5 * horas : hayPeso ? kg * (modo === "0.2_kg" ? 0.2 : 0.5) * horas : null;
-  return endogena === null ? null : Math.round(endogena);
+  if (esNino(meses)) {
+    return {
+      valor: null, autollenado: false, editable: true,
+      aviso: "Agua endógena no autollenada en pediatría: sin fuente primaria para un ritmo por kg. "
+           + "Complete manualmente [pendiente validación docente].",
+    };
+  }
+  return { valor: Math.round(12.5 * horas), autollenado: true, editable: true, aviso: "" };
 }
 
 // ── Autocomprobación ─────────────────────────────────────────────────────────────────────────
@@ -69,14 +78,19 @@ function run() {
   // orina 0 siempre es anuria
   T(gastoUrinarioFijo(0, 12, 3).anuria === true, "fijo: 0 mL siempre anuria");
 
-  // H-10 · neonato 3 kg, 24 h
+  // H-10 · neonato 3 kg, 24 h → buggy autollena 300 mL de adulto; fijo NO autollena (blanco/editable+aviso)
   T(aguaEndogenaBuggy(3, 24) === 300, "buggy: neonato 3kg/24h → 300 mL (plano adulto)");
-  T(aguaEndogenaFijo(3, 24, 0) === 14, "fijo: neonato 3kg/24h → ~14 mL (0,2 mL/kg/h)");
+  const fN = aguaEndogenaFijo(3, 24, 0);
+  T(fN.valor === null && fN.autollenado === false && fN.editable === true
+    && /pendiente validación docente/.test(fN.aviso), "fijo: neonato → sin autollenado, editable, con aviso");
   // H-10 · lactante 7 kg, 12 h
   T(aguaEndogenaBuggy(7, 12) === 150, "buggy: lactante 7kg/12h → 150 mL");
-  T(aguaEndogenaFijo(7, 12, 6) === 17, "fijo: lactante 7kg/12h → ~17 mL");
+  const fL = aguaEndogenaFijo(7, 12, 6);
+  T(fL.valor === null && fL.autollenado === false, "fijo: lactante → sin autollenado");
   // H-10 · adulto 70 kg, 24 h → sin cambios (modo plano se conserva para adultos)
-  T(aguaEndogenaBuggy(70, 24) === 300 && aguaEndogenaFijo(70, 24, 480) === 300, "adulto 70kg/24h sin cambios (300 mL)");
+  const fA = aguaEndogenaFijo(70, 24, 480);
+  T(aguaEndogenaBuggy(70, 24) === 300 && fA.valor === 300 && fA.autollenado === true,
+    "adulto 70kg/24h sin cambios (300 mL, autollenado)");
 
   console.log(JSON.stringify({ ok: true, archivo: "frontend_formatos.mjs", comprobaciones: n }));
 }
