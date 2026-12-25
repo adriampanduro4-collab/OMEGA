@@ -1,0 +1,32 @@
+
+== C-01 · Prioridad obstétrica en clasificarPA ==
+  ✔ gestante 170/120 REPRODUCE el bug (parte='pad', alerta='PA muy alta') — diastólica crítica (≥120) enmascara lo obstétrico
+  ✔ gestante 180/115 REPRODUCE el bug (parte='pas', alerta='PA muy alta') — sistólica crítica (>179) enmascara lo obstétrico
+  ✔ gestante 200/130 REPRODUCE el bug (parte='pas', alerta='PA muy alta') — ambas muy altas: también se pierde
+  ✔ gestante 160/110 sí etiqueta obstétrico (parte='gestante')
+  → con el fix de Oleada 4: 170/120 ⇒ parte='gestante', alerta='hipertensión grave del embarazo'
+  ✔ el fix propuesto SÍ da la etiqueta obstétrica en 170/120
+
+== C-02 · Agua endógena del balance hídrico (adulto aplicado a pediatría) ==
+  neonato 3 kg · 12 h → endógena plana=150 mL · por-peso(0,5)=18 · por-peso(0,2)=7
+  ✔ el default aplica 12,5 mL/h plano (150 mL/12 h) a un neonato de 3 kg
+  ✔ el modo por-peso daría mucho menos (reproduce la discrepancia adulto/peds)
+  [pendiente validación docente] — el coeficiente pediátrico correcto NO se afirma aquí (sin fuente).
+
+== C-03 · NaN en clasificar()/banda() ==
+  ✔ clasificar('fr', NaN) cae en banda crítica (nivel='critico', alerta='taquipnea')
+  [DEFENSIVO] — recomendado: si !Number.isFinite(v) devolver {nivel:'normal'|'dato'} y no clasificar.
+
+== Invariantes correctas confirmadas ==
+  ✔ num('Infinity') → null
+  ✔ num('-Infinity') → null
+  ✔ num('abc') → null
+  ✔ pam(NaN,NaN) no estalla en JS (devuelve NaN)
+  ✔ glasgow({O4,VNT,M6}).total === null (no se suma con NT)
+  ✔ glasgow noEvaluable informa máximo
+  ✔ gastoUrinario sin medidas → null (no divide por 0)
+  ✔ gastoUrinario 50 mL/24 h/70 kg no estalla y marca anuria
+  ✔ clasificarPA pediátrica aplica PALS 70+2×edad (5 a, 70 sist ⇒ hipotensión crítica)
+  ✔ diuresisMinima adulto=0,5 y lactante=1 (edad-aware)
+
+TODO OK — hallazgos reproducidos y buenas invariantes verdes.

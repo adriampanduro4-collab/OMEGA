@@ -1,0 +1,102 @@
+RISKY (interpolación directa sin escapar): 119
+   · DATA_FIELD: 76
+   · HTML_HOLDER: 15
+   · CONST_TRUSTED: 28
+DINAMICO_NO_LITERAL: 127
+
+— DATA_FIELD únicos (candidatos reales a triar): 76 —
+  app.js:
+    L224 [innerHTML]  padre
+    L239 [innerHTML]  texto
+    L285 [innerHTML]  enlace
+    L392 [innerHTML]  nuevo
+    L614 [innerHTML]  cadena
+  biblioteca.js:
+    L30 [innerHTML]  ocr.pagina
+    L30 [innerHTML]  ocr.paginas
+  caso_companero.js:
+    L89 [innerHTML]  rotulo[f.situacion]
+  diapositivas.js:
+    L445 [innerHTML]  que
+    L482 [innerHTML]  resumen
+  evidencia.js:
+    L170 [innerHTML]  seguir
+    L170 [innerHTML]  fuentes
+    L243 [innerHTML]  titulo
+    L243 [innerHTML]  detalle
+    L401 [innerHTML]  motivos
+    L401 [innerHTML]  real
+    L428 [innerHTML]  candado
+  formatos_mejoras.js:
+    L267 [innerHTML]  nino.pas[0]
+    L267 [innerHTML]  nino.pas[1]
+    L379 [innerHTML]  insignia
+    L379 [innerHTML]  ancho
+    L379 [innerHTML]  alto
+    L379 [innerHTML]  parte
+    L379 [innerHTML]  evals[p.i].texto
+    L504 [innerHTML]  fiebre
+    L504 [innerHTML]  taquipnea
+    L503 [insertAdjacentHTML]  fiebre
+    L503 [insertAdjacentHTML]  taquipnea
+  fuentes.js:
+    L99 [innerHTML]  soloVerificados
+  inicio.js:
+    L153 [innerHTML]  claro
+    L153 [innerHTML]  color
+    L153 [innerHTML]  nombre
+    L204 [innerHTML]  cual[0]
+    L268 [innerHTML]  quien
+  lectura.js:
+    L893 [innerHTML]  elegidos
+    L960 [innerHTML]  minutosLectura
+    L960 [innerHTML]  estado.maximo
+    L212 [insertAdjacentHTML]  sig
+    L437 [insertAdjacentHTML]  estado.requeridos
+  pae.js:
+    L196 [innerHTML]  basicos
+    L1756 [innerHTML]  faltan
+    L2290 [innerHTML]  codigos.respuesta
+    L2290 [innerHTML]  codigos.nota
+    L2411 [innerHTML]  nombre
+  portafolio.js:
+    L358 [insertAdjacentHTML]  clase
+  practicar.js:
+    L67 [innerHTML]  texto
+    L213 [innerHTML]  bien
+    L112 [insertAdjacentHTML]  avisoDomino
+  practicar_enae.js:
+    L14 [innerHTML]  aviso
+  practicar_farmacologia.js:
+    L13 [innerHTML]  aviso
+  practicar_sustentacion.js:
+    L35 [innerHTML]  datos.numero
+    L35 [innerHTML]  datos.total
+  quiz.js:
+    L168 [innerHTML]  datos.meta
+    L230 [innerHTML]  datos.total
+    L230 [innerHTML]  datos.meta
+    L600 [innerHTML]  datos.dominadas
+    L600 [innerHTML]  datos.meta
+    L600 [innerHTML]  falta
+    L570 [insertAdjacentHTML]  titulo
+    L570 [insertAdjacentHTML]  siguienteTexto
+  rubrica.js:
+    L120 [innerHTML]  aviso
+  seguimiento.js:
+    L37 [innerHTML]  etiqueta
+    L37 [innerHTML]  max
+    L37 [innerHTML]  ejemplo
+    L158 [innerHTML]  hoy.dia
+    L158 [innerHTML]  hoy.fichas
+    L158 [innerHTML]  hoy.minutos
+    L158 [innerHTML]  hechas
+    L303 [innerHTML]  borrador.dia
+    L662 [innerHTML]  deEstado[d.estado]
+    L725 [innerHTML]  por
+    L725 [innerHTML]  color
+  valoracion.js:
+    L96 [innerHTML]  vitBase
+    L96 [innerHTML]  vitMas
+    L96 [innerHTML]  clin
+    L96 [innerHTML]  pat

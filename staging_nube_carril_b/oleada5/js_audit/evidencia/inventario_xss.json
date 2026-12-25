@@ -1,0 +1,1856 @@
+{
+ "resumen": {
+  "RISKY": 119,
+  "por_bucket": {
+   "DATA_FIELD": 76,
+   "CONST_TRUSTED": 28,
+   "HTML_HOLDER": 15
+  },
+  "DINAMICO_NO_LITERAL": 127
+ },
+ "risky": [
+  {
+   "archivo": "app.js",
+   "linea": 224,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "padre"
+  },
+  {
+   "archivo": "app.js",
+   "linea": 224,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "SUBPANTALLAS[nombre]"
+  },
+  {
+   "archivo": "app.js",
+   "linea": 239,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "texto"
+  },
+  {
+   "archivo": "app.js",
+   "linea": 285,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "enlace"
+  },
+  {
+   "archivo": "app.js",
+   "linea": 392,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "nuevo"
+  },
+  {
+   "archivo": "app.js",
+   "linea": 614,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "cadena"
+  },
+  {
+   "archivo": "biblioteca.js",
+   "linea": 30,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "ocr.pagina"
+  },
+  {
+   "archivo": "biblioteca.js",
+   "linea": 30,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "ocr.paginas"
+  },
+  {
+   "archivo": "calendario.js",
+   "linea": 44,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "MESES[m]"
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 33,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "lista"
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 89,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "rotulo[f.situacion]"
+  },
+  {
+   "archivo": "consulta.js",
+   "linea": 57,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "LIBROS[libro]"
+  },
+  {
+   "archivo": "consulta.js",
+   "linea": 69,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "LIBROS[libro]"
+  },
+  {
+   "archivo": "consulta.js",
+   "linea": 69,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "LIBROS[libro]"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 190,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "fichas"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 190,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "avisos"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 190,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "estructura"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 445,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "que"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 482,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "resumen"
+  },
+  {
+   "archivo": "enfoque.js",
+   "linea": 174,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "TEXTO_EXPERIMENTAL"
+  },
+  {
+   "archivo": "enfoque.js",
+   "linea": 226,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "AM_MIN"
+  },
+  {
+   "archivo": "enfoque.js",
+   "linea": 226,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "AM_MAX"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 170,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "seguir"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 170,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "fuentes"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 170,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "lista"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 243,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "titulo"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 243,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "detalle"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 401,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "motivos"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 401,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "real"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 428,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "candado"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 267,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "nino.pas[0]"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 267,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "nino.pas[1]"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 379,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "insignia"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 379,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "ancho"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 379,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "alto"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 379,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "parte"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 379,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "evals[p.i].texto"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 504,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "fiebre"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 504,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "taquipnea"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 503,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "fiebre"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 503,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "taquipnea"
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 99,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "soloVerificados"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 153,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "claro"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 153,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "color"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 153,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "nombre"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 204,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "cual[0]"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 268,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "quien"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 893,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "elegidos"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 960,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "minutosLectura"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 960,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "estado.maximo"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 960,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "MODOS[m]"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 960,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "ICONOS.carpeta"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 212,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "sig"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 437,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "estado.requeridos"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 56,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "avisos"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 56,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "esquema"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 196,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "basicos"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1636,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "BOTON_VOLVER"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1636,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "filas"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1636,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "avisosLibro"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1756,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "NOMBRE_VEREDICTO[d.veredicto]"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1756,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "faltan"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2141,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "BOTON_VOLVER"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2187,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "BOTON_VOLVER"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2290,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "BOTON_VOLVER"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2290,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "codigos.respuesta"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2290,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "codigos.nota"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2290,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "comparacion.html"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2290,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "detalles"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2406,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "BOTON_VOLVER"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2411,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "nombre"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2460,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "BOTON_VOLVER"
+  },
+  {
+   "archivo": "pausa.js",
+   "linea": 121,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "MODOS[estado.modo].trabajo"
+  },
+  {
+   "archivo": "portafolio.js",
+   "linea": 358,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "clase"
+  },
+  {
+   "archivo": "portafolio.js",
+   "linea": 358,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "contenido"
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 67,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "texto"
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 213,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "bien"
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 418,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "LETRAS[i]"
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 112,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "avisoDomino"
+  },
+  {
+   "archivo": "practicar_enae.js",
+   "linea": 14,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "aviso"
+  },
+  {
+   "archivo": "practicar_farmacologia.js",
+   "linea": 13,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "aviso"
+  },
+  {
+   "archivo": "practicar_sustentacion.js",
+   "linea": 35,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "datos.numero"
+  },
+  {
+   "archivo": "practicar_sustentacion.js",
+   "linea": 35,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "datos.total"
+  },
+  {
+   "archivo": "practicar_sustentacion.js",
+   "linea": 55,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "NIVEL[v.nivel]"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 168,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "datos.meta"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 230,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "datos.total"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 230,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "datos.meta"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 230,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "FRASE"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 280,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "FASES[0][0]"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 376,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "FRASE"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 600,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "datos.dominadas"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 600,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "datos.meta"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 600,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "falta"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 570,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "titulo"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 570,
+   "sink": "insertAdjacentHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "siguienteTexto"
+  },
+  {
+   "archivo": "reflexion.js",
+   "linea": 75,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "partes"
+  },
+  {
+   "archivo": "rubrica.js",
+   "linea": 73,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "ESTADOS[k.estado]"
+  },
+  {
+   "archivo": "rubrica.js",
+   "linea": 97,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "ESTADOS[estado(k)]"
+  },
+  {
+   "archivo": "rubrica.js",
+   "linea": 120,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "aviso"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 37,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "etiqueta"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 37,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "max"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 37,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "ejemplo"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 104,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "flash"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 104,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "HTML_HOLDER",
+   "expr": "chips"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 158,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "hoy.dia"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 158,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "hoy.fichas"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 158,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "hoy.minutos"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 158,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "hechas"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 303,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "borrador.dia"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 662,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "deEstado[d.estado]"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 725,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "por"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 725,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "color"
+  },
+  {
+   "archivo": "subida.js",
+   "linea": 30,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "ICONO"
+  },
+  {
+   "archivo": "tutorial.js",
+   "linea": 204,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "SVG[paso.icono]"
+  },
+  {
+   "archivo": "valoracion.js",
+   "linea": 96,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "vitBase"
+  },
+  {
+   "archivo": "valoracion.js",
+   "linea": 96,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "vitMas"
+  },
+  {
+   "archivo": "valoracion.js",
+   "linea": 96,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "clin"
+  },
+  {
+   "archivo": "valoracion.js",
+   "linea": 96,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "DATA_FIELD",
+   "expr": "pat"
+  },
+  {
+   "archivo": "volumen.js",
+   "linea": 29,
+   "sink": "innerHTML",
+   "tipo": "RISKY",
+   "bucket": "CONST_TRUSTED",
+   "expr": "TEXTOS.silencio"
+  }
+ ],
+ "dinamico_no_literal": [
+  {
+   "archivo": "actualizacion.js",
+   "linea": 54,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "actualizacion.js",
+   "linea": 82,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"<h2>Actualizando OMEGA…</h2><div>Se reabrirá solo en unos segundos. No cierres "
+  },
+  {
+   "archivo": "app.js",
+   "linea": 223,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "app.js",
+   "linea": 440,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<button class=\"boton discreto\" type=\"button\" data-retomar>Retomar</button>'"
+  },
+  {
+   "archivo": "app.js",
+   "linea": 452,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "cuerpo"
+  },
+  {
+   "archivo": "app.js",
+   "linea": 595,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "encendidas.map((p, i) => tarjetaProveedor(p, i, encendidas.length)).join(\"\")\n   "
+  },
+  {
+   "archivo": "app.js",
+   "linea": 597,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "apagadas.map((p, i) => tarjetaProveedor(p, i, apagadas.length)).join(\"\")"
+  },
+  {
+   "archivo": "app.js",
+   "linea": 605,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "conModelos.map(filaModelo).join(\"\")"
+  },
+  {
+   "archivo": "arranque.js",
+   "linea": 134,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "atajos.js",
+   "linea": 171,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "window.ico(\"keyboard\", 16)"
+  },
+  {
+   "archivo": "biblioteca.js",
+   "linea": 80,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"aviso mal\">Escribe lo que quieres buscar.</p>'"
+  },
+  {
+   "archivo": "biblioteca.js",
+   "linea": 84,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"tarjeta vacia\"><h2>Sin resultados</h2><p>Prueba con otras palabras,"
+  },
+  {
+   "archivo": "buscador.js",
+   "linea": 47,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "lista.map((b, i) => tarjetaBuscador(b, estado.respaldo_bloqueado, i + 1)).join(\""
+  },
+  {
+   "archivo": "calendario.js",
+   "linea": 161,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "celdas"
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 28,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 38,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 55,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 57,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"aviso mal\">Tienes un caso en curso. Pulsa antes «Empezar otro caso» ("
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 61,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"aviso mal\">Ese archivo no se puede leer.</p>'"
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 101,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 139,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "caso_companero.js",
+   "linea": 139,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "consulta.js",
+   "linea": 63,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"ayuda\">Escribe lo que quieres consultar.</p>'"
+  },
+  {
+   "archivo": "consulta.js",
+   "linea": 64,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<span class=\"cargando\">Buscando en tus libros…</span>'"
+  },
+  {
+   "archivo": "consulta.js",
+   "linea": 73,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "(d.modo === \"alguna\" ? '<p class=\"ayuda\">Ningún texto tiene todas las palabras"
+  },
+  {
+   "archivo": "consulta.js",
+   "linea": 146,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"ayuda\">Busca un tema o toca uno de tus diagnósticos. Guardar o copiar"
+  },
+  {
+   "archivo": "consulta.js",
+   "linea": 154,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"ayuda\">Busca un tema o toca uno de tus diagnósticos. Guardar o copiar"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 46,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "$(\"#dia-ok1\").classList.contains(\"ok\") ? window.ico(\"check\", 16) : \"1\""
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 49,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "listo ? window.ico(\"check\", 16) : \"2\""
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 302,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 356,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "caminoHTML(c, \"diapositivas\")"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 360,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "c.esquema && c.entregable ? \"\" : siguientePasoHTML(c, \"diapositivas\")"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 390,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"aviso mal\">Añade la plantilla de tu docente, o elige «Diseño de OMEGA"
+  },
+  {
+   "archivo": "diapositivas.js",
+   "linea": 396,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"aviso mal\">Elige un PAE, trae un Word o pega el contenido en el que s"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 191,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"aviso mal\">Escribe el tema que quieres buscar.</p>'"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 215,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<span class=\"sp-icono\" aria-hidden=\"true\">+</span> Seguir este tema'"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 225,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 284,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<span class=\"cargando\">Cargando…</span>'"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 287,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "articulos.length ? articulos.map(tarjetaArticulo).join(\"\")\n      : '<p class=\"ay"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 330,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"tarjeta\"><span class=\"cargando\">Repitiendo tus búsquedas. Puede tar"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 376,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"aviso mal\">Escribe el DOI que quieres comprobar.</p>'"
+  },
+  {
+   "archivo": "evidencia.js",
+   "linea": 378,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"tarjeta\"><span class=\"cargando\">Comprobando el DOI…</span></div>'"
+  },
+  {
+   "archivo": "formatos_impresion.js",
+   "linea": 163,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "armar(appState.activeTab || 1, appState)"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 161,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "h"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 200,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "h"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 223,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "h"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 242,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "h"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 431,
+   "sink": "insertAdjacentHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"beforeend\", '<b class=\"mx-globo\"></b>'); m = b.querySelector(\".mx-globo\"); }"
+  },
+  {
+   "archivo": "formatos_mejoras.js",
+   "linea": 673,
+   "sink": "insertAdjacentHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"beforeend\", html);\n    const tarjeta = $(\"fx_normales_tarjeta\");\n    const pone"
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 56,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"tarjeta\"><span class=\"cargando\">Buscando en tus documentos…</span><"
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 60,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"tarjeta\"><p class=\"ayuda\">Nada en tu biblioteca con esas palabras. "
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 64,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "d.resultados.slice(0, 10).map(tarjetaBiblioteca).join(\"\")"
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 76,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "acciones.innerHTML = \"\""
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 76,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 77,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "FU_SIN_RED"
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 78,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"tarjeta\"><span class=\"cargando\">Buscando artículos de acceso abiert"
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 89,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 92,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "d.sin_conexion ? FU_SIN_RED : FU_SIN_RESPUESTA"
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 101,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "d.articulos.length\n      ? d.articulos.slice(0, 20).map(tarjetaWeb).join(\"\") +\n "
+  },
+  {
+   "archivo": "fuentes.js",
+   "linea": 180,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<span class=\"sp-icono\" aria-hidden=\"true\">+</span> Seguir este tema'"
+  },
+  {
+   "archivo": "holistico_paso.js",
+   "linea": 68,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "holistico_paso.js",
+   "linea": 87,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "holistico_paso.js",
+   "linea": 103,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 85,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "s.html[el.id]"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 92,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "b.html"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 101,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 107,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 187,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 221,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "trabajos.length ? trabajos.map((t) => {\n      const c = t.camino || {}"
+  },
+  {
+   "archivo": "inicio.js",
+   "linea": 564,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "window.ico(el.dataset.ico, Number(el.dataset.tam) || 16)"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 169,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "encendido ? ICONOS.pausa : ICONOS.micro"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 467,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "caminoHTML(c, pptx ? \"diapositivas\" : \"pae\")"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 470,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 549,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "completo ? window.ico(\"check\", 16) : String(i + 1)"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 744,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "textoArticulo(estado.articulos[i])"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 745,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "LecturaTexto.tarjetas(estado.articulos[i], modo, escapar)"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 1098,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "caminoHTML(c, \"pae\")"
+  },
+  {
+   "archivo": "lectura.js",
+   "linea": 1132,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"tarjeta vacia\"><h2>Todavía no hay lecturas</h2><p>Cuando generes un"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 303,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "datos.map(chip).join(\"\")"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 304,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "patrones.map(chip).join(\"\")"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 307,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "pintarSignos(signos)"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 321,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "window.ico(caja.hidden ? \"chevron-down\" : \"chevron-up\", 16)"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 556,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 600,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 780,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1144,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1241,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"ayuda\">Escribe el caso y aquí aparecerá partido en frases para que to"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1244,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "PaePasos.htmlHallazgos(r, { marcada, filtro: filtroNotar, abiertoCtx, abiertoCer"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1397,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1516,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1580,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "window.errorEnTres ? window.errorEnTres({ que: textoSinIA(r), noSePerdio: \"Tu re"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1810,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1856,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "htmlRevDx(revision, revDx.guardada, revDx.pendiente)"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 1964,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2021,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "htmlRevPlan(ev, revPlan.guardada, revPlan.pcs)"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2242,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "caminoHTML(c)"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2247,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "siguientePasoHTML(c)"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2392,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 2471,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "pae.js",
+   "linea": 646,
+   "sink": "insertAdjacentHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"beforeend\", filaPlan(i, campo, n, \"\", campo === \"noc\" ? \"Otro resultado NOC (op"
+  },
+  {
+   "archivo": "pausa.js",
+   "linea": 184,
+   "sink": "insertAdjacentHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"afterbegin\", ico(\"timer\", 16)); b.addEventListener(\"click\", abrirMenu); }\n    d"
+  },
+  {
+   "archivo": "plan.js",
+   "linea": 51,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "portafolio.js",
+   "linea": 119,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "detalle(r)"
+  },
+  {
+   "archivo": "portafolio.js",
+   "linea": 171,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<p class=\"ayuda\">Preparando tu lectura de guardia…</p>'"
+  },
+  {
+   "archivo": "portafolio.js",
+   "linea": 194,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "cab + chips + cuerpo + creador + '<p class=\"aviso mal\" id=\"lg-error\" hidden></p>"
+  },
+  {
+   "archivo": "portafolio.js",
+   "linea": 201,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "portafolio.js",
+   "linea": 349,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "html"
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 11,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 126,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "T.cuerpo(p, escapar, window.ico)"
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 279,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 384,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "window.ico(sonido.activo ? \"volume-2\" : \"volume-x\", 16)"
+  },
+  {
+   "archivo": "practicar.js",
+   "linea": 122,
+   "sink": "insertAdjacentHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"beforeend\", '<span class=\"pr-crono\" id=\"pr-crono\"></span><button type=\"button\""
+  },
+  {
+   "archivo": "practicar_sustentacion.js",
+   "linea": 26,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "opcionesDx(trabajos.find((t) => t.trabajo === $(\"#su-trabajo\").value))"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 130,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "window.ico(sonido ? \"volume-2\" : \"volume-x\", 16)"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 163,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 296,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"qz-centro\"><div class=\"qz-cuenta\" id=\"qz-cuenta\">3</div></div>'"
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 577,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "quiz.js",
+   "linea": 699,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"qz-centro\"><div class=\"qz-cargando\"><i></i><i></i><i></i></div></di"
+  },
+  {
+   "archivo": "rubrica.js",
+   "linea": 53,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<span class=\"ayuda\">Leyendo la rúbrica…</span>'"
+  },
+  {
+   "archivo": "rubrica.js",
+   "linea": 150,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 16,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "'<div class=\"tarjeta\"><span class=\"cargando\">Cargando…</span></div>'"
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 43,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 81,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "seguimiento.js",
+   "linea": 197,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "cuerpoModal()"
+  },
+  {
+   "archivo": "subida.js",
+   "linea": 24,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "ICONO"
+  },
+  {
+   "archivo": "subida.js",
+   "linea": 45,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "\"\""
+  },
+  {
+   "archivo": "valoracion.js",
+   "linea": 167,
+   "sink": "innerHTML",
+   "tipo": "DINAMICO_NO_LITERAL",
+   "expr": "e === \"vacio\" ? \"\" : window.ico(\"check\", 16)"
+  }
+ ]
+}
