@@ -79,7 +79,14 @@ function clasificarPA(sistolica, diastolica, meses = null, gestante = false) {
   // H-03: el criterio gestante/puerperal se evalúa en TODA edad (antes solo en el adulto).
   if (gestante && (sistolica >= g.pas || (diastolica !== null && diastolica !== undefined && diastolica >= g.pad)))
     opciones.push({ ..._salida("critico", "hipertensión grave del embarazo", "hta_gestacion"), parte: "gestante" });
-  const peor = opciones.reduce((a, b) => (NIVELES[b.nivel] > NIVELES[a.nivel] ? b : a));
+  // O4-P1: prioridad obstétrica. Ante empate de nivel (p.ej. 170/120 gestante: PAD crítica adulta
+  // vs HTA grave del embarazo, ambas "critico"), gana SIEMPRE la etiqueta obstétrica, nunca la
+  // genérica de PAD. 2.ª clave de desempate; `puntos` sigue siendo el de la PAS. Espeja a signos.py.
+  const _rank = (o) => [NIVELES[o.nivel], o.parte === "gestante" ? 1 : 0];
+  const peor = opciones.reduce((a, b) => {
+    const ra = _rank(a), rb = _rank(b);
+    return rb[0] > ra[0] || (rb[0] === ra[0] && rb[1] > ra[1]) ? b : a;
+  });
   return { ...peor, puntos: opciones[0].puntos };
 }
 

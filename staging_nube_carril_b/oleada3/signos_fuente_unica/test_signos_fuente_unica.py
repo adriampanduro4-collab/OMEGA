@@ -141,3 +141,25 @@ def test_h03_fuente_inmp_minsa_ops_pendiente():
 def test_umbral_160_110_sin_cambio():
     g = signos.TABLA["gestante"]
     assert g["pas"] == 160 and g["pad"] == 110
+
+
+# ─────────────────── O4 · prioridad obstétrica ante empate crítico ───────────────────
+@pytest.mark.parametrize("pas,pad", [(170, 120), (180, 115), (200, 130), (160, 110), (162, 111)])
+def test_o4_prioridad_obstetrica(pas, pad):
+    """Gestante/puérpera con PA ≥160/110: la etiqueta obstétrica grave gana SIEMPRE el empate
+    `critico`, nunca la genérica de PAD de adulto (170/120 es el caso que indicó el usuario)."""
+    r = signos.clasificar_pa(pas, pad, None, True)
+    assert r["nivel"] == "critico"
+    assert r["parte"] == "gestante"
+    assert r["fuente"] == signos.TABLA["fuentes"]["hta_gestacion"]
+
+
+def test_o4_no_gestante_sin_etiqueta_obstetrica():
+    # misma PA sin gestante: NO debe aparecer la etiqueta obstétrica
+    assert signos.clasificar_pa(170, 120, None, False)["parte"] != "gestante"
+
+
+def test_o4_prioridad_obstetrica_en_adolescente():
+    # gestante adolescente (meses < 192): H-03 aplica en toda edad → obstétrica gana
+    r = signos.clasificar_pa(170, 120, 180, True)
+    assert r["parte"] == "gestante" and r["nivel"] == "critico"

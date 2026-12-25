@@ -73,10 +73,12 @@ como «niño») nunca llegaba a ese bloque: su 165/115 se quedaba en «alterado�
 > docente. `signos_tabla.json` registra además, en el bloque `oleada3`, qué umbrales siguen pendientes de
 > validación (la tabla de origen ya viene con `revisado_por_docente: false`).
 
-**Comportamiento conocido y aceptable:** si para una gestante coinciden una banda de PA ya crítica (p. ej.
-PAD ≥ 120, fuente AHA) y el criterio obstétrico, ambas son `critico` y, por desempate estable (gana la
-primera), se muestra la etiqueta de la banda. El **nivel de alerta es el correcto** (`critico`/avisar) en
-todos los casos; solo cambia la etiqueta mostrada.
+**Prioridad obstétrica (corregido en Oleada 4):** si para una gestante/puérpera coinciden una banda de PA
+ya crítica (p. ej. PAD ≥ 120) y el criterio obstétrico, ambas son `critico`; el desempate ahora **favorece
+siempre la etiqueta obstétrica** (`parte: gestante`, fuente INMP/MINSA/OPS), nunca la genérica de PAD de
+adulto. Ejemplo `170/120` gestante → `hipertensión grave del embarazo` en Python y JS (paridad byte a byte).
+El desempate es la 2.ª clave de orden; `puntos` sigue siendo el de la PAS (NEWS2). Verificado en
+`test_o4_prioridad_obstetrica` y en la batería de paridad.
 
 ### H-10 · (corregido en `oleada2/parches/frontend_formatos.mjs`)
 Tras tu indicación, el parche de agua endógena **ya no hardcodea `0,2 mL/kg/h`** (sin fuente primaria). En

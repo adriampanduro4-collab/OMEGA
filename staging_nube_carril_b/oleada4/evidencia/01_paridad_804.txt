@@ -1,0 +1,4 @@
+# Paridad signos.py ↔ signos.mjs — 804 consultas
+  pa: 168 · clasificar: 602 · gestante: 28 · leer: 6
+
+## RESULTADO: paridad byte-a-byte EXACTA en todas las consultas. ✔

@@ -9,6 +9,7 @@ TODA edad, no solo en adultos — así una gestante adolescente con 165/115 se m
 from __future__ import annotations
 
 import json
+import math
 import re
 import unicodedata
 from pathlib import Path
@@ -100,7 +101,11 @@ def diuresis_minima(meses):
 
 
 def pam(sistolica, diastolica):
-    return int((sistolica + 2 * diastolica) / 3 + 0.5)
+    # Espeja a Math.round de JS: mitad hacia +infinito y SIN estallar con NaN/±inf (hallazgo O4:
+    # antes `int(...)` lanzaba ValueError con NaN mientras el JS seguía). `math.floor(x+0.5)` = Math.round
+    # para todo finito (incluye negativos), así cierra además una divergencia latente de redondeo.
+    x = (sistolica + 2 * diastolica) / 3
+    return x if not math.isfinite(x) else math.floor(x + 0.5)
 
 
 def clasificar_pa(sistolica, diastolica, meses=None, gestante=False):
@@ -129,7 +134,10 @@ def clasificar_pa(sistolica, diastolica, meses=None, gestante=False):
     if gestante and (sistolica >= g["pas"] or (diastolica is not None and diastolica >= g["pad"])):
         opciones.append({**_salida("critico", "hipertensión grave del embarazo", "hta_gestacion"),
                          "parte": "gestante"})
-    peor = max(opciones, key=lambda o: NIVELES[o["nivel"]])
+    # O4-P1: prioridad obstétrica. Ante empate de nivel (p.ej. 170/120 gestante: PAD crítica adulta
+    # vs HTA grave del embarazo, ambas "critico"), gana SIEMPRE la etiqueta obstétrica, nunca la
+    # genérica de PAD. El desempate es la 2.ª clave de la tupla; `puntos` sigue siendo el de la PAS.
+    peor = max(opciones, key=lambda o: (NIVELES[o["nivel"]], 1 if o["parte"] == "gestante" else 0))
     return {**peor, "puntos": opciones[0]["puntos"]}
 
 
