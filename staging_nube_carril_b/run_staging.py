@@ -35,6 +35,9 @@ MJS_SELFCHECK = [
     "oleada2/parches/frontend_seguridad.mjs",
 ]
 MJS_EQUIV = [("oleada3/redos/parches_redos.mjs", ["equiv"])]   # imprime {"ok":true,...}
+# Repros Node de Oleada 5 juzgados por CÓDIGO DE SALIDA (0 = ok): llevan sus propios assert y
+# `process.exit`. `require` resuelve relativo al script, así que corren con cwd = RAIZ.
+NODE_REPRO = [("oleada5/js_audit/probar_calculadoras.js", [])]
 
 
 def _env():
@@ -45,7 +48,7 @@ def _env():
 
 
 def correr_pytest():
-    # Descubre TODAS las suites bajo staging (Bloque 3 + Oleada 2 + Oleada 3 + Oleada 4) por glob.
+    # Descubre TODAS las suites bajo staging (Bloque 3 + Oleadas 2–5) por glob.
     suites = sorted(str(p.relative_to(RAIZ)) for p in RAIZ.rglob("test_*.py"))
     # `-p no:cacheprovider` desactiva el plugin de caché por completo (no crea .pytest_cache).
     cmd = [sys.executable, "-B", "-m", "pytest", *suites, "-q", "-p", "no:cacheprovider"]
@@ -76,6 +79,15 @@ def correr_node():
         if estado != "ok":
             ok = False
         print(f"  node {rel} {' '.join(args):30} → {estado}  {r.stdout.strip()[:60]}")
+    for rel, args in NODE_REPRO:                       # Oleada 5: juzgados por código de salida
+        r = subprocess.run([NODE, str(RAIZ / rel), *args], cwd=RAIZ, env=_env(),
+                           capture_output=True, text=True, timeout=60)
+        estado = "ok" if r.returncode == 0 else "FALLO"
+        if estado != "ok":
+            ok = False
+            print(r.stdout[-1200:])
+        cola = next((ln for ln in reversed(r.stdout.strip().splitlines()) if ln.strip()), "")
+        print(f"  node {rel:42} → {estado}  {cola[:60]}")
     return ok
 
 

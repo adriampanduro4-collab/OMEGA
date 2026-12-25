@@ -8,7 +8,9 @@ laboratorio staging ejecutable y blueprint de integración (METRISS/OMEGA-WAVE) 
 (parches verificados + regresión, auditoría de rendimiento SQLite, stress-test `.docx`), **Oleada 3**
 (barrido ReDoS total, fuente única de signos con paridad JS↔Python, cierre limpio del laboratorio) **y
 Oleada 4** (fix de prioridad obstétrica + fuzzing property-based JS↔Python, verificación web de umbrales y
-huecos peruanos, banco de aceptación de 152 casos).
+huecos peruanos, banco de aceptación de 152 casos) **y Oleada 5** (barrido de seguridad XSS/DOM y de
+cálculo en los 53 `.js`, cierre del hueco F-02 de cifras negativas, y paquete maestro de trasplante +
+firma docente `08_guia_trasplante_y_firma_docente.md`).
 **Fuera de alcance (vetado y respetado):** `negacion.py`, `contexto.py` (Carriles A/C de otro agente) y
 **todo** `Docs/Motores/golden_dataset/ola3/`, el reporte ciego y `tanda9..tanda12`.
 
@@ -18,13 +20,13 @@ huecos peruanos, banco de aceptación de 152 casos).
 
 | Control | Resultado |
 |---|---|
-| Archivos tocados por toda la rama (`e29b034..HEAD`, Oleadas 1+2+3) | **todos bajo `staging_nube_carril_b/` · 0 fuera** |
+| Archivos tocados por toda la rama (`e29b034..HEAD`, Oleadas 1–5) | **todos bajo `staging_nube_carril_b/` · 0 fuera** |
 | Archivos de OMEGA (`omega/`, `tests/`, `Docs/`, `scripts/`, `*.db`, `pyproject.toml`) modificados | **0** |
 | Accesos/lecturas/menciones a `ola3/`, reporte ciego o `tanda9..12` | **0** (solo se nombran al declarar el veto) |
 | Ejecución de Python | siempre `PYTHONDONTWRITEBYTECODE=1`; bases abiertas solo lectura (`?mode=ro`) |
 | Residuos (`__pycache__`, `.pyc`, `.pytest_cache`) | **0** (verificado por `run_staging.py`) |
-| Rama de trabajo | `claude/magical-bardeen-5ufhgj` · 15 commits atómicos, **publicados** en `origin` |
-| Suite completa | **469 pytest + 5 autocomprobaciones Node en verde** (`run_staging.py`) |
+| Rama de trabajo | `claude/magical-bardeen-5ufhgj` · 18 commits atómicos, **publicados** en `origin` |
+| Suite completa | **495 pytest + 6 autocomprobaciones Node en verde** (`run_staging.py`) |
 
 ---
 
@@ -161,6 +163,26 @@ radar) deja de re-parsear y pasa a **pintar** ese estado único, sobre una **tab
   170/120, adolescente, puérpera, G2P1, neonato BHE, anuria real vs falsa, `10,000 UI` vs `0,125 mg`,
   negaciones en seguimiento, recortes al alta. **run_staging.py: 469 pytest + 5 Node, 0 `__pycache__`.**
 
+## Oleada 5 — Barrido JS, cierre de F-02 y paquete de trasplante
+
+- **P1 · Barrido XSS/DOM + calculadoras en los 53 `.js` (`oleada5/js_audit/`).** Escáner estático
+  (`escanear_xss.py`, recursivo en templates anidados): 383 sumideros → 119 inserciones peladas →
+  triaje de 76 `DATA_FIELD`. **Disciplina de escape sólida (`escapar()`); 0 XSS explotables nuevos**;
+  **X5-01** (`app.js:285` `href` sin escapar, no explotable hoy) y **X5-02** (SVG Glasgow) defensivos +
+  reconfirmación de **H2-03**. Calculadoras (repro Node sobre copias md5-idénticas): **C-01**
+  (`signos_vitales.js:160`) **importante** — prioridad obstétrica perdida en el frontend **real** (gestante
+  170/120, 180/115 → «PA muy alta» en vez de obstétrico; + **H-03** reconfirmado: gestante adolescente sale
+  «alterado»); **C-02** agua endógena del BHE a 12,5 mL/h plano (adulto en pediatría, `[pendiente validación
+  docente]`); **C-03** NaN cae en banda crítica (defensivo). Invariantes buenas verdes y **U-01 rectificada**
+  (PALS `70+2×edad` **sí** está en `signos_vitales.js:104`).
+- **P2 · Cierre de F-02 (`oleada5/parche_f02/`).** El parser marca `cantidad_negativa` (ALTA) ante dosis/
+  volúmenes negativos (`-5 mg`, `-10 mL`), **sin romper** temperatura bajo cero (°C) ni deltas de balance
+  (`permitir_negativos=True`). Suite dedicada de **26 pruebas**.
+- **P3 · Paquete maestro (`08_guia_trasplante_y_firma_docente.md`).** Lotes de trasplante (Backend, JS,
+  Seguridad/ReDoS, Exportador `.docx`), qué reconectar a `contexto.py` y qué cifras no tocar sin PDF; lista
+  única de `[pendiente validación docente]` y `[NO VERIFICADO — PENDIENTE PDF LOCAL]`. **run_staging.py: 495
+  pytest + 6 Node, 0 `__pycache__`.**
+
 ## Recomendaciones priorizadas
 
 > Las recomendaciones 1, 3, 5 y 6 ya tienen **prototipo verificado** en las Oleadas 2–3 (parches
@@ -201,13 +223,17 @@ oleada3/  redos/ (escanear/analizar/reclasificar_redos.py, parches_redos.py/.mjs
 oleada4/  fuzzing/ (gen_casos.mjs, test_fuzz_paridad.py 14, 01_fuzzing_paridad.md)
           02_verificacion_umbrales_y_huecos.md
           construir_banco.py + banco_aceptacion_peru.json (152) + test_banco_aceptacion.py (154)
+oleada5/  js_audit/ (escanear_xss.py, probar_calculadoras.js, fixtures_omega/ (3 .js reales),
+                  01_barrido_js_seguridad_y_calculo.md)
+          parche_f02/ (test_f02_cantidad_negativa.py 26, 00_parche_f02.md)
+08_guia_trasplante_y_firma_docente.md   ← paquete maestro de salida (Parte A lotes · Parte B firma)
 ```
 
 **Reproducir TODO (un solo comando):**
 
 ```bash
 cd staging_nube_carril_b
-PYTHONDONTWRITEBYTECODE=1 python3 -B run_staging.py     # 469 pytest + 5 Node, 0 __pycache__
+PYTHONDONTWRITEBYTECODE=1 python3 -B run_staging.py     # 495 pytest + 6 Node, 0 __pycache__
 ```
 
 ---
@@ -215,5 +241,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B run_staging.py     # 469 pytest + 5 Node, 0
 ## Entrega a GitHub
 
 Resuelto: tras instalar la Claude GitHub App, la rama `claude/magical-bardeen-5ufhgj` está **publicada**
-en `adriampanduro4-collab/OMEGA` con los 15 commits atómicos de las Oleadas 1–4. No se abrió ningún pull
+en `adriampanduro4-collab/OMEGA` con los 18 commits atómicos de las Oleadas 1–5. No se abrió ningún pull
 request (no se solicitó); la fusión y la integración en `omega/` quedan a criterio del usuario/docente.
