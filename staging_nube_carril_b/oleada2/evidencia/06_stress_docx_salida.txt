@@ -1,0 +1,49 @@
+# Stress-test exportador .docx — 30 casos extremos
+# Salida temporal (solo /tmp): /tmp/omega_docx_473zc9g3
+
+caso                         crudo          seguro         abre       detalle
+----------------------------------------------------------------------------------------------------
+C01 símbolos <>&             OK             OK             ÍNTEGRO    
+C02 comillas                 OK             OK             ÍNTEGRO    
+C03 tildes/ñ                 OK             OK             ÍNTEGRO    
+C04 símbolos clínicos        OK             OK             ÍNTEGRO    
+C05 emoji                    OK             OK             ÍNTEGRO    
+C06 campos vacíos            OK             OK             ÍNTEGRO    
+C07 servicio None            OK             OK             ÍNTEGRO    
+C08 diario texto None        OK             OK             ÍNTEGRO    
+C09 tabla larga 500          OK             OK             ÍNTEGRO    
+C10 texto 100 KB             OK             OK             ÍNTEGRO    
+C11 control NUL              CRASH          OK             ÍNTEGRO    ValueError
+C12 controles varios         CRASH          OK             ÍNTEGRO    ValueError
+C13 saltos y tabs            OK             OK             ÍNTEGRO    
+C14 surrogate suelto         CRASH          OK             ÍNTEGRO    UnicodeEncodeError
+C15 neonato                  OK             OK             ÍNTEGRO    
+C16 alerta roja              OK             OK             ÍNTEGRO    
+C17 HTML injection           OK             OK             ÍNTEGRO    
+C18 XML injection            OK             OK             ÍNTEGRO    
+C19 formula injection        OK             OK             ÍNTEGRO    
+C20 RTL/bidi                 OK             OK             ÍNTEGRO    
+C21 combining/zalgo          OK             OK             ÍNTEGRO    
+C22 palabra 50k sin espacios OK             OK             ÍNTEGRO    
+C23 numeros raros            CRASH          OK             ÍNTEGRO    TypeError
+C24 scripts mixtos           OK             OK             ÍNTEGRO    
+C25 solo espacios            OK             OK             ÍNTEGRO    
+C26 solo saltos              OK             OK             ÍNTEGRO    
+C27 llaves/backslash         OK             OK             ÍNTEGRO    
+C28 format chars             OK             OK             ÍNTEGRO    
+C29 todo vacío               OK             OK             ÍNTEGRO    
+C30 combinado máximo         OK             OK             ÍNTEGRO    
+
+## Resumen
+{"crudo_ok": 26, "crudo_fallo": 4, "seguro_ok": 30, "seguro_fallo": 0, "abre_ok": 30}
+
+## Fallos del exportador CRUDO (patrón real, sin saneo):
+  - C11 control NUL: ValueError: All strings must be XML compatible: Unicode or ASCII, no NULL bytes or
+  - C12 controles varios: ValueError: All strings must be XML compatible: Unicode or ASCII, no NULL bytes or
+  - C14 surrogate suelto: UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 27: surrogat
+  - C23 numeros raros: TypeError: 'int' object is not iterable
+
+## Preservación de <>& y comillas (round-trip): OK
+
+## VEREDICTO: exportador seguro 30/30 abren íntegros; crudo falló en 4 casos.
+ESTADO: OK
