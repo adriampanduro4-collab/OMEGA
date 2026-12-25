@@ -1,0 +1,8 @@
+patron                                 4000     8000    16000    32000
+redactor:paren_greedy                  41.3    154.5    603.5   3668.9   x2→x6.1
+redactor:parenclass_anchored           24.7     91.4    363.3   1452.1   x2→x4.0
+redactor:ws_punct                     110.0    432.9   1710.0   6649.3   x2→x3.9
+redactor:lazy_6dig                    442.3   1725.6   6570.9  26517.2   x2→x4.0
+redactor:citas_multiples               22.2     69.0    218.8    976.7   x2→x4.5
+redactor:ep_lookahead                 124.7    422.0   1481.6   7310.2   x2→x4.9
+alta:paren_anio                        13.1     60.4    394.8   1578.9   x2→x4.0

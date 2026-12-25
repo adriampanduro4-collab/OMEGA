@@ -1,0 +1,43 @@
+== escapar() directo ==
+  [OK  neutralizado] escapar(<img src=x onerror=alert...)
+  [OK  neutralizado] escapar("><script>alert(2)</scri...)
+  [OK  neutralizado] escapar(<svg/onload=alert(3)>...)
+  [OK  neutralizado] escapar(' onmouseover='alert(4)...)
+  [OK  neutralizado] escapar(</h4><img src=x onerror=...)
+== LecturaTexto.cuerpo() (cuerpo de articulo descargado de la web) ==
+  [OK  neutralizado] cuerpo seccion+frase
+  [OK  neutralizado] cuerpo seccion+frase
+  [OK  neutralizado] cuerpo seccion+frase
+  [OK  neutralizado] cuerpo seccion+frase
+  [OK  neutralizado] cuerpo seccion+frase
+== LecturaTexto.metadatos() (autores/ORCID de la web) ==
+  [OK  neutralizado] metadatos autores
+  [OK  neutralizado] metadatos autores
+  [OK  neutralizado] metadatos autores
+  [OK  neutralizado] metadatos autores
+  [OK  neutralizado] metadatos autores
+== LecturaTexto.tarjetas() (subrayados) ==
+  [OK  neutralizado] tarjetas
+  [OK  neutralizado] tarjetas
+  [OK  neutralizado] tarjetas
+  [OK  neutralizado] tarjetas
+  [OK  neutralizado] tarjetas
+== Procedencia.marca()/bloque() (cita del libro / compañero) ==
+  [OK  neutralizado] marca cita
+  [OK  neutralizado] bloque tipo
+  [OK  neutralizado] marca cita
+  [OK  neutralizado] bloque tipo
+  [OK  neutralizado] marca cita
+  [OK  neutralizado] bloque tipo
+  [OK  neutralizado] marca cita
+  [OK  neutralizado] bloque tipo
+  [OK  neutralizado] marca cita
+  [OK  neutralizado] bloque tipo
+== reflexion.detalleHtml() (comparacion PAE) ==
+  [OK  neutralizado] detalleHtml
+  [OK  neutralizado] detalleHtml
+  [OK  neutralizado] detalleHtml
+  [OK  neutralizado] detalleHtml
+  [OK  neutralizado] detalleHtml
+
+RESULTADO: 35/35 neutralizados; 0 XSS reproducibles en funciones de render exportadas.

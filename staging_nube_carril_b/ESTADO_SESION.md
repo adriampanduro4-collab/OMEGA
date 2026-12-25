@@ -43,11 +43,11 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 - [!] 1.f `coherencia.py`, `cierre.py`, `turnos.py`, `alergias.py` — ausentes en v1.0.46
 - [x] 1.g Entregable `01_red_team_submotores.md` + commit
 
-### BLOQUE 2 · Seguridad
-- [ ] 2.a Prompt injection
-- [ ] 2.b XSS / DOM injection en `omega/web/*.js`
-- [ ] 2.c PII, path traversal, concurrencia SQLite, ReDoS/DoS medidos
-- [ ] 2.d Entregable `02_auditoria_seguridad_xss_prompt_injection.md` + commit
+### BLOQUE 2 · Seguridad ✅
+- [x] 2.a Prompt injection (observación de diseño MEDIO; no reproducido: sin LLM en el arnés)
+- [x] 2.b XSS / DOM injection en `omega/web/*.js` (PoC 35/35 neutralizados; 1 nota BAJO en `app.js:260`)
+- [x] 2.c PII (compuerta `conPrivacidad` previa a IA — postura fuerte), path traversal (`_dentro` — blindado), concurrencia SQLite (WAL+timeout — ok), ReDoS/DoS medido (O(n²) reproducido)
+- [x] 2.d Entregable `02_auditoria_seguridad_xss_prompt_injection.md` + commit
 
 ### BLOQUE 3 · Laboratorio staging
 - [ ] 3.a `modulos/parser_clinico_unificado.py`
@@ -70,3 +70,4 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 |---|---|---|
 | Paso 0 | Plan creado; 9 grupos de módulos ausentes identificados | 1.a: arnés de fuzzing sobre la v1.0.46 |
 | Bloque 1 | `fuzz_submotores.py` + `01_red_team_submotores.md`: **25 casos reproducidos → 9 defectos raíz** (CRÍTICO 5, ALTO 13, MEDIO 4, BAJO 3). Evidencia en `evidencia/01_fuzz_salida.txt`. Destacan: H-01 preeclampsia invisible por vocabulario obstétrico (primigesta/multípara/parturienta), H-02 crisis HTA pediátrica sin alarma, H-04 falso "resuelto" por negación, H-05 inversión de restricción hídrica en el alta. | Bloque 2: auditoría de seguridad (prompt injection, XSS, PII, DoS) |
+| Bloque 2 | `02_auditoria_seguridad_*.md`: **postura sólida**. Sin XSS reproducible (PoC real 35/35 payloads neutralizados, `evidencia/02_xss_poc.txt`), sin path traversal (`_dentro` resolve+parents), PII bien defendida (`conPrivacidad` previa a IA + `grabacion` off en prod + depurador `privacidad`). Hallazgos: **H2-01 MEDIO** ReDoS O(n²) reproducido (`evidencia/02_redos_curva.txt`, `02_redos_lista.txt`) + `caso` sin tope; **H2-02 MEDIO** prompt-injection de diseño (fuentes sin endurecer); **H2-03 BAJO** `app.js:260` detail crudo; H2-04/05 informativos. | Bloque 3: laboratorio staging ejecutable (parser, BHE paridad, nunca-eventos, banco 80, ≥150 pruebas) |

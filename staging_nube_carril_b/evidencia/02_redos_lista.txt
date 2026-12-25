@@ -1,0 +1,15 @@
+Probando 93 regex (timeout 4s/match)...
+
+[DoS!!] max=TIMEOUT>4000ms (open_paren@60000) | omega/pae/redactor.pyc | '\\((.+)\\)\\s*$'
+[DoS!!] max=TIMEOUT>4000ms (space@60000     ) | omega/pae/redactor.pyc | '\\s*\\([^)]*\\)\\s*$'
+[DoS!!] max=TIMEOUT>4000ms (space@60000     ) | omega/pae/redactor.pyc | '\\s*\\(\\d{4,6}\\)\\s*$'
+[DoS!!] max=TIMEOUT>4000ms (space@100000    ) | omega/pae/redactor.pyc | '\\s+(?:r/c\\b|relacionad[oa] con\\b)'
+[DoS!!] max=TIMEOUT>4000ms (space@100000    ) | omega/pae/redactor.pyc | '\\s+(?:evidenciado por|e/p)\\s+'
+[DoS!!] max=TIMEOUT>4000ms (space@100000    ) | omega/pae/redactor.pyc | '\\s+(?:relacionado con|r/c)\\s+'
+[DoS!!] max=TIMEOUT>4000ms (open_paren@60000) | omega/pae/redactor.pyc | '\\(.*?\\)'
+[DoS!!] max=TIMEOUT>4000ms (nonword@20000   ) | omega/pae/redactor.pyc | '^(.+?)\\W+\\(?(\\d{6})\\)?\\W*$'
+[DoS!!] max=TIMEOUT>4000ms (space@60000     ) | omega/pae/redactor.pyc | '\\s*[\\[(](actividad propia[^)\\]]*|del libro|adaptada[^)\\]]*)[\\])]\\.?$'
+[DoS!!] max=TIMEOUT>4000ms (space@100000    ) | omega/pae/redactor.pyc | '\\s*\\(([^()]{2,200}?,\\s*(?:19|20)\\d{2}[a-z]?(?:,\\s*pp?\\.\\s*[\\d\\-–]+)?(?:\\s*;\\s*[^()]{2,90}?,\\s*(?:19|20)\\d{2}[a-z]?(?:,\\s*pp?\\.\\s*[\\d\\-–]+)?)*)\\)'
+[DoS!!] max=TIMEOUT>4000ms (space@60000     ) | omega/pae/redactor.pyc | '\\s+([.,;:])'
+[DoS!!] max=TIMEOUT>4000ms (space@60000     ) | omega/pae/redactor.pyc | '\\s+(?:[em]/p|manifestado por|evidenciado por)\\s+.*?(?=,\\s*condici[oó]n asociada:|\\.?\\s*$)'
+[DoS!!] max=TIMEOUT>4000ms (space@100000    ) | omega/pae/redactor.pyc | '\\s+(?:r/c|relacionad[oa] con)\\b'
