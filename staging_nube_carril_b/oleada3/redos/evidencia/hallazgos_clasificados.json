@@ -1,0 +1,1864 @@
+[
+ {
+  "lang": "py",
+  "archivo": "diapositivas/redactor.txt",
+  "linea": 768,
+  "patron": "\\s*([^\\W\\d][\\w'\\-]+).*?((?:19|20)\\d{2}[a-z]?)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "diapositivas/redactor.txt:768"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'a'",
+  "sweep": [
+   [
+    5000,
+    null
+   ]
+  ],
+  "clase2": "exponencial/explosivo",
+  "exponente_k": 2.9,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [
+   [
+    500,
+    0.20805
+   ],
+   [
+    1000,
+    1.554152
+   ],
+   [
+    2000,
+    null
+   ]
+  ],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "diapositivas/redactor.txt:768"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/custodia.txt",
+  "linea": 25,
+  "patron": "\\s*,?\\s+(?:[em]\\s*/\\s*p|evidenciad[oa]s?\\s+por|manifestad[oa]s?\\s+por)\\s+",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/custodia.txt:25"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    null
+   ]
+  ],
+  "clase2": "exponencial/explosivo",
+  "exponente_k": 2.95,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [
+   [
+    500,
+    0.234928
+   ],
+   [
+    1000,
+    1.821042
+   ],
+   [
+    2000,
+    null
+   ]
+  ],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/custodia.txt:25"
+  ]
+ },
+ {
+  "lang": "js",
+  "archivo": "web/reflexion.js",
+  "linea": 63,
+  "patron": "\\s*\\(\\d{4,6}\\)\\s*$",
+  "flags": "",
+  "apariciones": 10,
+  "ubicaciones": [
+   "web/reflexion.js:63"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.011739
+   ],
+   [
+    20000,
+    0.299335
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.34,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "js",
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "web/reflexion.js:63",
+   "pae/custodia.txt:825",
+   "pae/metodo.txt:181",
+   "pae/metodo.txt:278",
+   "pae/redactor.txt:4318",
+   "pae/redactor.txt:4760",
+   "pae/redactor.txt:5054"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "diapositivas/redactor.txt",
+  "linea": 1232,
+  "patron": "\\s+([.,;:])",
+  "flags": "",
+  "apariciones": 3,
+  "ubicaciones": [
+   "diapositivas/redactor.txt:1232",
+   "pae/redactor.txt:8904",
+   "pae/redactor.txt:10591"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.089733
+   ],
+   [
+    20000,
+    1.558833
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.06,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "diapositivas/redactor.txt:1232",
+   "pae/redactor.txt:8904",
+   "pae/redactor.txt:10591"
+  ]
+ },
+ {
+  "lang": "js",
+  "archivo": "web/holistico_paso.js",
+  "linea": 10,
+  "patron": "\\(?\\s*\\b\\d{5}\\b\\s*\\)?",
+  "flags": "g",
+  "apariciones": 2,
+  "ubicaciones": [
+   "web/holistico_paso.js:10"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.011844
+   ],
+   [
+    20000,
+    0.286137
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.3,
+  "familia": "otro",
+  "sweep_fino": [],
+  "langs": [
+   "js",
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "web/holistico_paso.js:10",
+   "pae/holistico.txt:60"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "diapositivas/laminas.txt",
+  "linea": 176,
+  "patron": "^\\s*([^:ââ]{1,42}?)\\s*[:ââ]\\s*(.+)$",
+  "flags": "",
+  "apariciones": 2,
+  "ubicaciones": [
+   "diapositivas/laminas.txt:176",
+   "diapositivas/laminas.txt:178"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.02,
+  "familia": "separador de línea perezoso {1,N}?…(.+)$",
+  "sweep_fino": [
+   [
+    500,
+    0.026849
+   ],
+   [
+    1000,
+    0.112667
+   ],
+   [
+    2000,
+    0.432418
+   ],
+   [
+    4000,
+    1.783748
+   ],
+   [
+    8000,
+    null
+   ]
+  ],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "diapositivas/laminas.txt:176",
+   "diapositivas/laminas.txt:178"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "lectura_guardia.txt",
+  "linea": 148,
+  "patron": "\\s*\\(\\d{4,5}\\)\\s*$",
+  "flags": "",
+  "apariciones": 2,
+  "ubicaciones": [
+   "lectura_guardia.txt:148",
+   "pae/alta.txt:221"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.018203
+   ],
+   [
+    20000,
+    0.288656
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "lectura_guardia.txt:148",
+   "pae/alta.txt:221"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/razonar.txt",
+  "linea": 105,
+  "patron": "\\s*;\\s*",
+  "flags": "",
+  "apariciones": 2,
+  "ubicaciones": [
+   "pae/razonar.txt:105",
+   "pae/razonar.txt:121"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018261
+   ],
+   [
+    20000,
+    0.324336
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.08,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/razonar.txt:105",
+   "pae/razonar.txt:121"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/redactor.txt",
+  "linea": 349,
+  "patron": "\\s*\\(([^()]{2,200}?,\\s*(?:19|20)\\d{2}[a-z]?(?:,\\s*pp?\\.\\s*[\\d\\-â]+)?(?:\\s*;\\s*[^()]{2,90}?,\\s*(?:19|20)\\d{2}[a-z]?(?:,\\s*pp?\\.\\s*[\\d\\-â]+)?)*)\\)",
+  "flags": "",
+  "apariciones": 2,
+  "ubicaciones": [
+   "pae/redactor.txt:349",
+   "pae/redactor.txt:10589"
+  ],
+  "heuristica": [
+   "cuantificador-anidado"
+  ],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018183
+   ],
+   [
+    20000,
+    0.289296
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.0,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/redactor.txt:349",
+   "pae/redactor.txt:10589"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/redactor.txt",
+  "linea": 6290,
+  "patron": "\\s+(?:evidenciado por|e/p)\\s+",
+  "flags": "",
+  "apariciones": 2,
+  "ubicaciones": [
+   "pae/redactor.txt:6290",
+   "pae/redactor.txt:6336"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.01821
+   ],
+   [
+    20000,
+    0.289213
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/redactor.txt:6290",
+   "pae/redactor.txt:6336"
+  ]
+ },
+ {
+  "lang": "js",
+  "archivo": "web/holistico_paso.js",
+  "linea": 9,
+  "patron": "\\s+(?:r\\/c|relacionad[oa]s? con|e\\/p|m\\/p|manifestad[oa] por|evidenciad[oa] por|asociad[oa] a)\\b",
+  "flags": "i",
+  "apariciones": 1,
+  "ubicaciones": [
+   "web/holistico_paso.js:9"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.010142
+   ],
+   [
+    20000,
+    0.158266
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.98,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "js"
+  ],
+  "todas_ubicaciones": [
+   "web/holistico_paso.js:9"
+  ]
+ },
+ {
+  "lang": "js",
+  "archivo": "web/unidades.js",
+  "linea": 26,
+  "patron": "(\\d+),(\\d+)(?!\\d)",
+  "flags": "g",
+  "apariciones": 1,
+  "ubicaciones": [
+   "web/unidades.js:26"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'0'",
+  "sweep": [
+   [
+    5000,
+    0.008783
+   ],
+   [
+    20000,
+    0.13686
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.98,
+  "familia": "número decimal (\\d+),(\\d+)",
+  "sweep_fino": [],
+  "langs": [
+   "js"
+  ],
+  "todas_ubicaciones": [
+   "web/unidades.js:26"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "biblioteca/consulta.txt",
+  "linea": 942,
+  "patron": "\\s+[A-ZÃ]$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "biblioteca/consulta.txt:942"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.06678
+   ],
+   [
+    20000,
+    1.210823
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.09,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "biblioteca/consulta.txt:942"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "biblioteca/texto.txt",
+  "linea": 56,
+  "patron": "\\s*\\|\\s*",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "biblioteca/texto.txt:56"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.018229
+   ],
+   [
+    20000,
+    0.288363
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "biblioteca/texto.txt:56"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "biblioteca/texto.txt",
+  "linea": 57,
+  "patron": "(?:\\s*Â·\\s*){2,}",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "biblioteca/texto.txt:57"
+  ],
+  "heuristica": [
+   "cuantificador-anidado"
+  ],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018286
+   ],
+   [
+    20000,
+    0.290047
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "tabla-markdown (cuantificador anidado)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "biblioteca/texto.txt:57"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "biblioteca/texto.txt",
+  "linea": 58,
+  "patron": "^\\s*Â·\\s*|\\s*Â·\\s*$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "biblioteca/texto.txt:58"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.018354
+   ],
+   [
+    20000,
+    0.289905
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s*…$ (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "biblioteca/texto.txt:58"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "diapositivas/laminas.txt",
+  "linea": 178,
+  "patron": "^\\s*(\\D{2,42}?)\\s+(\\d.*)$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "diapositivas/laminas.txt:178"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.06,
+  "familia": "separador de línea perezoso {1,N}?…(.+)$",
+  "sweep_fino": [
+   [
+    500,
+    0.03833
+   ],
+   [
+    1000,
+    0.159077
+   ],
+   [
+    2000,
+    0.665035
+   ],
+   [
+    4000,
+    null
+   ]
+  ],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "diapositivas/laminas.txt:178"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "formatos/modelo.txt",
+  "linea": 24,
+  "patron": "\\s*\\(\\s*\\d{1,2}[/.\\-]\\d{1,2}[/.\\-]\\d{2,4}\\s*\\)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "formatos/modelo.txt:24"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.031905
+   ],
+   [
+    20000,
+    0.296916
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.61,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "formatos/modelo.txt:24"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "lectura_guardia.txt",
+  "linea": 158,
+  "patron": "\\s*\\(actividad propia[^)]*\\)\\.?",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "lectura_guardia.txt:158"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018407
+   ],
+   [
+    20000,
+    0.290402
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "lectura_guardia.txt:158"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/alarma.txt",
+  "linea": 23,
+  "patron": "(?:\\w+cion|confusion|somnolencia|letargia|estupor|sopor|delirio|delirium|convulsi\\w*|oliguria|anuria|deterioro|compromiso|anisocoria|\\w*scara\\w*|canula\\w*|oxigeno\\w*|reservorio|venturi|cbn|o2|cpap|bipap|vni|ventilador)\\b",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/alarma.txt:23"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'a'",
+  "sweep": [
+   [
+    5000,
+    0.056853
+   ],
+   [
+    20000,
+    0.906489
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.0,
+  "familia": "otro",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/alarma.txt:23"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/alta.txt",
+  "linea": 87,
+  "patron": "\\s*\\((?:actividad propia[^)]*|[^()]*\\b(?:19|20)\\d{2}\\b[^()]*)\\)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/alta.txt:87"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.018226
+   ],
+   [
+    20000,
+    0.298129
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.02,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/alta.txt:87"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/colaboracion.txt",
+  "linea": 272,
+  "patron": "\\(\\s*\\d{4,6}\\s*\\)|\\s+secundari[oa].*$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/colaboracion.txt:272"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.018412
+   ],
+   [
+    20000,
+    0.292271
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s*…$ (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/colaboracion.txt:272"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/custodia.txt",
+  "linea": 24,
+  "patron": "\\s+(?:r\\s*/\\s*c|relacionad[oa]s?\\s+con)\\s+",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/custodia.txt:24"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018244
+   ],
+   [
+    20000,
+    0.289558
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/custodia.txt:24"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/gordon.txt",
+  "linea": 338,
+  "patron": "[â¢\\-\\s]*\\b(Subjetivos?|Objetivos?)\\s*:\\s*",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/gordon.txt:338"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.087894
+   ],
+   [
+    20000,
+    1.437968
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.02,
+  "familia": "otro",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/gordon.txt:338"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/gordon.txt",
+  "linea": 426,
+  "patron": "^[\\W_]*(?:patr[oÃ³]n\\w*)?\\s*(?:\\d{1,2}\\s*[:.)\\-â]\\s*)?([^:â¢]{3,90}):\\s*(.*)$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/gordon.txt:426"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.11,
+  "familia": "\\s*…$ (reintento por posición)",
+  "sweep_fino": [
+   [
+    500,
+    0.078329
+   ],
+   [
+    1000,
+    0.348321
+   ],
+   [
+    2000,
+    1.454854
+   ],
+   [
+    4000,
+    null
+   ]
+  ],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/gordon.txt:426"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/nota.txt",
+  "linea": 532,
+  "patron": "\\s*\\(\\d{4,6}\\).*$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/nota.txt:532"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018281
+   ],
+   [
+    20000,
+    0.289538
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/nota.txt:532"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/nota.txt",
+  "linea": 1233,
+  "patron": "(?i)^pc:\\s*|\\s+secundari[oa] a .*$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/nota.txt:1233"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.103051
+   ],
+   [
+    20000,
+    1.658105
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.0,
+  "familia": "\\s*…$ (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/nota.txt:1233"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/notas_internas.txt",
+  "linea": 31,
+  "patron": "\\s+([.,;)])",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/notas_internas.txt:31"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.091175
+   ],
+   [
+    20000,
+    1.434829
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/notas_internas.txt:31"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/organizador.txt",
+  "linea": 23,
+  "patron": "\\s*\\((\\d{5})\\)\\s*$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/organizador.txt:23"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.03067
+   ],
+   [
+    20000,
+    0.293284
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.63,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/organizador.txt:23"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/pendientes.txt",
+  "linea": 14,
+  "patron": "cita .* no corresponde|Por revisar: la cita|cita con el autor dentro de la oraciÃ³n|quitÃ³ .* citas",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/pendientes.txt:14"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'cita '",
+  "sweep": [
+   [
+    5000,
+    0.11635
+   ],
+   [
+    20000,
+    1.825459
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "otro",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/pendientes.txt:14"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/procedencia.txt",
+  "linea": 19,
+  "patron": "\\s*\\(\\d{4,5}\\)\\s*",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/procedencia.txt:19"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018213
+   ],
+   [
+    20000,
+    0.289246
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/procedencia.txt:19"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/razonar.txt",
+  "linea": 17,
+  "patron": "\\s+(?:r/c|relacionad[oa] con)\\s+",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/razonar.txt:17"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018227
+   ],
+   [
+    20000,
+    0.289051
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/razonar.txt:17"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/razonar.txt",
+  "linea": 18,
+  "patron": "\\s+(?:e/p|m/p|evidenciad[oa] por|manifestad[oa] por)\\s+",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/razonar.txt:18"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.114689
+   ],
+   [
+    20000,
+    1.82262
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.0,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/razonar.txt:18"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/razonar.txt",
+  "linea": 86,
+  "patron": "\\s*\\(\\s*\\d{4,6}\\s*\\)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/razonar.txt:86"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.018418
+   ],
+   [
+    20000,
+    0.289428
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/razonar.txt:86"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/redactor.txt",
+  "linea": 4269,
+  "patron": "\\s*\\([^)]*\\)\\s*$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/redactor.txt:4269"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.01838
+   ],
+   [
+    20000,
+    0.289873
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/redactor.txt:4269"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/redactor.txt",
+  "linea": 4327,
+  "patron": "\\s+(?:r/c\\b|relacionad[oa] con\\b)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/redactor.txt:4327"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018211
+   ],
+   [
+    20000,
+    0.288759
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/redactor.txt:4327"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/redactor.txt",
+  "linea": 6332,
+  "patron": "\\s+(?:relacionado con|r/c)\\s+",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/redactor.txt:6332"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.018532
+   ],
+   [
+    20000,
+    0.288494
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.98,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/redactor.txt:6332"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/redactor.txt",
+  "linea": 7619,
+  "patron": "\\s*[\\[(](actividad propia[^)\\]]*|del libro|adaptada[^)\\]]*)[\\])]\\.?$",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/redactor.txt:7619"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.09283
+   ],
+   [
+    20000,
+    1.497744
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.01,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/redactor.txt:7619"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/redactor.txt",
+  "linea": 11807,
+  "patron": "\\s+(?:r/c|relacionad[oa] con)\\b",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/redactor.txt:11807"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018272
+   ],
+   [
+    20000,
+    0.289762
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/redactor.txt:11807"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/redactor.txt",
+  "linea": 12222,
+  "patron": "\\s+(?:r/c|relacionado con)\\s+N/?A\\b.*?(?=\\s+(?:e/p|evidenciado por)\\b|$)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/redactor.txt:12222"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.01829
+   ],
+   [
+    20000,
+    0.29172
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.0,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/redactor.txt:12222"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/veraz.txt",
+  "linea": 88,
+  "patron": "^\\s*(\\**\\s*E\\s*(?:\\(\\s*Evaluaci[oÃ³]n\\s*\\))?\\s*\\**\\s*[:.\\-â]\\s*)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/veraz.txt:88"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.018437
+   ],
+   [
+    20000,
+    0.293701
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.0,
+  "familia": "otro",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/veraz.txt:88"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/veraz.txt",
+  "linea": 303,
+  "patron": "\\d+\\.\\d+",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/veraz.txt:303"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'0'",
+  "sweep": [
+   [
+    5000,
+    0.023219
+   ],
+   [
+    20000,
+    0.370273
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.0,
+  "familia": "otro",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/veraz.txt:303"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/veraz.txt",
+  "linea": 315,
+  "patron": "\\s*\\)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/veraz.txt:315"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.019395
+   ],
+   [
+    20000,
+    0.406525
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.19,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/veraz.txt:315"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/veraz.txt",
+  "linea": 471,
+  "patron": "\\s*\\([^()]*\\)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/veraz.txt:471"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "'\\t'",
+  "sweep": [
+   [
+    5000,
+    0.021902
+   ],
+   [
+    20000,
+    0.332057
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.96,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/veraz.txt:471"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/veraz.txt",
+  "linea": 478,
+  "patron": "(?<=[,;])\\s+|\\s+y\\s+(?=[A-ZÃÃÃÃÃÃa-zÃ¡Ã©Ã­Ã³ÃºÃ±Â°]+\\s*\\d)",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/veraz.txt:478"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.018662
+   ],
+   [
+    20000,
+    0.294548
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 1.99,
+  "familia": "otro",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/veraz.txt:478"
+  ]
+ },
+ {
+  "lang": "py",
+  "archivo": "pae/veraz.txt",
+  "linea": 1087,
+  "patron": "\\s*\\d{1,2}\\s*",
+  "flags": "",
+  "apariciones": 1,
+  "ubicaciones": [
+   "pae/veraz.txt:1087"
+  ],
+  "heuristica": [],
+  "clase": "CATASTRÓFICO",
+  "detalle": "timeout en el barrido",
+  "semilla_peor": "' '",
+  "sweep": [
+   [
+    5000,
+    0.103969
+   ],
+   [
+    20000,
+    1.729071
+   ],
+   [
+    80000,
+    null
+   ]
+  ],
+  "clase2": "cuadrático O(n²)",
+  "exponente_k": 2.03,
+  "familia": "\\s+/\\s* ante literal (reintento por posición)",
+  "sweep_fino": [],
+  "langs": [
+   "py"
+  ],
+  "todas_ubicaciones": [
+   "pae/veraz.txt:1087"
+  ]
+ }
+]

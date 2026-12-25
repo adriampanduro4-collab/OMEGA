@@ -1,0 +1,202 @@
+{
+ "solo_heuristica_rapidos": [
+  {
+   "lang": "py",
+   "ubic": [
+    "biblioteca/texto.txt:12"
+   ],
+   "patron": "\\[((?:\\\\.|[^\\]\\\\])*)\\]\\([^)]*\\)",
+   "heuristica": [
+    "alternación-cuantificada"
+   ],
+   "ms_40k": 0.0
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "diapositivas/esquema.txt:163"
+   ],
+   "patron": "^(\\d+(\\.\\d+)*|[IVX]+|[A-Z])[.)]\\s",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 1.2
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "evidencia/modelo.txt:78"
+   ],
+   "patron": "(?:[\\s,;:.(Â«-]+|\\s(?:de|del|la|el|los|las|y|o|en|con|por|a|al|para|un|una))+$",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 36.1
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "formatos/lector.txt:34"
+   ],
+   "patron": "^(\\d+(?:\\.\\d+)*)[.)]?\\s+\\S",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 1.5
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "formatos/lector.txt:41"
+   ],
+   "patron": "^\\s*(?:[A-Za-z][.)]|\\d{1,2}(?:\\.\\d+)+\\.?|\\d{1,2}[.)]|[IVX]{1,4}[.)])\\s+",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 1.4
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/afirmaciones.txt:48"
+   ],
+   "patron": ",\\s*(?=\\w+(?:\\s\\w+){0,3}\\s+ni\\b)",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 4.6
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/alarma.txt:24"
+   ],
+   "patron": "\\b(?:no|ni|nunca|tampoco|niega)\\s+(?:(?:se|le|lo|ya|muy|ha|estado|estar|sentirse|esta|estuvo|estaba|luce|encuentra|muestra|ve|nota|siente|observa|aprecia|evidencia|presenta|permanece|impresiona)\\s+)*$",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 2.8
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/curso.txt:358"
+   ],
+   "patron": "^(?:\\d+ )+|^[a-e] ",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 0.1
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/eleccion.txt:22"
+   ],
+   "patron": "\\b(no (cumple|encaja|corresponde|se ajusta)|no (hay|existe|se (evidencia|observa|describe))( \\w+){0,3} (dato|evidencia|signo)|contradice la definicion)",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 2.0
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/lectura.txt:2134"
+   ],
+   "patron": "\\d+(?:[.,  ]\\d+)*",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 1.2
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/lectura_meta.txt:14"
+   ],
+   "patron": "\\b[A-ZÃÃÃÃÃÃ][a-zÃ¡Ã©Ã­Ã³ÃºÃ±]+(?:[ -][A-ZÃÃÃÃÃÃ][a-zÃ¡Ã©Ã­Ã³ÃºÃ±]+)+ ?[\\d*â â¡]",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 3.0
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/nota.txt:70"
+   ],
+   "patron": "^(?:\\d+ )+|^[a-e] |^(?:i{1,3}|iv|vi{0,3}|ix|x) ",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 0.1
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/veraz.txt:31"
+   ],
+   "patron": "\\([^()]{2,200}?,\\s*(?:19|20)\\d{2}[a-z]?(?:,\\s*pp?\\.\\s*[\\d\\-â]+)?(?:\\s*;[^()]{2,200}?,\\s*(?:19|20)\\d{2}[a-z]?)*\\)",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 0.1
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/veraz.txt:39"
+   ],
+   "patron": "^\\s*(?:[-â¢*Â·]\\s*)?(?:\\d{1,2}(?:\\.\\d{1,2})*[.)]\\s+)|\\(\\s*\\d{4,6}\\s*\\)|\\[PENDIENTE[^\\]]*\\]|[Â«Â»ââ\\\"]",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 1.7
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/veraz.txt:367"
+   ],
+   "patron": "^\\s*(?:[IVXLC]+\\.|\\d+(?:\\.\\d+)*\\.?)\\s+",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 1.2
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "pae/veraz.txt:1460"
+   ],
+   "patron": "\\b(niega|sin|no refiere|no presenta|no manifiesta|no hay|no tiene)\\s+(\\w+\\s+){0,2}$",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 1.3
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "portafolio.txt:23"
+   ],
+   "patron": "^([A-ZÃÃÃÃÃÃ]\\.?\\s*){1,5}$",
+   "heuristica": [
+    "cuantificador-anidado"
+   ],
+   "ms_40k": 0.0
+  },
+  {
+   "lang": "py",
+   "ubic": [
+    "privacidad.txt:17"
+   ],
+   "patron": "\\b(?:historia\\s+cl[iÃ­]nica|h\\.?\\s?cl?\\.?)\\s*(?:n(?:[Â°Âºo.]|ro\\.?|[uÃº]mero)*\\s*)?[:#\\-â]?\\s*\\d{3,}",
+   "heuristica": [
+    "alternación-cuantificada"
+   ],
+   "ms_40k": 2.3
+  }
+ ]
+}
