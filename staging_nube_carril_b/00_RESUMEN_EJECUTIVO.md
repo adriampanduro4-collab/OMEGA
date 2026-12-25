@@ -3,8 +3,10 @@
 **Proyecto:** OMEGA — asistente de Enfermería (PAE) para estudiantes, contexto Perú.
 **Versión auditada:** **v1.0.46** (`OMEGA-1.0.46.zip`, SHA-256 `4c19eae1…e936b8cc`), descomprimida y
 analizada fuera del repo. Toda cita `archivo:línea` se refiere a esa versión.
-**Alcance:** 4 bloques — red-team clínico de submotores, auditoría ofensiva de seguridad, laboratorio
-staging ejecutable y blueprint de integración (METRISS/OMEGA-WAVE).
+**Alcance:** 4 bloques (Oleada 1) — red-team clínico de submotores, auditoría ofensiva de seguridad,
+laboratorio staging ejecutable y blueprint de integración (METRISS/OMEGA-WAVE) — **más Oleada 2**
+(parches verificados + regresión, auditoría de rendimiento SQLite, stress-test `.docx`) **y Oleada 3**
+(barrido ReDoS total, fuente única de signos con paridad JS↔Python, cierre limpio del laboratorio).
 **Fuera de alcance (vetado y respetado):** `negacion.py`, `contexto.py` (Carriles A/C de otro agente) y
 **todo** `Docs/Motores/golden_dataset/ola3/`, el reporte ciego y `tanda9..tanda12`.
 
@@ -14,16 +16,13 @@ staging ejecutable y blueprint de integración (METRISS/OMEGA-WAVE).
 
 | Control | Resultado |
 |---|---|
-| Archivos tocados por toda la rama (`e29b034..HEAD`) | **18, todos bajo `staging_nube_carril_b/`** |
+| Archivos tocados por toda la rama (`e29b034..HEAD`, Oleadas 1+2+3) | **todos bajo `staging_nube_carril_b/` · 0 fuera** |
 | Archivos de OMEGA (`omega/`, `tests/`, `Docs/`, `scripts/`, `*.db`, `pyproject.toml`) modificados | **0** |
 | Accesos/lecturas/menciones a `ola3/`, reporte ciego o `tanda9..12` | **0** (solo se nombran al declarar el veto) |
 | Ejecución de Python | siempre `PYTHONDONTWRITEBYTECODE=1`; bases abiertas solo lectura (`?mode=ro`) |
-| Residuos (`__pycache__`, `.pyc`, `.pytest_cache`) | **0** |
-| Rama de trabajo | `claude/magical-bardeen-5ufhgj` · 5 commits atómicos |
-
-> **Nota de entrega:** el `git push` a `adriampanduro4-collab/OMEGA` está **pendiente** porque Claude no
-> tiene acceso de **escritura** a GitHub en esta organización (la clonación/lectura sí funcionó). Los
-> 5 commits están salvados localmente en la sesión. Remedio al final de este documento.
+| Residuos (`__pycache__`, `.pyc`, `.pytest_cache`) | **0** (verificado por `run_staging.py`) |
+| Rama de trabajo | `claude/magical-bardeen-5ufhgj` · 12 commits atómicos, **publicados** en `origin` |
+| Suite completa | **294 pytest + 5 autocomprobaciones Node en verde** (`run_staging.py`) |
 
 ---
 
@@ -112,7 +111,39 @@ radar) deja de re-parsear y pasa a **pintar** ese estado único, sobre una **tab
 
 ---
 
+## Oleada 2 — Parches verificados, rendimiento y robustez
+
+- **P1 · Parches + regresión (`oleada2/parches/`, `07_parches_verificados.md`).** Para cada defecto raíz y
+  de seguridad, un módulo `buggy`↔`fijo` con prueba del fallo antes y de la corrección después: H-01..H-10
+  (incl. el **nuevo H-10**: agua endógena de adulto autollenada en pediátricos) + H2-01/02/03. **35 pruebas
+  + 57 checks Node.**
+- **P2 · Rendimiento SQLite (`oleada2/05_…md`, `?mode=ro`).** `EXPLAIN QUERY PLAN` + `cProfile`: el cuello
+  de botella es que `documento`/`pagina` son columnas **`UNINDEXED`** de la FTS5 → el detalle/agregado por
+  documento **escanea toda** la tabla (caso de 30 KB ≈ 180 ms). Índice compañero `frag_meta(documento,
+  pagina)` → **×604** (SCAN→SEARCH). (`taxonomia.db` no existe en v1.0.46; solo `biblioteca.db`/`omega.db`.)
+- **P3 · Stress `.docx` (`oleada2/06_…md`).** 30 casos extremos → `.docx` solo en `/tmp`, reabiertos con
+  python-docx: el exportador crudo cae en **4** (NUL/control/surrogate/numérico); con saneo mínimo
+  **30/30 abren íntegros** y `<>&` se escapa (sin inyección).
+
+## Oleada 3 — ReDoS, fuente única de signos y cierre
+
+- **P1 · Barrido ReDoS total (`oleada3/redos/`).** 927 regex únicos (JS+backend); **46 superlineales
+  reales** (2 exponenciales k≈2.9, 44 cuadráticos O(n²)) medidos **en subproceso con timeout** y
+  clasificados por exponente de crecimiento (sin sobre-declarar «catastrófico»). Parches linealizados
+  `buggy`↔`fijo` por familia + los 2 exponenciales, con **20 pruebas** de tiempo (el vulnerable agota el
+  timeout; el lineal procesa la misma entrada en <0,05 s) y de equivalencia.
+- **P2 · Fuente única de signos (`oleada3/signos_fuente_unica/`).** `signos_tabla.json` + `signos.py` y
+  `signos.mjs` leyendo el **mismo** JSON, con **paridad byte-a-byte** (804 consultas) y **36 pruebas**.
+  Correcciones: **H-01** patrón gestante ampliado (posparto, `G1P0/G2P1`, …); **H-03** criterio obstétrico
+  en **toda edad** (gestante adolescente 165/115 → crítico) y reatribución del umbral 160/110 a
+  INMP/MINSA/OPS `[pendiente validación docente]` en vez de ACOG; **H-10** sin `0,2 mL/kg/h` inventado
+  (pediatría sin autollenado, campo editable con aviso).
+- **P3 · Cierre limpio.** `run_staging.py` corre todo (**294 pytest + 5 Node**) sin dejar `__pycache__`.
+
 ## Recomendaciones priorizadas
+
+> Las recomendaciones 1, 3, 5 y 6 ya tienen **prototipo verificado** en las Oleadas 2–3 (parches
+> `buggy`↔`fijo` y fuente única con paridad); lo que queda es integrarlas en `omega/` tras revisión docente.
 
 1. **(Cierra 5 casos críticos/altos de una vez)** Unificar las reglas de PA crítica — embarazo y
    pediatría — en la **fuente única** `signos_vitales.js`, y **derivar/validar** `signos.py` contra ella
@@ -133,30 +164,32 @@ radar) deja de re-parsear y pasa a **pintar** ese estado único, sobre una **tab
 ## Índice de entregables (`staging_nube_carril_b/`)
 
 ```
-00_RESUMEN_EJECUTIVO.md                 ← este documento
-01_red_team_submotores.md               + fuzz_submotores.py          + evidencia/01_fuzz_salida.txt
-02_auditoria_seguridad_xss_prompt_injection.md  + evidencia/02_xss_poc.txt, 02_redos_curva.txt, 02_redos_lista.txt
-03_laboratorio_staging.md               + modulos/ (parser, bhe .py/.mjs, nunca_eventos)
-                                        + banco_80_adversarios_peru.json + test_staging_carril_b.py (203)
-                                        + evidencia/03_pytest.txt
+00_RESUMEN_EJECUTIVO.md                 ← este documento      ESTADO_SESION.md ← bitácora
+run_staging.py                          ← runner único (pytest + Node, sin __pycache__)
+01_red_team_submotores.md   + fuzz_submotores.py              + evidencia/01_fuzz_salida.txt
+02_auditoria_seguridad_xss_prompt_injection.md                + evidencia/02_*.txt
+03_laboratorio_staging.md   + modulos/ (parser, bhe .py/.mjs, nunca_eventos)
+                            + banco_80_adversarios_peru.json  + test_staging_carril_b.py (203)
 04_blueprint_metriss_y_omega_wave.md
-ESTADO_SESION.md                        ← bitácora de checkpoint
+oleada2/  05_auditoria_rendimiento_sqlite.md · 06_stress_docx.md · 07_parches_verificados.md
+          parches/ (4 .mjs + 4 .py + test_parches_oleada2.py, 35) · perf_sqlite.py · stress_docx.py
+oleada3/  redos/ (escanear/analizar/reclasificar_redos.py, parches_redos.py/.mjs, test_redos.py 20,
+                  01_barrido_redos.md)
+          signos_fuente_unica/ (signos_tabla.json, signos.py, signos.mjs, construir_fuente.py,
+                  paridad.py, test_signos_fuente_unica.py 36, 02_fuente_unica_signos.md)
 ```
 
-**Reproducir las pruebas:**
+**Reproducir TODO (un solo comando):**
 
 ```bash
 cd staging_nube_carril_b
-PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q      # 203 passed
+PYTHONDONTWRITEBYTECODE=1 python3 -B run_staging.py     # 294 pytest + 5 Node, 0 __pycache__
 ```
 
 ---
 
-## Entrega a GitHub (acción pendiente del lado del usuario)
+## Entrega a GitHub
 
-El `push` falló con `403`: Claude no tiene acceso de **escritura** a `adriampanduro4-collab/OMEGA` en
-esta organización. Para habilitarlo: conectar/reconectar GitHub en
-`https://claude.ai/connect-github` e instalar la **Claude GitHub App** en el repositorio desde
-`https://github.com/apps/claude/installations/select_target` (o pedirlo a un administrador de la
-organización). Hecho eso, se puede reintentar `git push -u origin claude/magical-bardeen-5ufhgj`.
-Los 5 commits ya están creados; solo falta publicarlos.
+Resuelto: tras instalar la Claude GitHub App, la rama `claude/magical-bardeen-5ufhgj` está **publicada**
+en `adriampanduro4-collab/OMEGA` con los 12 commits atómicos de las Oleadas 1–3. No se abrió ningún pull
+request (no se solicitó); la fusión y la integración en `omega/` quedan a criterio del usuario/docente.
