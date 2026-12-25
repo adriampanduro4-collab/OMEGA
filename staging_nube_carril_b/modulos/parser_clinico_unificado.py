@@ -296,7 +296,13 @@ def parsear_numero(texto: str) -> Cantidad:
     return c
 
 
-def parsear_cantidad(texto: str) -> Cantidad:
+# Unidades en las que un valor bajo cero puede ser legítimo (temperatura) y por tanto NO se
+# marca como cantidad negativa sospechosa. Un delta de balance («−250 mL») se parsea aparte, con
+# `permitir_negativos=True`; el balance hídrico (bhe_unificado) no usa este parser.
+_UNIDADES_CON_SIGNO = {"°C"}
+
+
+def parsear_cantidad(texto: str, permitir_negativos: bool = False) -> Cantidad:
     """Parsea «valor + unidad» con detección de trampas ISMP.
 
     Ejemplos:
@@ -305,6 +311,11 @@ def parsear_cantidad(texto: str) -> Cantidad:
         parsear_cantidad("2.0 mg").tiene('cero_colgante') -> True
         parsear_cantidad("10U").tiene('abreviatura_U')    -> True
         parsear_cantidad("1/2 ampolla").fraccion   -> Fraction(1, 2)
+        parsear_cantidad("-5 mg").tiene('cantidad_negativa') -> True   (F-02: Oleada 4→5)
+
+    `permitir_negativos=True` suprime la alerta `cantidad_negativa`: úsalo SOLO en contextos
+    donde un valor bajo cero es legítimo (p. ej. un delta de balance «−250 mL»). Una temperatura
+    bajo cero (unidad «°C») nunca se marca, aunque `permitir_negativos` sea False.
     """
     crudo = texto
     t = (texto or "").strip()
@@ -339,4 +350,12 @@ def parsear_cantidad(texto: str) -> Cantidad:
     c.unidad_cruda = uni_txt
     c.unidad = _canon_unidad(uni_txt) if uni_txt else ""
     c.alertas.extend(_alertas_ismp_unidad(num_txt, uni_txt, t))
+
+    # F-02 (hueco abierto en Oleada 4, cerrado en Oleada 5): una dosis/cantidad negativa no tiene
+    # sentido clínico y pasaba en silencio. Se marca salvo temperatura (°C) o permiso explícito.
+    if (c.valor is not None and c.valor < 0 and not permitir_negativos
+            and c.unidad not in _UNIDADES_CON_SIGNO):
+        c.alertas.append(Alerta(
+            "cantidad_negativa",
+            "Cantidad negativa: una dosis o un volumen no puede ser menor que cero", ALTA))
     return c

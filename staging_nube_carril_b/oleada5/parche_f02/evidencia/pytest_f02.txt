@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+hypothesis profile 'default'
+rootdir: /home/user/OMEGA/staging_nube_carril_b
+plugins: hypothesis-6.179.0, anyio-4.15.1
+collecting ... collected 26 items
+
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_f02_negativos_marcados[-5 mg-valor0] PASSED [  3%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_f02_negativos_marcados[-10 mL-valor1] PASSED [  7%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_f02_negativos_marcados[-0,125 mg-valor2] PASSED [ 11%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_f02_negativos_marcados[-2 ampollas-valor3] PASSED [ 15%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_f02_negativos_marcados[-100 UI-valor4] PASSED [ 19%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_f02_negativos_marcados[-1/2 tableta-None] PASSED [ 23%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_f02_negativos_marcados[-3-valor6] PASSED [ 26%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_f02_escenario_oleada4_reproducido PASSED [ 30%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_positivos_y_cero_no_se_marcan[5 mg] PASSED [ 34%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_positivos_y_cero_no_se_marcan[0,125 mg] PASSED [ 38%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_positivos_y_cero_no_se_marcan[10 UI] PASSED [ 42%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_positivos_y_cero_no_se_marcan[2,5 mL] PASSED [ 46%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_positivos_y_cero_no_se_marcan[0 mg] PASSED [ 50%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_positivos_y_cero_no_se_marcan[0 mL] PASSED [ 53%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_positivos_y_cero_no_se_marcan[1/2 ampolla] PASSED [ 57%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_positivos_y_cero_no_se_marcan[media tableta] PASSED [ 61%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_temperatura_bajo_cero_no_se_marca[-5 \xb0C-valor0] PASSED [ 65%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_temperatura_bajo_cero_no_se_marca[-2 C-valor1] PASSED [ 69%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_temperatura_bajo_cero_no_se_marca[-0,5 \xb0C-valor2] PASSED [ 73%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_delta_balance_con_permiso_no_se_marca[-250 mL] PASSED [ 76%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_delta_balance_con_permiso_no_se_marca[-500 mL] PASSED [ 80%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_delta_balance_con_permiso_no_se_marca[-1,5 L] PASSED [ 84%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_delta_balance_sin_permiso_si_se_marca PASSED [ 88%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_ambiguo_domina_sobre_negativo PASSED [ 92%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_ismp_positivas_intactas PASSED [ 96%]
+oleada5/parche_f02/test_f02_cantidad_negativa.py::test_parsear_numero_bare_no_marca PASSED [100%]
+
+============================== 26 passed in 0.61s ==============================
