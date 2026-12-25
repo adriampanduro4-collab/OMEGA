@@ -1,0 +1,17 @@
+========================================================================
+RUN STAGING · Carril B — pytest + Node, sin __pycache__
+========================================================================
+▶ pytest (6 suites): oleada2/parches/test_parches_oleada2.py, oleada3/redos/test_redos.py, oleada3/signos_fuente_unica/test_signos_fuente_unica.py, oleada4/fuzzing/test_fuzz_paridad.py, oleada4/test_banco_aceptacion.py, test_staging_carril_b.py
+  469 passed in 26.85s
+▶ Node (autocomprobaciones .mjs):
+  node oleada2/parches/frontend_signos.mjs        → ok  {"ok":true,"archivo":"frontend_signos.mjs","comprobaciones":
+  node oleada2/parches/frontend_formatos.mjs      → ok  {"ok":true,"archivo":"frontend_formatos.mjs","comprobaciones
+  node oleada2/parches/frontend_unidades.mjs      → ok  {"ok":true,"archivo":"frontend_unidades.mjs","comprobaciones
+  node oleada2/parches/frontend_seguridad.mjs     → ok  {"ok":true,"archivo":"frontend_seguridad.mjs","comprobacione
+  node oleada3/redos/parches_redos.mjs equiv                          → ok  {"ok":true,"decimal":"8/8","conector":"8/8"}
+------------------------------------------------------------------------
+pytest        : OK  (469 passed in 26.85s)
+Node (.mjs)   : OK
+bytecode      : limpio (0 __pycache__/.pyc/.pytest_cache)
+
+RESULTADO: TODO EN VERDE ✔

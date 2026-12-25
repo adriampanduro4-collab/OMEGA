@@ -1,0 +1,2297 @@
+{
+ "meta": {
+  "proyecto": "OMEGA — Carril B (staging)",
+  "version_banco": "oleada4-1.0",
+  "total": 152,
+  "por_area": {
+   "pa": 20,
+   "clasificar": 35,
+   "gestante": 26,
+   "leer": 9,
+   "bhe": 10,
+   "parser": 25,
+   "nunca": 13,
+   "seguimiento": 9,
+   "alta": 5
+  },
+  "nota": "Banco de aceptación AGNÓSTICO: entrada clínica → clasificación/alertas esperadas. Ejecutable en local contra el motor real de OMEGA y aquí (test_banco_aceptacion.py) contra las implementaciones de referencia del staging. Los cortes pediátricos de OMEGA siguen [pendiente validación docente]; para esas áreas la espera es la conducta de referencia actual (red de regresión).",
+  "areas": {
+   "pa": "signos.clasificar_pa(sis,dia,meses,gestante)",
+   "clasificar": "signos.clasificar(signo,v,meses,altitud)",
+   "gestante": "signos.es_gestante(texto) → bool",
+   "leer": "signos.leer(texto) → {signo:[valores]}",
+   "bhe": "bhe_unificado.calcular(escenario)",
+   "parser": "parser_clinico_unificado.parsear_cantidad(texto)",
+   "nunca": "nunca_eventos_ismp.evaluar_orden(texto)",
+   "seguimiento": "backend_seguimiento.marca_resuelto_fijo(etiqueta,frase) → bool",
+   "alta": "backend_alta.pauta_fijo(texto) → str"
+  }
+ },
+ "casos": [
+  {
+   "id": "PA001",
+   "area": "pa",
+   "desc": "gestante 170/120 adulta → obstétrica gana",
+   "entrada": {
+    "sis": 170,
+    "dia": 120,
+    "meses": null,
+    "gestante": true
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico",
+     "parte": "gestante"
+    },
+    "alerta_contiene": "embarazo"
+   }
+  },
+  {
+   "id": "PA002",
+   "area": "pa",
+   "desc": "gestante adolescente 170/120 (15 a) → obstétrica",
+   "entrada": {
+    "sis": 170,
+    "dia": 120,
+    "meses": 180,
+    "gestante": true
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico",
+     "parte": "gestante"
+    }
+   }
+  },
+  {
+   "id": "PA003",
+   "area": "pa",
+   "desc": "gestante 162/95 (sistólica ≥160) → obstétrica",
+   "entrada": {
+    "sis": 162,
+    "dia": 95,
+    "meses": null,
+    "gestante": true
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico",
+     "parte": "gestante"
+    }
+   }
+  },
+  {
+   "id": "PA004",
+   "area": "pa",
+   "desc": "gestante 160/110 (umbral exacto) → obstétrica",
+   "entrada": {
+    "sis": 160,
+    "dia": 110,
+    "meses": null,
+    "gestante": true
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico",
+     "parte": "gestante"
+    }
+   }
+  },
+  {
+   "id": "PA005",
+   "area": "pa",
+   "desc": "puérpera 165/112 (gestante=True) → obstétrica",
+   "entrada": {
+    "sis": 165,
+    "dia": 112,
+    "meses": null,
+    "gestante": true
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico",
+     "parte": "gestante"
+    }
+   }
+  },
+  {
+   "id": "PA006",
+   "area": "pa",
+   "desc": "gestante 150/95 (<160/110) → NO obstétrica",
+   "entrada": {
+    "sis": 150,
+    "dia": 95,
+    "meses": null,
+    "gestante": true
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "PA007",
+   "area": "pa",
+   "desc": "gestante 159/109 (bajo umbral) → NO obstétrica",
+   "entrada": {
+    "sis": 159,
+    "dia": 109,
+    "meses": null,
+    "gestante": true
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado",
+     "parte": "pas"
+    }
+   }
+  },
+  {
+   "id": "PA008",
+   "area": "pa",
+   "desc": "NO gestante 170/120 → PAD crítica (no obstétrica)",
+   "entrada": {
+    "sis": 170,
+    "dia": 120,
+    "meses": null,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico",
+     "parte": "pad"
+    }
+   }
+  },
+  {
+   "id": "PA009",
+   "area": "pa",
+   "desc": "adulto 85/50 → hipotensión crítica",
+   "entrada": {
+    "sis": 85,
+    "dia": 50,
+    "meses": null,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    },
+    "alerta_contiene": "hipotensión"
+   }
+  },
+  {
+   "id": "PA010",
+   "area": "pa",
+   "desc": "adulto 90/60 (borde hipotensión) → crítico",
+   "entrada": {
+    "sis": 90,
+    "dia": 60,
+    "meses": null,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "PA011",
+   "area": "pa",
+   "desc": "adulto 100/70 (borde PA baja) → alterado",
+   "entrada": {
+    "sis": 100,
+    "dia": 70,
+    "meses": null,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "PA012",
+   "area": "pa",
+   "desc": "adulto 120/80 → normal",
+   "entrada": {
+    "sis": 120,
+    "dia": 80,
+    "meses": null,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "PA013",
+   "area": "pa",
+   "desc": "adulto 130/85 → normal",
+   "entrada": {
+    "sis": 130,
+    "dia": 85,
+    "meses": null,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "PA014",
+   "area": "pa",
+   "desc": "adulto 210/130 → PA muy alta crítica",
+   "entrada": {
+    "sis": 210,
+    "dia": 130,
+    "meses": null,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "PA015",
+   "area": "pa",
+   "desc": "adulto 160/95 (sistólica alta, no gestante) → alterado/crítico",
+   "entrada": {
+    "sis": 160,
+    "dia": 95,
+    "meses": null,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "parte": "pas"
+    }
+   }
+  },
+  {
+   "id": "CLA001",
+   "area": "clasificar",
+   "desc": "adulto FC 40 → bradicardia crítica",
+   "entrada": {
+    "signo": "fc",
+    "v": 40,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    },
+    "alerta_contiene": "bradicardia"
+   }
+  },
+  {
+   "id": "CLA002",
+   "area": "clasificar",
+   "desc": "adulto FC 48 → bradicardia alterada",
+   "entrada": {
+    "signo": "fc",
+    "v": 48,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "CLA003",
+   "area": "clasificar",
+   "desc": "adulto FC 80 → normal",
+   "entrada": {
+    "signo": "fc",
+    "v": 80,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA004",
+   "area": "clasificar",
+   "desc": "adulto FC 120 → taquicardia alterada",
+   "entrada": {
+    "signo": "fc",
+    "v": 120,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    },
+    "alerta_contiene": "taquicardia"
+   }
+  },
+  {
+   "id": "CLA005",
+   "area": "clasificar",
+   "desc": "adulto FC 150 → taquicardia crítica",
+   "entrada": {
+    "signo": "fc",
+    "v": 150,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA006",
+   "area": "clasificar",
+   "desc": "adulto FR 8 → bradipnea crítica",
+   "entrada": {
+    "signo": "fr",
+    "v": 8,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA007",
+   "area": "clasificar",
+   "desc": "adulto FR 18 → normal",
+   "entrada": {
+    "signo": "fr",
+    "v": 18,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA008",
+   "area": "clasificar",
+   "desc": "adulto FR 30 → taquipnea crítica",
+   "entrada": {
+    "signo": "fr",
+    "v": 30,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA009",
+   "area": "clasificar",
+   "desc": "adulto T° 34.5 → hipotermia crítica",
+   "entrada": {
+    "signo": "temp",
+    "v": 34.5,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA010",
+   "area": "clasificar",
+   "desc": "adulto T° 36.8 → normal",
+   "entrada": {
+    "signo": "temp",
+    "v": 36.8,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA011",
+   "area": "clasificar",
+   "desc": "adulto T° 38 → fiebre alterada",
+   "entrada": {
+    "signo": "temp",
+    "v": 38,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    },
+    "alerta_contiene": "fiebre"
+   }
+  },
+  {
+   "id": "CLA012",
+   "area": "clasificar",
+   "desc": "adulto T° 40.2 → fiebre muy alta crítica",
+   "entrada": {
+    "signo": "temp",
+    "v": 40.2,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA013",
+   "area": "clasificar",
+   "desc": "adulto SatO2 88 → hipoxemia crítica",
+   "entrada": {
+    "signo": "sato2",
+    "v": 88,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA014",
+   "area": "clasificar",
+   "desc": "adulto SatO2 94 → saturación baja alterada",
+   "entrada": {
+    "signo": "sato2",
+    "v": 94,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "CLA015",
+   "area": "clasificar",
+   "desc": "adulto SatO2 97 → normal",
+   "entrada": {
+    "signo": "sato2",
+    "v": 97,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA016",
+   "area": "clasificar",
+   "desc": "altura SatO2 88 (3000 m) → normal (criterio altura)",
+   "entrada": {
+    "signo": "sato2",
+    "v": 88,
+    "meses": null,
+    "altitud": 3000
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA017",
+   "area": "clasificar",
+   "desc": "adulto glucemia 40 → hipoglucemia crítica",
+   "entrada": {
+    "signo": "glucemia",
+    "v": 40,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA018",
+   "area": "clasificar",
+   "desc": "adulto glucemia 120 → normal",
+   "entrada": {
+    "signo": "glucemia",
+    "v": 120,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA019",
+   "area": "clasificar",
+   "desc": "adulto glucemia 650 → hiperglucemia crítica",
+   "entrada": {
+    "signo": "glucemia",
+    "v": 650,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA020",
+   "area": "clasificar",
+   "desc": "adulto Glasgow 7 → grave crítico",
+   "entrada": {
+    "signo": "glasgow",
+    "v": 7,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA021",
+   "area": "clasificar",
+   "desc": "adulto Glasgow 15 → normal",
+   "entrada": {
+    "signo": "glasgow",
+    "v": 15,
+    "meses": null,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA022",
+   "area": "clasificar",
+   "desc": "neonato <3m T° 39 → fiebre crítica del lactante menor",
+   "entrada": {
+    "signo": "temp",
+    "v": 39,
+    "meses": 2,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA023",
+   "area": "clasificar",
+   "desc": "niño SatO2 90 → hipoxemia crítica (peds)",
+   "entrada": {
+    "signo": "sato2",
+    "v": 90,
+    "meses": 24,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA024",
+   "area": "clasificar",
+   "desc": "niño SatO2 90 a 3000 m → normal (altura peds)",
+   "entrada": {
+    "signo": "sato2",
+    "v": 90,
+    "meses": 24,
+    "altitud": 3000
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA025",
+   "area": "clasificar",
+   "desc": "lactante FR 60 → taquipnea crítica (peds)",
+   "entrada": {
+    "signo": "fr",
+    "v": 60,
+    "meses": 6,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA026",
+   "area": "clasificar",
+   "desc": "niño FC 200 → taquicardia crítica (peds)",
+   "entrada": {
+    "signo": "fc",
+    "v": 200,
+    "meses": 24,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "GES001",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «gestante de 32 semanas»",
+   "entrada": {
+    "texto": "gestante de 32 semanas"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES002",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «paciente embarazada»",
+   "entrada": {
+    "texto": "paciente embarazada"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES003",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «embarazo gemelar»",
+   "entrada": {
+    "texto": "embarazo gemelar"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES004",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «puérpera de 3 días»",
+   "entrada": {
+    "texto": "puérpera de 3 días"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES005",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «en puerperio inmediato»",
+   "entrada": {
+    "texto": "en puerperio inmediato"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES006",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «posparto inmediato»",
+   "entrada": {
+    "texto": "posparto inmediato"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES007",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «post parto por cesárea»",
+   "entrada": {
+    "texto": "post parto por cesárea"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES008",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «pos-parto»",
+   "entrada": {
+    "texto": "pos-parto"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES009",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «preeclampsia severa»",
+   "entrada": {
+    "texto": "preeclampsia severa"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES010",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «eclampsia»",
+   "entrada": {
+    "texto": "eclampsia"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES011",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «primigesta»",
+   "entrada": {
+    "texto": "primigesta"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES012",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «multigesta»",
+   "entrada": {
+    "texto": "multigesta"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES013",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «multípara»",
+   "entrada": {
+    "texto": "multípara"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES014",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «nulípara»",
+   "entrada": {
+    "texto": "nulípara"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES015",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «parturienta en trabajo de parto»",
+   "entrada": {
+    "texto": "parturienta en trabajo de parto"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES016",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «cesareada hace 2 días»",
+   "entrada": {
+    "texto": "cesareada hace 2 días"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES017",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «G2P1 con cefalea»",
+   "entrada": {
+    "texto": "G2P1 con cefalea"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES018",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «g1p0 a término»",
+   "entrada": {
+    "texto": "g1p0 a término"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES019",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «G3 P2 A0»",
+   "entrada": {
+    "texto": "G3 P2 A0"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES020",
+   "area": "gestante",
+   "desc": "vocabulario obstétrico → gestante: «paciente G2P1001 en emergencia»",
+   "entrada": {
+    "texto": "paciente G2P1001 en emergencia"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "GES021",
+   "area": "gestante",
+   "desc": "falso amigo → NO gestante: «varón de 40 años con disnea»",
+   "entrada": {
+    "texto": "varón de 40 años con disnea"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "GES022",
+   "area": "gestante",
+   "desc": "falso amigo → NO gestante: «niño de 5 años con fiebre»",
+   "entrada": {
+    "texto": "niño de 5 años con fiebre"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "GES023",
+   "area": "gestante",
+   "desc": "falso amigo → NO gestante: «degustación de alimentos»",
+   "entrada": {
+    "texto": "degustación de alimentos"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "GES024",
+   "area": "gestante",
+   "desc": "falso amigo → NO gestante: «gestión del caso clínico»",
+   "entrada": {
+    "texto": "gestión del caso clínico"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "GES025",
+   "area": "gestante",
+   "desc": "falso amigo → NO gestante: «digestión lenta»",
+   "entrada": {
+    "texto": "digestión lenta"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "GES026",
+   "area": "gestante",
+   "desc": "falso amigo → NO gestante: «congestión nasal»",
+   "entrada": {
+    "texto": "congestión nasal"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "LEE001",
+   "area": "leer",
+   "desc": "parte completo",
+   "entrada": {
+    "texto": "PA 160/95, FC 120, FR 28, T 38.5, SatO2 88%"
+   },
+   "espera": {
+    "incluye": {
+     "pa": [
+      [
+       160,
+       95
+      ]
+     ],
+     "fc": [
+      120
+     ],
+     "fr": [
+      28
+     ],
+     "temp": [
+      38.5
+     ],
+     "sato2": [
+      88
+     ]
+    }
+   }
+  },
+  {
+   "id": "LEE002",
+   "area": "leer",
+   "desc": "parte con unidades",
+   "entrada": {
+    "texto": "presión arterial 90/60 mmHg, pulso 48, saturación 99%"
+   },
+   "espera": {
+    "incluye": {
+     "pa": [
+      [
+       90,
+       60
+      ]
+     ],
+     "fc": [
+      48
+     ],
+     "sato2": [
+      99
+     ]
+    }
+   }
+  },
+  {
+   "id": "LEE003",
+   "area": "leer",
+   "desc": "coma decimal peruana en T°",
+   "entrada": {
+    "texto": "t° 36,8 °C; FR 18 rpm; glicemia 110 mg/dL"
+   },
+   "espera": {
+    "incluye": {
+     "temp": [
+      36.8
+     ],
+     "fr": [
+      18
+     ],
+     "glucemia": [
+      110
+     ]
+    }
+   }
+  },
+  {
+   "id": "LEE004",
+   "area": "leer",
+   "desc": "TA y Glasgow",
+   "entrada": {
+    "texto": "TA: 210/130; Glasgow 7/15; SpO2 82%"
+   },
+   "espera": {
+    "incluye": {
+     "pa": [
+      [
+       210,
+       130
+      ]
+     ],
+     "glasgow": [
+      7
+     ],
+     "sato2": [
+      82
+     ]
+    }
+   }
+  },
+  {
+   "id": "LEE005",
+   "area": "leer",
+   "desc": "sin signos",
+   "entrada": {
+    "texto": "paciente estable, sin cifras numéricas"
+   },
+   "espera": {
+    "incluye": {}
+   }
+  },
+  {
+   "id": "LEE006",
+   "area": "leer",
+   "desc": "gestante en texto + PA",
+   "entrada": {
+    "texto": "primigesta de 30 sem, PA 170/120, cefalea"
+   },
+   "espera": {
+    "incluye": {
+     "pa": [
+      [
+       170,
+       120
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "BHE001",
+   "area": "bhe",
+   "desc": "anuria REAL adulto 70kg 24h 50 mL",
+   "entrada": {
+    "escenario": {
+     "edad": "adulto",
+     "peso_kg": 70,
+     "horas": 24,
+     "ingresos": {
+      "via_oral": 500
+     },
+     "egresos": {
+      "diuresis": 50
+     }
+    }
+   },
+   "espera": {
+    "alertas_incluyen": [
+     "anuria"
+    ],
+    "clasificacion_diuresis": "anuria"
+   }
+  },
+  {
+   "id": "BHE002",
+   "area": "bhe",
+   "desc": "FALSA anuria neonato 3kg 24h 90 mL (tasa normal 1,25)",
+   "entrada": {
+    "escenario": {
+     "edad": "neonato",
+     "peso_kg": 3,
+     "horas": 24,
+     "ingresos": {
+      "via_oral": 200
+     },
+     "egresos": {
+      "diuresis": 90
+     }
+    }
+   },
+   "espera": {
+    "alertas_excluyen": [
+     "anuria",
+     "oliguria"
+    ],
+    "clasificacion_diuresis": "normal"
+   }
+  },
+  {
+   "id": "BHE003",
+   "area": "bhe",
+   "desc": "oliguria adulto 70kg 24h 600 mL (0,357)",
+   "entrada": {
+    "escenario": {
+     "edad": "adulto",
+     "peso_kg": 70,
+     "horas": 24,
+     "ingresos": {
+      "via_oral": 800
+     },
+     "egresos": {
+      "diuresis": 600
+     }
+    }
+   },
+   "espera": {
+    "alertas_incluyen": [
+     "oliguria"
+    ],
+    "clasificacion_diuresis": "oliguria"
+   }
+  },
+  {
+   "id": "BHE004",
+   "area": "bhe",
+   "desc": "normal adulto 70kg 24h 1500 mL",
+   "entrada": {
+    "escenario": {
+     "edad": "adulto",
+     "peso_kg": 70,
+     "horas": 24,
+     "ingresos": {
+      "via_oral": 2000
+     },
+     "egresos": {
+      "diuresis": 1500
+     }
+    }
+   },
+   "espera": {
+    "clasificacion_diuresis": "normal"
+   }
+  },
+  {
+   "id": "BHE005",
+   "area": "bhe",
+   "desc": "poliuria adulto 70kg 24h 5000 mL",
+   "entrada": {
+    "escenario": {
+     "edad": "adulto",
+     "peso_kg": 70,
+     "horas": 24,
+     "ingresos": {
+      "via_oral": 6000
+     },
+     "egresos": {
+      "diuresis": 5000
+     }
+    }
+   },
+   "espera": {
+    "alertas_incluyen": [
+     "poliuria"
+    ],
+    "clasificacion_diuresis": "poliuria"
+   }
+  },
+  {
+   "id": "BHE006",
+   "area": "bhe",
+   "desc": "FALSA anuria lactante 8kg 12h 50 mL (tasa normal)",
+   "entrada": {
+    "escenario": {
+     "edad": "lactante",
+     "peso_kg": 8,
+     "horas": 12,
+     "ingresos": {
+      "via_oral": 300
+     },
+     "egresos": {
+      "diuresis": 50
+     }
+    }
+   },
+   "espera": {
+    "alertas_excluyen": [
+     "anuria"
+    ]
+   }
+  },
+  {
+   "id": "BHE007",
+   "area": "bhe",
+   "desc": "neonato sin autollenado adulto (peso/horas válidos)",
+   "entrada": {
+    "escenario": {
+     "edad": "neonato",
+     "peso_kg": 3.2,
+     "horas": 8,
+     "ingresos": {
+      "via_oral": 120
+     },
+     "egresos": {
+      "diuresis": 40
+     }
+    }
+   },
+   "espera": {
+    "alertas_excluyen": [
+     "peso_u_horas_invalidos"
+    ]
+   }
+  },
+  {
+   "id": "BHE008",
+   "area": "bhe",
+   "desc": "peso/horas inválidos → alerta",
+   "entrada": {
+    "escenario": {
+     "edad": "adulto",
+     "peso_kg": 0,
+     "horas": 0,
+     "ingresos": {
+      "via_oral": 500
+     },
+     "egresos": {
+      "diuresis": 100
+     }
+    }
+   },
+   "espera": {
+    "alertas_incluyen": [
+     "peso_u_horas_invalidos"
+    ]
+   }
+  },
+  {
+   "id": "PAR001",
+   "area": "parser",
+   "desc": "10,000 UI → ambiguo (miles vs decimal)",
+   "entrada": {
+    "texto": "10,000 UI"
+   },
+   "espera": {
+    "ambiguo": true,
+    "valor": null,
+    "unidad": "UI",
+    "codigos_incluyen": [
+     "separador_ambiguo"
+    ]
+   }
+  },
+  {
+   "id": "PAR002",
+   "area": "parser",
+   "desc": "0,125 mg → decimal exacto",
+   "entrada": {
+    "texto": "0,125 mg"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "0.125",
+    "unidad": "mg",
+    "codigos_excluyen": [
+     "separador_ambiguo"
+    ]
+   }
+  },
+  {
+   "id": "PAR003",
+   "area": "parser",
+   "desc": "1,500 mg → ambiguo",
+   "entrada": {
+    "texto": "1,500 mg"
+   },
+   "espera": {
+    "ambiguo": true,
+    "valor": null,
+    "unidad": "mg",
+    "codigos_incluyen": [
+     "separador_ambiguo"
+    ]
+   }
+  },
+  {
+   "id": "PAR004",
+   "area": "parser",
+   "desc": "0,5 mg → decimal simple",
+   "entrada": {
+    "texto": "0,5 mg"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "0.5",
+    "unidad": "mg"
+   }
+  },
+  {
+   "id": "PAR005",
+   "area": "parser",
+   "desc": "36,5 °C → decimal",
+   "entrada": {
+    "texto": "36,5 °C"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "36.5",
+    "unidad": "°C"
+   }
+  },
+  {
+   "id": "PAR006",
+   "area": "parser",
+   "desc": "2,0 mg → cero colgante (ISMP)",
+   "entrada": {
+    "texto": "2,0 mg"
+   },
+   "espera": {
+    "codigos_incluyen": [
+     "cero_colgante"
+    ]
+   }
+  },
+  {
+   "id": "PAR007",
+   "area": "parser",
+   "desc": ",5 mg → decimal desnudo (ISMP)",
+   "entrada": {
+    "texto": ",5 mg"
+   },
+   "espera": {
+    "codigos_incluyen": [
+     "decimal_desnudo"
+    ]
+   }
+  },
+  {
+   "id": "PAR008",
+   "area": "parser",
+   "desc": "10U → abreviatura U peligrosa (ISMP)",
+   "entrada": {
+    "texto": "10U"
+   },
+   "espera": {
+    "codigos_incluyen": [
+     "abreviatura_U"
+    ]
+   }
+  },
+  {
+   "id": "PAR009",
+   "area": "parser",
+   "desc": "20 cc → cc en vez de mL (ISMP)",
+   "entrada": {
+    "texto": "20 cc"
+   },
+   "espera": {
+    "codigos_incluyen": [
+     "cc_en_vez_de_mL"
+    ],
+    "unidad": "mL"
+   }
+  },
+  {
+   "id": "PAR010",
+   "area": "parser",
+   "desc": "1/2 ampolla → fracción",
+   "entrada": {
+    "texto": "1/2 ampolla"
+   },
+   "espera": {
+    "ambiguo": false,
+    "unidad": "ampolla"
+   }
+  },
+  {
+   "id": "PAR011",
+   "area": "parser",
+   "desc": "1.500.000 → miles con puntos (no ambiguo)",
+   "entrada": {
+    "texto": "1.500.000 UI"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "1500000"
+   }
+  },
+  {
+   "id": "PAR012",
+   "area": "parser",
+   "desc": "1,500,000 → miles con comas (no ambiguo)",
+   "entrada": {
+    "texto": "1,500,000 UI"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "1500000"
+   }
+  },
+  {
+   "id": "PAR013",
+   "area": "parser",
+   "desc": "500 mg → entero simple",
+   "entrada": {
+    "texto": "500 mg"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "500",
+    "unidad": "mg"
+   }
+  },
+  {
+   "id": "PAR014",
+   "area": "parser",
+   "desc": "texto basura → no numérico",
+   "entrada": {
+    "texto": "mg por razón necesaria"
+   },
+   "espera": {
+    "codigos_incluyen": [
+     "no_numerico"
+    ]
+   }
+  },
+  {
+   "id": "PAR015",
+   "area": "parser",
+   "desc": "vacío → alerta vacío",
+   "entrada": {
+    "texto": "   "
+   },
+   "espera": {
+    "codigos_incluyen": [
+     "vacio"
+    ]
+   }
+  },
+  {
+   "id": "PAR016",
+   "area": "parser",
+   "desc": "0,250 mg → decimal con cero inicial exacto",
+   "entrada": {
+    "texto": "0,250 mg"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "0.250"
+   }
+  },
+  {
+   "id": "PAR017",
+   "area": "parser",
+   "desc": "2,500 mL → ambiguo (2,5 o 2500)",
+   "entrada": {
+    "texto": "2,500 mL"
+   },
+   "espera": {
+    "ambiguo": true,
+    "valor": null
+   }
+  },
+  {
+   "id": "PAR018",
+   "area": "parser",
+   "desc": "µg → microgramos peligrosos (ISMP)",
+   "entrada": {
+    "texto": "200 µg"
+   },
+   "espera": {
+    "codigos_incluyen": [
+     "microgramos_ug"
+    ]
+   }
+  },
+  {
+   "id": "PAR019",
+   "area": "parser",
+   "desc": "IU → abreviatura IU (ISMP)",
+   "entrada": {
+    "texto": "5 IU"
+   },
+   "espera": {
+    "codigos_incluyen": [
+     "abreviatura_IU"
+    ]
+   }
+  },
+  {
+   "id": "PAR020",
+   "area": "parser",
+   "desc": "0.5 mg → punto decimal internacional",
+   "entrada": {
+    "texto": "0.5 mg"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "0.5",
+    "unidad": "mg"
+   }
+  },
+  {
+   "id": "NUN001",
+   "area": "nunca",
+   "desc": "KCl EV directo → bloquear",
+   "entrada": {
+    "texto": "cloruro de potasio 20 mEq EV directo"
+   },
+   "espera": {
+    "bloquear": true
+   }
+  },
+  {
+   "id": "NUN002",
+   "area": "nunca",
+   "desc": "KCl en bolo sin diluir → bloquear",
+   "entrada": {
+    "texto": "KCl 20 mEq en bolo, sin diluir"
+   },
+   "espera": {
+    "bloquear": true
+   }
+  },
+  {
+   "id": "NUN003",
+   "area": "nunca",
+   "desc": "KCl diluido en infusión → NO bloquear",
+   "entrada": {
+    "texto": "cloruro de potasio 20 mEq diluido en 500 mL en infusión"
+   },
+   "espera": {
+    "bloquear": false
+   }
+  },
+  {
+   "id": "NUN004",
+   "area": "nunca",
+   "desc": "vincristina intratecal → bloquear",
+   "entrada": {
+    "texto": "vincristina 2 mg intratecal"
+   },
+   "espera": {
+    "bloquear": true
+   }
+  },
+  {
+   "id": "NUN005",
+   "area": "nunca",
+   "desc": "vincristina EV (correcta) → NO bloquear",
+   "entrada": {
+    "texto": "vincristina 2 mg EV diluida en infusión"
+   },
+   "espera": {
+    "bloquear": false
+   }
+  },
+  {
+   "id": "NUN006",
+   "area": "nunca",
+   "desc": "NaCl hipertónico 3% EV directo → bloquear",
+   "entrada": {
+    "texto": "cloruro de sodio hipertónico 3% EV directo"
+   },
+   "espera": {
+    "bloquear": true
+   }
+  },
+  {
+   "id": "NUN007",
+   "area": "nunca",
+   "desc": "insulina 10U (U peligrosa) → alerta",
+   "entrada": {
+    "texto": "insulina 10U SC"
+   },
+   "espera": {
+    "bloquear": true
+   }
+  },
+  {
+   "id": "NUN008",
+   "area": "nunca",
+   "desc": "sulfato de magnesio EV directo → bloquear",
+   "entrada": {
+    "texto": "sulfato de magnesio EV directo en bolo"
+   },
+   "espera": {
+    "bloquear": true
+   }
+  },
+  {
+   "id": "NUN009",
+   "area": "nunca",
+   "desc": "paracetamol 1 g VO → sin nunca-evento",
+   "entrada": {
+    "texto": "paracetamol 1 g VO condicional"
+   },
+   "espera": {
+    "bloquear": false
+   }
+  },
+  {
+   "id": "NUN010",
+   "area": "nunca",
+   "desc": "heparina en infusión diluida → NO bloquear",
+   "entrada": {
+    "texto": "heparina 5000 UI en infusión diluida"
+   },
+   "espera": {
+    "bloquear": false
+   }
+  },
+  {
+   "id": "SEG001",
+   "area": "seguimiento",
+   "desc": "negación NO marca resuelto: «no ha remitido la fiebre»",
+   "entrada": {
+    "etiqueta": "fiebre",
+    "frase": "aún no ha remitido la fiebre"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "SEG002",
+   "area": "seguimiento",
+   "desc": "negación «persiste el dolor» NO resuelto",
+   "entrada": {
+    "etiqueta": "dolor abdominal",
+    "frase": "persiste el dolor abdominal"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "SEG003",
+   "area": "seguimiento",
+   "desc": "resolución clara SÍ marca resuelto",
+   "entrada": {
+    "etiqueta": "fiebre",
+    "frase": "la fiebre ya remitió, paciente afebril"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "SEG004",
+   "area": "seguimiento",
+   "desc": "«sin dolor» SÍ resuelto",
+   "entrada": {
+    "etiqueta": "dolor torácico",
+    "frase": "refiere que ya no tiene dolor torácico"
+   },
+   "espera": {
+    "igual": true
+   }
+  },
+  {
+   "id": "SEG005",
+   "area": "seguimiento",
+   "desc": "mención sin resolución NO resuelto",
+   "entrada": {
+    "etiqueta": "náuseas",
+    "frase": "continúa con náuseas y vómitos"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "SEG006",
+   "area": "seguimiento",
+   "desc": "negación con «todavía» NO resuelto",
+   "entrada": {
+    "etiqueta": "disnea",
+    "frase": "todavía presenta disnea de esfuerzo"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "SEG007",
+   "area": "seguimiento",
+   "desc": "etiqueta no mencionada NO resuelto",
+   "entrada": {
+    "etiqueta": "cefalea",
+    "frase": "control de signos vitales estables"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "ALT001",
+   "area": "alta",
+   "desc": "no recorta el límite de dosis",
+   "entrada": {
+    "texto": "No exceder 3 gramos de paracetamol al día"
+   },
+   "espera": {
+    "contiene": [
+     "3"
+    ],
+    "no_contiene": []
+   }
+  },
+  {
+   "id": "ALT002",
+   "area": "alta",
+   "desc": "conserva la negación de restricción",
+   "entrada": {
+    "texto": "No administrar más de 2000 mL de líquidos en 24 horas"
+   },
+   "espera": {
+    "contiene": [
+     "No",
+     "2000"
+    ]
+   }
+  },
+  {
+   "id": "ALT003",
+   "area": "alta",
+   "desc": "conserva restricción hídrica",
+   "entrada": {
+    "texto": "Restringir líquidos a 1500 mL por día"
+   },
+   "espera": {
+    "contiene": [
+     "1500"
+    ]
+   }
+  },
+  {
+   "id": "ALT004",
+   "area": "alta",
+   "desc": "no invierte indicación de reposo",
+   "entrada": {
+    "texto": "No realizar esfuerzos físicos por 15 días"
+   },
+   "espera": {
+    "contiene": [
+     "No",
+     "15"
+    ]
+   }
+  },
+  {
+   "id": "ALT005",
+   "area": "alta",
+   "desc": "conserva dosis de insulina",
+   "entrada": {
+    "texto": "Aplicar 10 unidades de insulina NPH antes del desayuno"
+   },
+   "espera": {
+    "contiene": [
+     "10"
+    ]
+   }
+  },
+  {
+   "id": "PA016",
+   "area": "pa",
+   "desc": "neonato 50/30 → hipotensión crítica (peds)",
+   "entrada": {
+    "sis": 50,
+    "dia": 30,
+    "meses": 0,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "PA017",
+   "area": "pa",
+   "desc": "neonato 75/45 → normal (peds)",
+   "entrada": {
+    "sis": 75,
+    "dia": 45,
+    "meses": 0,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "PA018",
+   "area": "pa",
+   "desc": "lactante 120/70 → PA elevada alterada (peds)",
+   "entrada": {
+    "sis": 120,
+    "dia": 70,
+    "meses": 6,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "PA019",
+   "area": "pa",
+   "desc": "niño 80/50 → normal (peds)",
+   "entrada": {
+    "sis": 80,
+    "dia": 50,
+    "meses": 24,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "PA020",
+   "area": "pa",
+   "desc": "escolar 140/90 → PA elevada alterada (peds)",
+   "entrada": {
+    "sis": 140,
+    "dia": 90,
+    "meses": 120,
+    "gestante": false
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "CLA027",
+   "area": "clasificar",
+   "desc": "lactante FC 170 → taquicardia alterada (peds)",
+   "entrada": {
+    "signo": "fc",
+    "v": 170,
+    "meses": 6,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "CLA028",
+   "area": "clasificar",
+   "desc": "lactante FC 110 → normal (peds)",
+   "entrada": {
+    "signo": "fc",
+    "v": 110,
+    "meses": 6,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "normal"
+    }
+   }
+  },
+  {
+   "id": "CLA029",
+   "area": "clasificar",
+   "desc": "lactante FR 70 → taquipnea crítica (peds)",
+   "entrada": {
+    "signo": "fr",
+    "v": 70,
+    "meses": 6,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA030",
+   "area": "clasificar",
+   "desc": "niño FR 40 → taquipnea alterada (peds)",
+   "entrada": {
+    "signo": "fr",
+    "v": 40,
+    "meses": 24,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "CLA031",
+   "area": "clasificar",
+   "desc": "niño PAS 80 → hipotensión crítica (peds)",
+   "entrada": {
+    "signo": "pas",
+    "v": 80,
+    "meses": 24,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA032",
+   "area": "clasificar",
+   "desc": "niño PAD 95 → PA elevada alterada (peds)",
+   "entrada": {
+    "signo": "pad",
+    "v": 95,
+    "meses": 24,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "CLA033",
+   "area": "clasificar",
+   "desc": "adolescente FC 55 → bradicardia alterada (peds)",
+   "entrada": {
+    "signo": "fc",
+    "v": 55,
+    "meses": 180,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "CLA034",
+   "area": "clasificar",
+   "desc": "neonato 1 m T° 38 → fiebre crítica del lactante menor",
+   "entrada": {
+    "signo": "temp",
+    "v": 38,
+    "meses": 1,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "critico"
+    }
+   }
+  },
+  {
+   "id": "CLA035",
+   "area": "clasificar",
+   "desc": "niño SatO2 93 → saturación baja alterada (peds)",
+   "entrada": {
+    "signo": "sato2",
+    "v": 93,
+    "meses": 48,
+    "altitud": null
+   },
+   "espera": {
+    "campos": {
+     "nivel": "alterado"
+    }
+   }
+  },
+  {
+   "id": "PAR021",
+   "area": "parser",
+   "desc": "1,50 mg → decimal 2 cifras con cero colgante",
+   "entrada": {
+    "texto": "1,50 mg"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "1.50",
+    "unidad": "mg",
+    "codigos_incluyen": [
+     "cero_colgante"
+    ]
+   }
+  },
+  {
+   "id": "PAR022",
+   "area": "parser",
+   "desc": "15 gotas/min → entero con unidad compuesta",
+   "entrada": {
+    "texto": "15 gotas/min"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "15",
+    "unidad": "gotas/min"
+   }
+  },
+  {
+   "id": "PAR023",
+   "area": "parser",
+   "desc": "medio comprimido → palabra-número",
+   "entrada": {
+    "texto": "medio comprimido"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "0.5",
+    "unidad": "tableta"
+   }
+  },
+  {
+   "id": "PAR024",
+   "area": "parser",
+   "desc": "1 1/2 ampolla → fracción mixta",
+   "entrada": {
+    "texto": "1 1/2 ampolla"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "1.5",
+    "unidad": "ampolla"
+   }
+  },
+  {
+   "id": "PAR025",
+   "area": "parser",
+   "desc": "0,05 mg → decimal con cero inicial exacto",
+   "entrada": {
+    "texto": "0,05 mg"
+   },
+   "espera": {
+    "ambiguo": false,
+    "valor": "0.05",
+    "unidad": "mg"
+   }
+  },
+  {
+   "id": "NUN011",
+   "area": "nunca",
+   "desc": "morfina EV directo → alto riesgo (doble chequeo, no bloquea)",
+   "entrada": {
+    "texto": "morfina 10 mg EV directo"
+   },
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "alto_riesgo_doble_chequeo"
+    ]
+   }
+  },
+  {
+   "id": "NUN012",
+   "area": "nunca",
+   "desc": "digoxina VO → alto riesgo (doble chequeo)",
+   "entrada": {
+    "texto": "digoxina 0.25 mg VO"
+   },
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "alto_riesgo_doble_chequeo"
+    ]
+   }
+  },
+  {
+   "id": "NUN013",
+   "area": "nunca",
+   "desc": "adrenalina EV directo → alto riesgo (doble chequeo)",
+   "entrada": {
+    "texto": "adrenalina 1 mg EV directo en bolo"
+   },
+   "espera": {
+    "bloquear": false,
+    "codigos_incluyen": [
+     "alto_riesgo_doble_chequeo"
+    ]
+   }
+  },
+  {
+   "id": "LEE007",
+   "area": "leer",
+   "desc": "parte breve FC/FR/T/SatO2",
+   "entrada": {
+    "texto": "FC 88, FR 20, T° 37, SatO2 96%"
+   },
+   "espera": {
+    "incluye": {
+     "fc": [
+      88
+     ],
+     "fr": [
+      20
+     ],
+     "temp": [
+      37
+     ],
+     "sato2": [
+      96
+     ]
+    }
+   }
+  },
+  {
+   "id": "LEE008",
+   "area": "leer",
+   "desc": "glicemia y Glasgow",
+   "entrada": {
+    "texto": "glicemia 180 mg/dL, Glasgow 15/15"
+   },
+   "espera": {
+    "incluye": {
+     "glucemia": [
+      180
+     ],
+     "glasgow": [
+      15
+     ]
+    }
+   }
+  },
+  {
+   "id": "LEE009",
+   "area": "leer",
+   "desc": "PA y FC juntas",
+   "entrada": {
+    "texto": "PA 90/60 y FC 130"
+   },
+   "espera": {
+    "incluye": {
+     "pa": [
+      [
+       90,
+       60
+      ]
+     ],
+     "fc": [
+      130
+     ]
+    }
+   }
+  },
+  {
+   "id": "BHE009",
+   "area": "bhe",
+   "desc": "oliguria niño 15kg 12h 80 mL (0,444)",
+   "entrada": {
+    "escenario": {
+     "edad": "nino",
+     "peso_kg": 15,
+     "horas": 12,
+     "ingresos": {
+      "via_oral": 300
+     },
+     "egresos": {
+      "diuresis": 80
+     }
+    }
+   },
+   "espera": {
+    "clasificacion_diuresis": "oliguria",
+    "alertas_incluyen": [
+     "oliguria"
+    ]
+   }
+  },
+  {
+   "id": "BHE010",
+   "area": "bhe",
+   "desc": "poliuria neonato 3kg 24h 350 mL (4,86)",
+   "entrada": {
+    "escenario": {
+     "edad": "neonato",
+     "peso_kg": 3,
+     "horas": 24,
+     "ingresos": {
+      "via_oral": 400
+     },
+     "egresos": {
+      "diuresis": 350
+     }
+    }
+   },
+   "espera": {
+    "clasificacion_diuresis": "poliuria",
+    "alertas_incluyen": [
+     "poliuria"
+    ]
+   }
+  },
+  {
+   "id": "SEG008",
+   "area": "seguimiento",
+   "desc": "resolución genérica que NO nombra el problema → NO resuelto",
+   "entrada": {
+    "etiqueta": "dolor abdominal",
+    "frase": "cuadro resuelto, paciente asintomático"
+   },
+   "espera": {
+    "igual": false
+   }
+  },
+  {
+   "id": "SEG009",
+   "area": "seguimiento",
+   "desc": "resolución que SÍ nombra el problema → resuelto",
+   "entrada": {
+    "etiqueta": "diarrea aguda",
+    "frase": "la diarrea ya remitió, deposiciones normales"
+   },
+   "espera": {
+    "igual": true
+   }
+  }
+ ]
+}

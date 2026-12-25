@@ -19,7 +19,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -46,10 +45,10 @@ def _env():
 
 
 def correr_pytest():
+    # Descubre TODAS las suites bajo staging (Bloque 3 + Oleada 2 + Oleada 3 + Oleada 4) por glob.
     suites = sorted(str(p.relative_to(RAIZ)) for p in RAIZ.rglob("test_*.py"))
-    cache = Path(tempfile.mkdtemp(prefix="pytest_cache_")) / "c"
-    cmd = [sys.executable, "-B", "-m", "pytest", *suites, "-q", "-p", "no:cacheprovider",
-           "-o", f"cache_dir={cache}"]
+    # `-p no:cacheprovider` desactiva el plugin de caché por completo (no crea .pytest_cache).
+    cmd = [sys.executable, "-B", "-m", "pytest", *suites, "-q", "-p", "no:cacheprovider"]
     print(f"▶ pytest ({len(suites)} suites): {', '.join(suites)}")
     r = subprocess.run(cmd, cwd=RAIZ, env=_env(), capture_output=True, text=True)
     cola = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
