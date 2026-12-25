@@ -61,8 +61,12 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 - [x] 4.b Mapa frontend OMEGA-WAVE: 7 puntos de enganche E1–E7 con `archivo:línea` reales (`pae.js:88/152/242/254/277/308`, `radar_caso.js:43/85/102`, `signos_vitales.js:271`) + requisito de paridad de tabla JS↔Python
 - [x] 4.c Entregable `04_blueprint_metriss_y_omega_wave.md` + commit
 
-### CIERRE
-- [ ] `00_RESUMEN_EJECUTIVO.md`, verificación de aislamiento y commit final
+### CIERRE ✅
+- [x] `00_RESUMEN_EJECUTIVO.md` (capstone: 4 bloques + certificado de aislamiento + recomendaciones priorizadas)
+- [x] Verificación de aislamiento: **18 archivos, 100 % en `staging_nube_carril_b/`**; 0 en `omega/`; 0 accesos a ola3; 0 `__pycache__`
+- [x] `pytest` final: **203 passed in 0.31s**
+- [x] Commit final
+- [!] `git push` **pendiente**: Claude sin acceso de escritura a GitHub en la org (403). 5 commits salvados localmente; remedio en `00_RESUMEN_EJECUTIVO.md`
 
 ## 2. Bitácora
 
@@ -72,3 +76,4 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 | Bloque 1 | `fuzz_submotores.py` + `01_red_team_submotores.md`: **25 casos reproducidos → 9 defectos raíz** (CRÍTICO 5, ALTO 13, MEDIO 4, BAJO 3). Evidencia en `evidencia/01_fuzz_salida.txt`. Destacan: H-01 preeclampsia invisible por vocabulario obstétrico (primigesta/multípara/parturienta), H-02 crisis HTA pediátrica sin alarma, H-04 falso "resuelto" por negación, H-05 inversión de restricción hídrica en el alta. | Bloque 2: auditoría de seguridad (prompt injection, XSS, PII, DoS) |
 | Bloque 2 | `02_auditoria_seguridad_*.md`: **postura sólida**. Sin XSS reproducible (PoC real 35/35 payloads neutralizados, `evidencia/02_xss_poc.txt`), sin path traversal (`_dentro` resolve+parents), PII bien defendida (`conPrivacidad` previa a IA + `grabacion` off en prod + depurador `privacidad`). Hallazgos: **H2-01 MEDIO** ReDoS O(n²) reproducido (`evidencia/02_redos_curva.txt`, `02_redos_lista.txt`) + `caso` sin tope; **H2-02 MEDIO** prompt-injection de diseño (fuentes sin endurecer); **H2-03 BAJO** `app.js:260` detail crudo; H2-04/05 informativos. | Bloque 3: laboratorio staging ejecutable (parser, BHE paridad, nunca-eventos, banco 80, ≥150 pruebas) |
 | Bloque 3 | `modulos/` + `banco_80_adversarios_peru.json` + `test_staging_carril_b.py` + `03_laboratorio_staging.md`: **203 pruebas en verde**. Parser (Decimal/Fraction, ISMP, ambigüedad), BHE Py↔Node **paridad byte a byte en 64 escenarios** (16 143 B), nunca-eventos ISMP que bloquean, banco de 80 adversarios peruanos. Corrige H-08 (diuresis por peso: RN 3 kg/90 mL/24 h = 1,25 mL/kg/h = normal) y H-09 (ambigüedad de miles). Evidencia `evidencia/03_pytest.txt`. | Bloque 4: blueprint METRISS Paso 1 + mapa OMEGA-WAVE |
+| Bloque 4 + Cierre | `04_blueprint_*.md` (METRISS Paso 1 + OMEGA-WAVE, 7 enganches `archivo:línea`; raíz de H-03/H-08/H-09 = triple parser/doble tabla) y `00_RESUMEN_EJECUTIVO.md` (capstone + certificado de aislamiento). **203 passed**; 18 archivos, 100% en staging; 0 en omega/; 0 ola3. `push` 403 pendiente. | — (misión completa) |
