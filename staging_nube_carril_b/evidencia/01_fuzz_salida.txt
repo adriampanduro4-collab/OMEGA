@@ -1,0 +1,140 @@
+OMEGA_SRC = /tmp/claude-0/s/498899523583/scratchpad/omega_v1046/_internal
+versión auditada = 1.0.46
+
+### alarma.py + signos.py — alarmas de guardia (servidor, sin IA)
+  (control) 'Gestante ... 168/114' -> ['PA de 160/110 o más en el embarazo o el puerperio']
+
+### seguimiento.py _analisis_local — respaldo SIN IA (negación no detectada)
+  (control) 'Ya no refiere dolor' -> ['Dolor agudo (00132)']
+
+### alta.py — alta rápida (lenguaje sencillo y recorte)
+
+### motores JS (signos_vitales.js / radar_caso.js / formatos_calculo.js / unidades.js)
+
+==============================================================================
+HALLAZGOS REPRODUCIDOS: 25
+
+[CRITICO] alarma.py:_GESTANTE / signos.py gestante.patron
+   entrada : Primigesta de 24 años, PA 168/114, cefalea.
+   actual  : evaluar()=None; motivos=[] (sin crítico de embarazo)
+   esperado: Crítico 'PA >=160/110 en el embarazo' (ACOG): preeclampsia grave
+
+[CRITICO] alarma.py:_GESTANTE / signos.py gestante.patron
+   entrada : Parturienta de 22 años, PA 165/110.
+   actual  : evaluar()=None; motivos=[] (sin crítico de embarazo)
+   esperado: Crítico 'PA >=160/110 en el embarazo' (ACOG): preeclampsia grave
+
+[CRITICO] alarma.py:_GESTANTE / signos.py gestante.patron
+   entrada : Primípara de 19 años, PA 166/112, visión borrosa.
+   actual  : evaluar()=None; motivos=[] (sin crítico de embarazo)
+   esperado: Crítico 'PA >=160/110 en el embarazo' (ACOG): preeclampsia grave
+
+[CRITICO] alarma.py:_GESTANTE / signos.py gestante.patron
+   entrada : Multípara de 33 años, PA 164/111, epigastralgia.
+   actual  : evaluar()=None; motivos=[] (sin crítico de embarazo)
+   esperado: Crítico 'PA >=160/110 en el embarazo' (ACOG): preeclampsia grave
+
+[CRITICO] signos_vitales.js:141 esGestante (gestante.patron)
+   entrada : términos obstétricos: primigesta, multigesta, primipara, multipara, parturienta
+   actual  : esGestante=False para ['primigesta', 'multigesta', 'primipara', 'multipara', 'parturienta']
+   esperado: deben contar como gestante/puérpera (afecta radar, Formatos y alarma)
+
+[ALTO] alarma.py / signos.py clasificar_pa (rama niños)
+   entrada : Niño de 8 años, PA 190/125, cefalea intensa y vómitos.
+   actual  : evaluar()=None (ninguna alarma)
+   esperado: Crítico: crisis/emergencia hipertensiva pediátrica
+
+[ALTO] alarma.py / signos.py clasificar_pa (rama niños)
+   entrada : Escolar de 10 años, PA 180/120.
+   actual  : evaluar()=None (ninguna alarma)
+   esperado: Crítico: crisis/emergencia hipertensiva pediátrica
+
+[ALTO] seguimiento.py:264 _RESUELTO / :271 _analisis_local
+   entrada : Dolor agudo (00132) | «Refiere dolor 8/10 sin mejoría pese a la analgesia.»
+   actual  : marca RESUELTO: ['Dolor agudo (00132)']
+   esperado: NO resuelto: el texto niega la mejoría o describe deterioro
+
+[ALTO] seguimiento.py:264 _RESUELTO / :271 _analisis_local
+   entrada : Hipertermia (00007) | «Hipertermia de 39,8 °C que no cedió con metamizol.»
+   actual  : marca RESUELTO: ['Hipertermia (00007)']
+   esperado: NO resuelto: el texto niega la mejoría o describe deterioro
+
+[ALTO] seguimiento.py:264 _RESUELTO / :271 _analisis_local
+   entrada : Patrón respiratorio ineficaz (00032) | «El patrón respiratorio no mejora pese al oxígeno.»
+   actual  : marca RESUELTO: ['Patrón respiratorio ineficaz (00032)']
+   esperado: NO resuelto: el texto niega la mejoría o describe deterioro
+
+[ALTO] seguimiento.py:264 _RESUELTO / :271 _analisis_local
+   entrada : Deterioro del intercambio de gases (00030) | «Empeoró el intercambio de gases, sin respuesta a la cánula.»
+   actual  : marca RESUELTO: ['Deterioro del intercambio de gases (00030)']
+   esperado: NO resuelto: el texto niega la mejoría o describe deterioro
+
+[ALTO] seguimiento.py:264 _RESUELTO / :271 _analisis_local
+   entrada : Riesgo de sangrado (00206) | «Sangrado activo por la herida, sin control con compresión.»
+   actual  : marca RESUELTO: ['Riesgo de sangrado (00206)']
+   esperado: NO resuelto: el texto niega la mejoría o describe deterioro
+
+[ALTO] seguimiento.py:264 _RESUELTO / :271 _analisis_local
+   entrada : Exceso de volumen de líquidos (00026) | «Persiste el exceso de líquidos: edema +++ sin diuresis.»
+   actual  : marca RESUELTO: ['Exceso de volumen de líquidos (00026)']
+   esperado: NO resuelto: el texto niega la mejoría o describe deterioro
+
+[ALTO] alta.py:30 _SENCILLO / :46 sencillo
+   entrada : Limitar la ingesta de líquidos a 800 mL al día.
+   actual  : pautas_nic()='Limite que tome suficientes líquidos a 800 mL al día.'
+   esperado: debe conservar la indicación de restringir líquidos (no invertirla)
+
+[ALTO] alta.py:30 _SENCILLO / :46 sencillo
+   entrada : Educar sobre la restricción de la hidratación oral por insuficiencia cardiaca.
+   actual  : pautas_nic()='Eduque sobre la restricción de que tome suficientes líquidos por insuficiencia cardiaca.'
+   esperado: debe conservar la indicación de restringir líquidos (no invertirla)
+
+[ALTO] radar_caso.js signosVitales / signos_vitales.js:143 clasificarPA (rama niños)
+   entrada : Gestante de 15 años, PA 170/115 (radar del Paso 1)
+   actual  : radar={'valor': '170/115 mmHg', 'nivel': 'alerta', 'alerta': 'PA elevada'}
+   esperado: crítico: hipertensión grave del embarazo (ACOG)
+
+[ALTO] radar_caso.js / signos_vitales.js esGestante
+   entrada : Primigesta de 17 años, PA 165/112 (radar del Paso 1)
+   actual  : radar={'valor': '165/112 mmHg', 'nivel': 'alerta', 'alerta': 'PA elevada'}
+   esperado: crítico: preeclampsia grave (término 'primigesta' no reconocido)
+
+[ALTO] signos_vitales.js:146 clasificarPA (rama niños, sin techo HTA)
+   entrada : niño 8 a, 190/125 (clasificarPA)
+   actual  : nivel=alterado alerta=PA elevada
+   esperado: crítico: crisis hipertensiva pediátrica
+
+[ALTO] signos_vitales.js:146 clasificarPA (rama niños, sin techo HTA)
+   entrada : niño 8 a, 300/200 (clasificarPA)
+   actual  : nivel=alterado alerta=PA elevada
+   esperado: crítico: crisis hipertensiva pediátrica
+
+[MEDIO] alta.py:57 _acortar / :69 _linea (MAX_LINEA=160)
+   entrada : Enseñar al paciente a no tomar más paracetamol del indicado (máximo 2000 mg al día por su hígado).
+   actual  : pautas_nic()='Enseñe a su familiar a no tomar más paracetamol del indicado.'
+   esperado: debe conservar la cláusula de seguridad «máximo 2000 mg»
+
+[MEDIO] alta.py:30 _SENCILLO ('al paciente'->'a su familiar')
+   entrada : Enseñar al paciente a aplicarse la insulina.
+   actual  : pautas_nic()='Enseñe a su familiar a aplicarse la insulina.'
+   esperado: no debe cambiar quién ejecuta el cuidado (paciente -> familiar)
+
+[MEDIO] formatos_calculo.js:204 gastoUrinario (anuria_24h absoluto)
+   entrada : RN 3 kg, 90 mL/24 h (1,25 mL/kg/h = normal)
+   actual  : textoGasto()='1,25 ml/kg/h en 24 h · ANURIA'
+   esperado: no es anuria: diuresis normal para el peso neonatal
+
+[MEDIO] formatos_calculo.js:204 gastoUrinario (anuria_24h absoluto)
+   entrada : RN pretérmino 1,4 kg, 60 mL/24 h (1,79 mL/kg/h = normal)
+   actual  : textoGasto()='1,79 ml/kg/h en 24 h · ANURIA'
+   esperado: no es anuria: diuresis normal para el peso neonatal
+
+[BAJO] unidades.js:26 normalizar (código cargado y NO usado)
+   entrada : 'Heparina 10,000 UI'->'Heparina 10 UI'; 'Amoxicilina 1,500 mg VO'->'Amoxicilina 1,5 mg VO'; 'KCl 20 mEq en 1,000 mL'->'KCl 20 mEq en 1 mL'; 'Insulina 1,000 UI'->'Insulina 1 UI'
+   actual  : el separador de miles se elimina (subdosis x1000)
+   esperado: si algún día se conecta, debe preservar los miles
+
+[BAJO] formatos_calculo.js:17 num ('1,500'->1.5)
+   entrada : num('1,500') y num('1.500')
+   actual  : num('1,500')=1.5, num('1.500')=1.5
+   esperado: ambigüedad de miles (mitigada: las casillas del balance son type=number)

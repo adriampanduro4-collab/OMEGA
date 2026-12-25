@@ -34,14 +34,14 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 ### Paso 0
 - [x] Crear este archivo
 
-### BLOQUE 1 · Fuzzing y red-team clínico
-- [ ] 1.a `fuzz_submotores.py`: arnés + inventario de módulos presentes/ausentes
-- [!] 1.b `omega/fisiologia/*` — ausente. Se deja preparado el oráculo independiente
-- [ ] 1.c `omega/web/formatos_calculo.js` (presente): balance hídrico y resto de cálculos
-- [!] 1.d `omega/ratio/*` frente a `omega/pae/dosis.py` — ausentes
-- [ ] 1.e Canales de salida presentes: `alta.py`, `seguimiento.py` y afines
-- [!] 1.f `coherencia.py`, `cierre.py`, `turnos.py`, `alergias.py` — ausentes
-- [ ] 1.g Entregable `01_red_team_submotores.md` + commit
+### BLOQUE 1 · Fuzzing y red-team clínico ✅
+- [x] 1.a `fuzz_submotores.py`: arnés + inventario de módulos presentes/ausentes
+- [!] 1.b `omega/fisiologia/*` — ausente en v1.0.46 (no se reporta nada)
+- [x] 1.c `omega/web/formatos_calculo.js` (presente): balance hídrico, gasto urinario
+- [!] 1.d `omega/ratio/*` frente a `omega/pae/dosis.py` — ausentes en v1.0.46
+- [x] 1.e Canales de salida presentes: `alta.py`, `seguimiento.py`, `signos.py`, `alarma.py`, `signos_vitales.js`, `radar_caso.js`
+- [!] 1.f `coherencia.py`, `cierre.py`, `turnos.py`, `alergias.py` — ausentes en v1.0.46
+- [x] 1.g Entregable `01_red_team_submotores.md` + commit
 
 ### BLOQUE 2 · Seguridad
 - [ ] 2.a Prompt injection
@@ -69,3 +69,4 @@ Sobre ellos **no se reporta ningún hallazgo**: no se han podido leer ni ejecuta
 | Sub-bloque | Resultado | Siguiente paso exacto |
 |---|---|---|
 | Paso 0 | Plan creado; 9 grupos de módulos ausentes identificados | 1.a: arnés de fuzzing sobre la v1.0.46 |
+| Bloque 1 | `fuzz_submotores.py` + `01_red_team_submotores.md`: **25 casos reproducidos → 9 defectos raíz** (CRÍTICO 5, ALTO 13, MEDIO 4, BAJO 3). Evidencia en `evidencia/01_fuzz_salida.txt`. Destacan: H-01 preeclampsia invisible por vocabulario obstétrico (primigesta/multípara/parturienta), H-02 crisis HTA pediátrica sin alarma, H-04 falso "resuelto" por negación, H-05 inversión de restricción hídrica en el alta. | Bloque 2: auditoría de seguridad (prompt injection, XSS, PII, DoS) |
